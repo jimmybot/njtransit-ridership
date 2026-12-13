@@ -1,0 +1,1122 @@
+[
+  {
+    "id": "1",
+    "name": "NEWARK"
+  },
+  {
+    "id": "2",
+    "name": "JERSEY CITY - JOURNAL SQUARE - SECAUCUS"
+  },
+  {
+    "id": "5",
+    "name": "KINNEY"
+  },
+  {
+    "id": "6",
+    "name": "OCEAN AVENUE - JOURNAL SQUARE"
+  },
+  {
+    "id": "8",
+    "name": "BERGEN AVENUE"
+  },
+  {
+    "id": "9",
+    "name": "MONTGOMERY ST - WEST SIDE AVENUE"
+  },
+  {
+    "id": "10",
+    "name": "BAYONNE - JERSEY CITY"
+  },
+  {
+    "id": "11",
+    "name": "NEWARK - WILLOWBROOK"
+  },
+  {
+    "id": "12",
+    "name": "BROADWAY BAYONNE"
+  },
+  {
+    "id": "13",
+    "name": "BROAD STREET - CLINTON AVENUE"
+  },
+  {
+    "id": "14",
+    "name": "DUNCAN - MALLORY - NJ 440"
+  },
+  {
+    "id": "16",
+    "name": "NEWPORT MALL - JOURNAL SQUARE"
+  },
+  {
+    "id": "21",
+    "name": "MAIN STREET"
+  },
+  {
+    "id": "22",
+    "name": "NORTH BERGEN - UNION CITY - HOBOKEN"
+  },
+  {
+    "id": "23",
+    "name": "NORTH BERGEN - WEEHAWKEN - HOBOKEN"
+  },
+  {
+    "id": "24",
+    "name": "ELIZABETHPORT - NEWARK -  ORANGE"
+  },
+  {
+    "id": "25",
+    "name": "SPRINGFIELD AVENUE"
+  },
+  {
+    "id": "26",
+    "name": "IRVINGTON - ELIZABETH"
+  },
+  {
+    "id": "27",
+    "name": "MOUNT PROSPECT"
+  },
+  {
+    "id": "28",
+    "name": "NEWARK - MONTCLAIR STATE - WILLOWBROOK"
+  },
+  {
+    "id": "29",
+    "name": "BLOOMFIELD AVENUE"
+  },
+  {
+    "id": "30",
+    "name": "NORTH ARLINGTON-KEARNY-NEWARK"
+  },
+  {
+    "id": "31",
+    "name": "SOUTH ORANGE AVENUE - NEWARK PENN STATION"
+  },
+  {
+    "id": "34",
+    "name": "MARKET STREET"
+  },
+  {
+    "id": "37",
+    "name": "LYONS AVENUE"
+  },
+  {
+    "id": "39",
+    "name": "IRVINGTON - NEWARK"
+  },
+  {
+    "id": "40",
+    "name": "KEARNY - JERSEY GARDENS"
+  },
+  {
+    "id": "41",
+    "name": "PARK AVENUE"
+  },
+  {
+    "id": "44",
+    "name": "TREMONT - CENTRAL AVENUE - NEWARK PENN STATION"
+  },
+  {
+    "id": "48",
+    "name": "ELIZABETH - WOODBRIDGE - PERTH AMBOY"
+  },
+  {
+    "id": "52",
+    "name": "MORRIS AVENUE"
+  },
+  {
+    "id": "56",
+    "name": "ELIZABETH - WINFIELD"
+  },
+  {
+    "id": "57",
+    "name": "TREMLEY"
+  },
+  {
+    "id": "58",
+    "name": "ELIZABETH - KENILWORTH"
+  },
+  {
+    "id": "59",
+    "name": "PLAINFIELD - NEWARK"
+  },
+  {
+    "id": "62",
+    "name": "NEWARK -  ELIZABETH"
+  },
+  {
+    "id": "63",
+    "name": "LAKEWOOD - JERSEY CITY - WEEHAWKEN EXP."
+  },
+  {
+    "id": "64",
+    "name": "LAKEWOOD - JERSEY CITY - WEEHAWKEN"
+  },
+  {
+    "id": "65",
+    "name": "NEWARK - SOMERVILLE"
+  },
+  {
+    "id": "66",
+    "name": "NEWARK - MOUNTAINSIDE"
+  },
+  {
+    "id": "67",
+    "name": "TOMS RIVER - LAKEWOOD - NEWARK"
+  },
+  {
+    "id": "68",
+    "name": "OLD BRIDGE-EAST BRUNSWICK-JERSEY CITY -WEEHAWKEN"
+  },
+  {
+    "id": "70",
+    "name": "NEWARK - LIVINGSTON MALL"
+  },
+  {
+    "id": "71",
+    "name": "NEWARK - WEST CALDWELL"
+  },
+  {
+    "id": "72",
+    "name": "PATERSON - BLOOMFIELD - NEWARK"
+  },
+  {
+    "id": "73",
+    "name": "NEWARK - ORANGE - LIVINGSTON"
+  },
+  {
+    "id": "74",
+    "name": "PATERSON - NUTLEY - NEWARK"
+  },
+  {
+    "id": "76",
+    "name": "NEWARK - HACKENSACK"
+  },
+  {
+    "id": "78",
+    "name": "NEWARK - SECAUCUS"
+  },
+  {
+    "id": "79",
+    "name": "PARSIPPANY - NEWARK EXPRESS"
+  },
+  {
+    "id": "80",
+    "name": "GREENVILLE - JOURNAL SQUARE - EXCHANGE PLACE"
+  },
+  {
+    "id": "81",
+    "name": "BAYONNE - JERSEY CITY"
+  },
+  {
+    "id": "82",
+    "name": "JERSEY CITY HEIGHTS - EXCHANGE PLACE"
+  },
+  {
+    "id": "83",
+    "name": "HACKENSACK - JERSEY CITY - JOURNAL SQUARE"
+  },
+  {
+    "id": "84",
+    "name": "NORTH BERGEN - JERSEY CITY - JOURNAL SQUARE"
+  },
+  {
+    "id": "85",
+    "name": "AMERICAN DREAM - MILL CREEK  - HOBOKEN"
+  },
+  {
+    "id": "86",
+    "name": "UNION CITY - JERSEY CITY - NEWPORT CENTRE MALL"
+  },
+  {
+    "id": "87",
+    "name": "JERSEY CITY - HOBOKEN"
+  },
+  {
+    "id": "88",
+    "name": "NORTH BERGEN - JERSEY CITY - JOURNAL SQUARE"
+  },
+  {
+    "id": "89",
+    "name": "NORTH BERGEN - HOBOKEN"
+  },
+  {
+    "id": "90",
+    "name": "GROVE STREET CROSSTOWN"
+  },
+  {
+    "id": "92",
+    "name": "ORANGE CROSSTOWN"
+  },
+  {
+    "id": "94",
+    "name": "STUYVESANT CROSSTOWN"
+  },
+  {
+    "id": "96",
+    "name": "18TH STREET CROSSTOWN"
+  },
+  {
+    "id": "97",
+    "name": "EAST ORANGE - MONTCLAIR"
+  },
+  {
+    "id": "99",
+    "name": "CLIFTON AVENUE CROSSTOWN"
+  },
+  {
+    "id": "101",
+    "name": "WEST ORANGE - MONTCLAIR - NEW YORK"
+  },
+  {
+    "id": "102",
+    "name": "BLOOMFIELD - NEW YORK"
+  },
+  {
+    "id": "105",
+    "name": "WEST CALDWELL - CEDAR GROVE - NEW YORK"
+  },
+  {
+    "id": "107",
+    "name": "IRVINGTON - NEW YORK"
+  },
+  {
+    "id": "108",
+    "name": "NEWARK - NEW YORK"
+  },
+  {
+    "id": "109",
+    "name": "NORTH NEWARK - HARRISON - NEW YORK"
+  },
+  {
+    "id": "111",
+    "name": "NEW YORK - IKEA - JERSEY GARDENS"
+  },
+  {
+    "id": "112",
+    "name": "CLARK - NEW YORK"
+  },
+  {
+    "id": "113",
+    "name": "DUNELLEN - NEW YORK"
+  },
+  {
+    "id": "114",
+    "name": "BRIDGEWATER - NEW YORK"
+  },
+  {
+    "id": "115",
+    "name": "RAHWAY - NEW YORK"
+  },
+  {
+    "id": "116",
+    "name": "PERTH AMBOY - NEW YORK"
+  },
+  {
+    "id": "117",
+    "name": "SOMERVILLE - NEW YORK EXPRESS"
+  },
+  {
+    "id": "119",
+    "name": "BAYONNE - JERSEY CITY - NEW YORK"
+  },
+  {
+    "id": "120",
+    "name": "BAYONNE - NEW YORK DOWNTOWN"
+  },
+  {
+    "id": "121",
+    "name": "NORTH BERGEN - NEW YORK"
+  },
+  {
+    "id": "122",
+    "name": "SECAUCUS - NEW YORK"
+  },
+  {
+    "id": "123",
+    "name": "JERSEY CITY - UNION CITY - NEW YORK"
+  },
+  {
+    "id": "124",
+    "name": "SECAUCUS - NEW YORK"
+  },
+  {
+    "id": "125",
+    "name": "JERSEY CITY - JOURNAL SQUARE - NEW YORK"
+  },
+  {
+    "id": "126",
+    "name": "HOBOKEN - NEW YORK"
+  },
+  {
+    "id": "127",
+    "name": "RIDGEFIELD - UNION CITY - NEW YORK"
+  },
+  {
+    "id": "128",
+    "name": "NORTH BERGEN - BOULEVARD EAST - NEW YORK"
+  },
+  {
+    "id": "129",
+    "name": "SECAUCUS - UNION CITY - NEW YORK"
+  },
+  {
+    "id": "130",
+    "name": "LAKEWOOD - NEW YORK - UNION HILL EXPRESS"
+  },
+  {
+    "id": "131",
+    "name": "SAYREVILLE - NEW YORK"
+  },
+  {
+    "id": "132",
+    "name": "LAKEWOOD - NEW YORK - GORDONS CORNER EXPRESS"
+  },
+  {
+    "id": "133",
+    "name": "OLD BRIDGE - ABERDEEN - NEW YORK"
+  },
+  {
+    "id": "135",
+    "name": "FREEHOLD - MATAWAN - NEW YORK"
+  },
+  {
+    "id": "136",
+    "name": "LAKEWOOD - NEW YORK - FREEHOLD MALL EXPRESS"
+  },
+  {
+    "id": "137",
+    "name": "TOMS RIVER - NEW YORK"
+  },
+  {
+    "id": "138",
+    "name": "OLD BRIDGE - EAST BRUNSWICK - NEW YORK"
+  },
+  {
+    "id": "139",
+    "name": "LAKEWOOD - OLD BRIDGE - NEW YORK (VIA ROUTE 9)"
+  },
+  {
+    "id": "144",
+    "name": "ELMWOOD PARK-HACKENSACK-NEW YORK"
+  },
+  {
+    "id": "145",
+    "name": "FAIR LAWN - NEW YORK"
+  },
+  {
+    "id": "148",
+    "name": "MIDLAND PARK - NEW YORK"
+  },
+  {
+    "id": "151",
+    "name": "PATERSON - NEW YORK EXPRESS"
+  },
+  {
+    "id": "153",
+    "name": "FAIRVIEW - FORT LEE - NEW YORK"
+  },
+  {
+    "id": "154",
+    "name": "FORT LEE-PALISADES PARK-NEW YORK"
+  },
+  {
+    "id": "155",
+    "name": "BOGOTA-RIDGEFIELD PARK-NEW YORK"
+  },
+  {
+    "id": "156",
+    "name": "ENGLEWOOD CLIFFS - FORT LEE - NEW YORK"
+  },
+  {
+    "id": "157",
+    "name": "TEANECK-RIDGEFIELD PARK-NEW YORK"
+  },
+  {
+    "id": "158",
+    "name": "FORT LEE-EDGEWATER-NEW YORK"
+  },
+  {
+    "id": "159",
+    "name": "FORT LEE-NEW YORK"
+  },
+  {
+    "id": "160",
+    "name": "ELMWOOD PARK - WALLINGTON - NEW YORK"
+  },
+  {
+    "id": "161",
+    "name": "PATERSON - PASSAIC - NEW YORK"
+  },
+  {
+    "id": "162",
+    "name": "MAYWOOD - NEW YORK"
+  },
+  {
+    "id": "163",
+    "name": "RIDGEWOOD - NEW YORK"
+  },
+  {
+    "id": "164",
+    "name": "MIDLAND PARK - FAIR LAWN - NEW YORK"
+  },
+  {
+    "id": "165",
+    "name": "WESTWOOD - NEW YORK"
+  },
+  {
+    "id": "166",
+    "name": "CRESSKILL - BERGENFIELD - NEW YORK"
+  },
+  {
+    "id": "167",
+    "name": "HARRINGTON PARK - DUMONT - NEW YORK"
+  },
+  {
+    "id": "168",
+    "name": "PARAMUS - NEW YORK"
+  },
+  {
+    "id": "171",
+    "name": "PATERSON - NEW YORK (GWB)"
+  },
+  {
+    "id": "175",
+    "name": "RIDGEWOOD - NEW YORK (GWB)"
+  },
+  {
+    "id": "177",
+    "name": "HARRINGTON PARK - NEW MILFORD - NEW YORK EXPRESS"
+  },
+  {
+    "id": "178",
+    "name": "HACKENSACK - ENGLEWOOD - NEW YORK (GWB)"
+  },
+  {
+    "id": "181",
+    "name": "UNION CITY - NEW YORK (GWB)"
+  },
+  {
+    "id": "182",
+    "name": "HACKENSACK - NEW YORK (GWB)"
+  },
+  {
+    "id": "186",
+    "name": "DUMONT - NEW YORK (GWB)"
+  },
+  {
+    "id": "188",
+    "name": "WEST NEW YORK - NEW YORK (GWB)"
+  },
+  {
+    "id": "190",
+    "name": "PATERSON - SECAUCUS - NEW YORK"
+  },
+  {
+    "id": "191",
+    "name": "WILLOWBROOK - MONTCLAIR - NEW YORK"
+  },
+  {
+    "id": "192",
+    "name": "CLIFTON - NEW YORK"
+  },
+  {
+    "id": "193",
+    "name": "WILLOWBROOK - NEW YORK EXPRESS"
+  },
+  {
+    "id": "194",
+    "name": "STOCKHOLM - WEST MILFORD - NEW YORK"
+  },
+  {
+    "id": "195",
+    "name": "WILLOWBROOK - CEDAR GROVE - NEW YORK"
+  },
+  {
+    "id": "196",
+    "name": "WARWICK - RINGWOOD - NEW YORK"
+  },
+  {
+    "id": "197",
+    "name": "WARWICK - WAYNE - NEW YORK"
+  },
+  {
+    "id": "198",
+    "name": "WAYNE-WILLIAM PATERSON UNIVERSITY-NEW YORK"
+  },
+  {
+    "id": "199",
+    "name": "CLIFTON - LYNDHURST - NEW YORK"
+  },
+  {
+    "id": "230",
+    "name": "MANALAPAN-MARLBORO"
+  },
+  {
+    "id": "231",
+    "name": "FREEHOLD TOWNSHIP"
+  },
+  {
+    "id": "250",
+    "name": "GO25 SPRINGFIELD AVENUE"
+  },
+  {
+    "id": "258",
+    "name": "GO28 NEWARK AIRPORT - NEWARK - BLOOMFIELD"
+  },
+  {
+    "id": "313",
+    "name": "CAPE MAY - WILDWOOD - PHILADELPHIA"
+  },
+  {
+    "id": "313",
+    "name": "CAPE MAY - WILDWOOD - 30TH STREET PHILADELPHIA"
+  },
+  {
+    "id": "315",
+    "name": "CAPE MAY - WILDWOOD - 30TH STREET PHILADELPHIA"
+  },
+  {
+    "id": "315",
+    "name": "CAPE MAY - WILDWOOD - PHILADELPHIA"
+  },
+  {
+    "id": "316",
+    "name": "CAPE MAY - WILDWOOD - PHILADELPHIA EXPRESS"
+  },
+  {
+    "id": "317",
+    "name": "ASBURY PARK - FORT DIX - PHILADELPHIA"
+  },
+  {
+    "id": "319",
+    "name": "NEW YORK  - ATLANTIC CITY - CAPE MAY"
+  },
+  {
+    "id": "320",
+    "name": "MILL CREEK - NORTH BERGEN PARK/RIDE - NEW YORK"
+  },
+  {
+    "id": "321",
+    "name": "VINCE LOMBARDI PARK/RIDE - NEW YORK"
+  },
+  {
+    "id": "324",
+    "name": "WAYNE/ROUTE 23 TRANSIT CENTER-NEW YORK EXPRESS"
+  },
+  {
+    "id": "329",
+    "name": "HARMON COVE-SECAUCUS JUNCTION"
+  },
+  {
+    "id": "342",
+    "name": "HUDSON BERGEN LIGHT RAIL"
+  },
+  {
+    "id": "344",
+    "name": "RIVER LINE BUS SUBSTITUTE"
+  },
+  {
+    "id": "346",
+    "name": "PRINCETON RAIL SHUTTLE SERVICE"
+  },
+  {
+    "id": "355",
+    "name": "AMERICAN DREAM - NEW YORK"
+  },
+  {
+    "id": "361",
+    "name": "NEWARK - IVY HILL EXPRESS"
+  },
+  {
+    "id": "364",
+    "name": "RIDGEWOOD - PARAMUS SEASONAL"
+  },
+  {
+    "id": "372",
+    "name": "BLOOMFIELD SEASONAL SERVICE"
+  },
+  {
+    "id": "375",
+    "name": "SPRINGFIELD AVENUE EXPRESS"
+  },
+  {
+    "id": "378",
+    "name": "NEWARK - UPS SECAUCUS EXPRESS"
+  },
+  {
+    "id": "390",
+    "name": "NORTHERN DIVISION MAIL TRUCK"
+  },
+  {
+    "id": "395",
+    "name": "40TH LOT MAN FOR HOWELL"
+  },
+  {
+    "id": "399",
+    "name": "SOUTHERN DIVISION MAIL TRUCK"
+  },
+  {
+    "id": "400",
+    "name": "SICKLERVILLE  - PHILADELPHIA"
+  },
+  {
+    "id": "401",
+    "name": "SALEM - PHILADELPHIA"
+  },
+  {
+    "id": "402",
+    "name": "PENNSVILLE - PHILADELPHIA"
+  },
+  {
+    "id": "403",
+    "name": "CAMDEN - LINDENWOLD PATCO - TURNERSVILLE"
+  },
+  {
+    "id": "404",
+    "name": "CHERRY HILL MALL - PENNSAUKEN - PHILADELPHIA"
+  },
+  {
+    "id": "405",
+    "name": "CAMDEN - MERCHANTVILLE - CHERRY HILL MALL"
+  },
+  {
+    "id": "406",
+    "name": "BERLIN - MARLTON - PHILADELPHIA"
+  },
+  {
+    "id": "407",
+    "name": "CAMDEN - MERCHANTVILLE - MOORESTOWN MALL"
+  },
+  {
+    "id": "408",
+    "name": "MILLVILLE - PHILADELPHIA"
+  },
+  {
+    "id": "409",
+    "name": "TRENTON - WILLINGBORO - PHILADELPHIA"
+  },
+  {
+    "id": "410",
+    "name": "BRIDGETON - PHILADELPHIA"
+  },
+  {
+    "id": "412",
+    "name": "SEWELL - GLASSBORO - PHILADELPHIA"
+  },
+  {
+    "id": "413",
+    "name": "CAMDEN - MT. HOLLY - FLORENCE"
+  },
+  {
+    "id": "414",
+    "name": "PHILADELPHIA - MOORESTOWN"
+  },
+  {
+    "id": "417",
+    "name": "WILLINGBORO EXPRESS"
+  },
+  {
+    "id": "418",
+    "name": "TRENTON EXPRESS"
+  },
+  {
+    "id": "419",
+    "name": "CAMDEN-PENNSAUKEN TRANSIT CENTER-RIVERSIDE"
+  },
+  {
+    "id": "450",
+    "name": "CHERRY HILL MALL - AUDUBON -CAMDEN"
+  },
+  {
+    "id": "451",
+    "name": "CAMDEN-VOORHEES TOWN CENTER"
+  },
+  {
+    "id": "452",
+    "name": "CAMDEN - 36TH ST. STATION"
+  },
+  {
+    "id": "453",
+    "name": "FERRY AVENUE PATCO - CAMDEN"
+  },
+  {
+    "id": "455",
+    "name": "CHERRY HILL MALL-WOODBURY-PAULSBORO"
+  },
+  {
+    "id": "457",
+    "name": "MOORESTOWN MALL - CAMDEN"
+  },
+  {
+    "id": "459",
+    "name": "VOORHEES TOWN CTR-CAMDEN COUNTY COLL.-AVANDALE P/R"
+  },
+  {
+    "id": "463",
+    "name": "WOODBURY - AVANDALE PARK/RIDE"
+  },
+  {
+    "id": "468",
+    "name": "PENNS GROVE - SALEM - WOODSTOWN"
+  },
+  {
+    "id": "501",
+    "name": "ATLANTIC CITY - BRIGANTINE BEACH"
+  },
+  {
+    "id": "502",
+    "name": "ATLANTIC CITY - HAMILTON MALL - ATLANTIC/CAPE C. C"
+  },
+  {
+    "id": "504",
+    "name": "ATLANTIC CITY - VENTNOR PLAZA - MARGATE"
+  },
+  {
+    "id": "505",
+    "name": "ATLANTIC CITY-MARGATE-LONGPORT"
+  },
+  {
+    "id": "507",
+    "name": "ATLANTIC CITY - OCEAN CITY"
+  },
+  {
+    "id": "508",
+    "name": "ATLANTIC CITY-STOCKTON COLLEGE-HAMILTON MALL"
+  },
+  {
+    "id": "509",
+    "name": "ATLANTIC CITY-SOMERS POINT-OCEAN CITY VIA NEW ROAD"
+  },
+  {
+    "id": "510",
+    "name": "510"
+  },
+  {
+    "id": "511",
+    "name": "A.C.RAIL - TROPICANA"
+  },
+  {
+    "id": "513",
+    "name": "A.C. RAIL - HARD ROCK/RESORTS"
+  },
+  {
+    "id": "515",
+    "name": "A.C. RAIL - MARINA CASINOS"
+  },
+  {
+    "id": "529",
+    "name": "MORRIS METRO PULL IN TO PUMPS"
+  },
+  {
+    "id": "530",
+    "name": "WEEKAWKEN TAXI, ORADELL"
+  },
+  {
+    "id": "531",
+    "name": "WEEHAWKEN TAXI, WESTWOOD"
+  },
+  {
+    "id": "532",
+    "name": "WEEHAWKEN TAXI, WAYNE"
+  },
+  {
+    "id": "534",
+    "name": "WEEHAWKEN TAXI, IRONBOUND 113/116"
+  },
+  {
+    "id": "535",
+    "name": "WEEHAWKEN TAXI, IRONBOUND 114/117"
+  },
+  {
+    "id": "539",
+    "name": "WEEHAWKEN TAXI, HOWELL"
+  },
+  {
+    "id": "551",
+    "name": "PHILADELPHIA-ATLANTIC CITY"
+  },
+  {
+    "id": "552",
+    "name": "CAPE MAY - ATLANTIC CITY"
+  },
+  {
+    "id": "553",
+    "name": "UPPER DEERFIELD - ATLANTIC CITY"
+  },
+  {
+    "id": "554",
+    "name": "LINDENWOLD - PATCO - ATLANTIC CITY"
+  },
+  {
+    "id": "555",
+    "name": "AVANDALE-30TH STREET PHILADELPHIA"
+  },
+  {
+    "id": "559",
+    "name": "LAKEWOOD - ATLANTIC CITY"
+  },
+  {
+    "id": "600",
+    "name": "TRENTON- PLAINSBORO (US 1 CORRIDOR)"
+  },
+  {
+    "id": "601",
+    "name": "COLLEGE OF NEW JERSEY-TRENTON-HAMILTON MARKETPLACE"
+  },
+  {
+    "id": "603",
+    "name": "MERCER MALL-HAMILTON SQUARE-HAMILTON MARKETPLACE"
+  },
+  {
+    "id": "605",
+    "name": "MONTGOMERY - PRINCETON - QUAKER BRIDGE MALL"
+  },
+  {
+    "id": "606",
+    "name": "PRINCETON - MERCERVILLE - HAMILTON MARKETPLACE"
+  },
+  {
+    "id": "607",
+    "name": "EWING - TRENTON - INDEPENDENCE PLAZA"
+  },
+  {
+    "id": "608",
+    "name": "HAMILTON - EWING"
+  },
+  {
+    "id": "609",
+    "name": "EWING-QUAKER BRIDGE MALL"
+  },
+  {
+    "id": "610",
+    "name": "TRENTON SEASONAL"
+  },
+  {
+    "id": "611",
+    "name": "TRENTON-RIVER VIEW PLAZA CIRCULATOR"
+  },
+  {
+    "id": "612",
+    "name": "LAWRENCE-WEST WINDSOR-PRINCETON JCT. RAIL STA."
+  },
+  {
+    "id": "613",
+    "name": "MERCER MALL-YARDVILLE- HAMILTON MARKETPLACE"
+  },
+  {
+    "id": "619",
+    "name": "EWING - MERCER COUNTY COLLEGE"
+  },
+  {
+    "id": "624",
+    "name": "PENNINGTON - EAST TRENTON"
+  },
+  {
+    "id": "702",
+    "name": "PATERSON - ELMWOOD PARK"
+  },
+  {
+    "id": "703",
+    "name": "HALEDON - PATERSON - EAST RUTHERFORD"
+  },
+  {
+    "id": "704",
+    "name": "PATERSON - WILLOWBROOK MALL"
+  },
+  {
+    "id": "705",
+    "name": "PASSAIC - WILLOWBROOK MALL"
+  },
+  {
+    "id": "707",
+    "name": "PATERSON - PARAMUS"
+  },
+  {
+    "id": "709",
+    "name": "BLOOMFIELD - PASSAIC - PARAMUS"
+  },
+  {
+    "id": "712",
+    "name": "HACKENSACK - PATERSON - WILLOWBROOK MALL"
+  },
+  {
+    "id": "722",
+    "name": "PATERSON - PARAMUS PARK"
+  },
+  {
+    "id": "744",
+    "name": "PASSAIC - PATERSON"
+  },
+  {
+    "id": "746",
+    "name": "RIDGEWOOD - PATERSON"
+  },
+  {
+    "id": "748",
+    "name": "PATERSON - WAYNE"
+  },
+  {
+    "id": "751",
+    "name": "PARAMUS - CLIFFSIDE PARK - EDGEWATER"
+  },
+  {
+    "id": "752",
+    "name": "OAKLAND - RIDGEWOOD - HACKENSACK"
+  },
+  {
+    "id": "753",
+    "name": "NEW MILFORD - PARAMUS"
+  },
+  {
+    "id": "755",
+    "name": "PARAMUS - FORT LEE - EDGEWATER"
+  },
+  {
+    "id": "756",
+    "name": "ENGLEWOOD CLIFFS - FORT LEE - PARAMUS"
+  },
+  {
+    "id": "758",
+    "name": "PASSAIC - PARAMUS PARK"
+  },
+  {
+    "id": "762",
+    "name": "HACKENSACK - NEW MILFORD - PARAMUS"
+  },
+  {
+    "id": "770",
+    "name": "PATERSON - HACKENSACK"
+  },
+  {
+    "id": "772",
+    "name": "PARAMUS - HACKENSACK - AMERICAN DREAM"
+  },
+  {
+    "id": "780",
+    "name": "PASSAIC - HACKENSACK - ENGLEWOOD"
+  },
+  {
+    "id": "801",
+    "name": "METROPARK - JFK HOSPITAL"
+  },
+  {
+    "id": "802",
+    "name": "METROPARK - RT. 1/GREEN ST."
+  },
+  {
+    "id": "803",
+    "name": "METROPARK - WOODBRIDGE CENTER DR."
+  },
+  {
+    "id": "804",
+    "name": "METROPARK - WOOD AVE."
+  },
+  {
+    "id": "805",
+    "name": "METROPARK - FORD AVE."
+  },
+  {
+    "id": "810",
+    "name": "NEW BRUNSWICK - WOODBRIDGE CENTER"
+  },
+  {
+    "id": "811",
+    "name": "NEW BRUNSWICK - SOUTH RIVER"
+  },
+  {
+    "id": "813",
+    "name": "PERTH AMBOY - MIDDLESEX COUNTY COLLEGE"
+  },
+  {
+    "id": "814",
+    "name": "N. BRUNSWICK - NEW BRUNSWICK - MIDDLESEX C. C."
+  },
+  {
+    "id": "815",
+    "name": "NEW BRUNSWICK-EAST BRUNSWICK-WOODBRIDGE CTR"
+  },
+  {
+    "id": "817",
+    "name": "CAMPBELL S JUNCTION - PERTH AMBOY"
+  },
+  {
+    "id": "818",
+    "name": "NEW BRUNSWICK - EAST BRUNSWICK - OLD BRIDGE"
+  },
+  {
+    "id": "819",
+    "name": "PISCATAWAY-PLAINFIELD-METUCHEN-MIDDLESEX MALL"
+  },
+  {
+    "id": "822",
+    "name": "PLAINFIELD - NORTH PLAINFIELD"
+  },
+  {
+    "id": "830",
+    "name": "ASBURY PARK - POINT PLEASANT BEACH"
+  },
+  {
+    "id": "831",
+    "name": "RED BANK - MONMOUTH MALL - LONG BRANCH"
+  },
+  {
+    "id": "832",
+    "name": "BROOKDALE COMMUNITY COLLEGE-RED BANK-ASBURY PARK"
+  },
+  {
+    "id": "834",
+    "name": "RED BANK - HIGHLANDS"
+  },
+  {
+    "id": "836",
+    "name": "ASBURY PARK-FREEHOLD RACEWAY MALL-CENTRA STATE"
+  },
+  {
+    "id": "837",
+    "name": "LONG BRANCH - ASBURY PARK - SEAVIEW SQUARE"
+  },
+  {
+    "id": "838",
+    "name": "FREEHOLD-RED BANK-SEA BRIGHT"
+  },
+  {
+    "id": "871",
+    "name": "MORRISTOWN - BOONTON - WILLOWBROOK MALL"
+  },
+  {
+    "id": "872",
+    "name": "MORRISTOWN - PARSIPPANY-TROY HILLS"
+  },
+  {
+    "id": "873",
+    "name": "GREYSTONE - MORRISTOWN - LIVINGSTON"
+  },
+  {
+    "id": "874",
+    "name": "MORRISTOWN - WILLOWBROOK MALL"
+  },
+  {
+    "id": "875",
+    "name": "MORRISTOWN - DOVER - ROXBURY"
+  },
+  {
+    "id": "878",
+    "name": "MORRIS - FLORHAM PARK - MADISON"
+  },
+  {
+    "id": "880",
+    "name": "MORRISTOWN - DOVER - ROCKAWAY"
+  },
+  {
+    "id": "890",
+    "name": "SOUTH MAIN STREET"
+  },
+  {
+    "id": "891",
+    "name": "HECKMAN"
+  },
+  {
+    "id": "986",
+    "name": "SUMMIT - MURRAY HILL - PLAINFIELD"
+  }
+]

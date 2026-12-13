@@ -1,0 +1,894 @@
+import { expect, test } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
+
+const selectionCount = /^\d+ (?:lines?|totals?|series) selected$/i;
+
+test('uses the full page title as the only top-level heading', async ({ page }) => {
+	await page.goto('/');
+	const title = 'NJ Transit Ridership Explorer';
+	await expect(page).toHaveTitle(title);
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText([title]);
+});
+
+test('the homepage starts with no selected lines', async ({ page }) => {
+	await page.goto('/');
+	await expect(page.locator('.no-lines img.timetable')).toHaveAttribute(
+		'src',
+		/timetables\/bus\.svg$/
+	);
+	await expect(page.getByRole('heading', { name: 'Select a line to start' })).toBeVisible();
+	await expect(page.getByRole('button', { name: 'Clear all' })).toBeDisabled();
+	await expect(page.locator('.route[aria-pressed="true"]')).toHaveCount(0);
+	await expect(page.getByRole('img')).toHaveCount(0);
+	await expect(page).toHaveURL('/');
+});
+
+test('opening an empty lines parameter replaces it with the homepage in history', async ({
+	page
+}) => {
+	await page.goto('/?lines=rail-NEC');
+	await expect(page.locator('.chip-name')).toHaveText(['Northeast Corridor']);
+	await page.goto('/?lines=');
+	await expect(page).toHaveURL('/');
+	await expect(page.getByRole('heading', { name: 'Select a line to start' })).toBeVisible();
+	await page.goBack();
+	await expect(page).toHaveURL('/?lines=rail-NEC');
+	await page.goForward();
+	await expect(page).toHaveURL('/');
+});
+
+test('the logo and title clear selections with history', async ({ page }) => {
+	await page.goto('/?lines=bus-001');
+	const home = page.getByRole('link', { name: 'NJ Transit Ridership Explorer', exact: true });
+	const empty = page.getByRole('heading', { name: 'Select a line to start' });
+	const selected = page.locator('.chip-name');
+	await expect(selected).toHaveText(['Bus 001']);
+	await home.locator('svg').click();
+	await expect(page).toHaveURL('/');
+	await expect(empty).toBeVisible();
+	await page.goBack();
+	await expect(selected).toHaveText(['Bus 001']);
+
+	await page.getByRole('button', { name: /002 Jersey City/ }).click();
+	await expect(selected).toHaveText(['Bus 001', 'Bus 002']);
+	const barChart = page.getByRole('button', { name: 'Bar chart' });
+	const fareRecovery = page.getByRole('button', { name: 'Fare recovery', exact: true });
+	await barChart.click();
+	await fareRecovery.click();
+	await home.click();
+	await expect(page).toHaveURL('/');
+	await expect(empty).toBeVisible();
+	await page.goBack();
+	await expect(selected).toHaveText(['Bus 001', 'Bus 002']);
+	await expect(barChart).toHaveAttribute('aria-pressed', 'true');
+	await expect(fareRecovery).toHaveAttribute('aria-pressed', 'true');
+	await page.goForward();
+	await expect(empty).toBeVisible();
+});
+
+test('shows one timetable illustration per selected mode', async ({ page }) => {
+	await page.goto('/?lines=bus-001');
+	const art = page.locator('img.timetable');
+	const newark = page.locator('[data-line="bus-001"]');
+	async function expectArtwork(...files: string[]) {
+		await expect(art).toHaveCount(files.length);
+		for (const [index, file] of files.entries()) {
+			const image = art.nth(index);
+			await expect(image).toBeVisible();
+			await expect(image).toHaveAttribute('alt', '');
+			await expect(image).toHaveAttribute('src', new RegExp('timetables/' + file + '\\.svg$'));
+			await image.evaluate((el: HTMLImageElement) => el.decode());
+		}
+	}
+	await expectArtwork('bus');
+	await expect(newark).toBeVisible();
+	await expect(page.getByText(selectionCount)).toHaveCount(0);
+	await page.getByRole('button', { name: 'Rail', exact: true }).click();
+	await expectArtwork('bus');
+	await expect(newark).toBeVisible();
+	await page.getByRole('button', { name: 'Northeast Corridor' }).click();
+	await page.getByRole('button', { name: 'Light rail', exact: true }).click();
+	await expectArtwork('bus', 'rail');
+	await expect(page.getByText(selectionCount)).toHaveCount(0);
+	await expect(page.getByText('Line comparison', { exact: true })).toHaveCount(0);
+	await expect(page.getByRole('img')).toHaveAccessibleName(/Bus 001 .*Northeast Corridor/);
+	await page.getByRole('button', { name: 'Hudson-Bergen Light Rail' }).click();
+	await expectArtwork('bus', 'rail', 'light-rail');
+	await page.getByRole('button', { name: 'Bus', exact: true }).click();
+	await page.getByRole('button', { name: /002 Jersey City/ }).click();
+	await expectArtwork('bus', 'rail', 'light-rail');
+	await page.getByRole('button', { name: 'Remove Bus 001' }).click();
+	await expectArtwork('bus', 'rail', 'light-rail');
+	await page.getByRole('button', { name: 'Remove Bus 002' }).click();
+	await expectArtwork('rail', 'light-rail');
+	await page.getByRole('button', { name: 'Clear all' }).click();
+	await expectArtwork('bus');
+	await page.getByRole('button', { name: 'Light rail', exact: true }).click();
+	await expectArtwork('light-rail');
+	await expect(page.getByRole('img')).toHaveCount(0);
+	await page.goBack();
+	await expectArtwork('rail', 'light-rail');
+});
+
+test('shares an ordered selection across modes in a fresh tab', async ({ page }) => {
+	await page.goto('/?source=newsletter#chart');
+	await page.getByRole('button', { name: '001 Newark', exact: true }).click();
+	await page.getByRole('button', { name: 'Rail', exact: true }).click();
+	await page.getByRole('button', { name: 'Montclair-Boonton to Hoboken' }).click();
+	await page.getByRole('button', { name: 'Light rail', exact: true }).click();
+	await page.getByRole('button', { name: 'Hudson-Bergen Light Rail' }).click();
+	await expect(page).toHaveURL(
+		(url) => url.searchParams.get('lines') === 'bus-001,rail-MOBO-HOB,light_rail-HBLR'
+	);
+	const url = new URL(page.url());
+	expect(url.searchParams.get('source')).toBe('newsletter');
+	expect(url.hash).toBe('#chart');
+
+	const shared = await page.context().newPage();
+	await shared.goto(page.url());
+	await expect(shared.locator('.chip-name')).toHaveText([
+		'Bus 001',
+		'Montclair-Boonton to Hoboken',
+		'Hudson-Bergen Light Rail'
+	]);
+	await expect(shared.locator('g[data-line]')).toHaveCount(3);
+	await shared.close();
+	await page.getByRole('button', { name: 'Clear all' }).click();
+	await expect(page).toHaveURL('/?source=newsletter#chart');
+});
+
+test('undoing consecutive selections preserves Forward history', async ({ page }) => {
+	await page.goto('/');
+	const first = page.getByRole('button', { name: '001 Newark', exact: true });
+	const second = page.getByRole('button', { name: /002 Jersey City/ });
+	const selected = page.locator('.chip-name');
+	await first.click();
+	await second.click();
+	await expect(selected).toHaveText(['Bus 001', 'Bus 002']);
+
+	await second.click();
+	await expect(page).toHaveURL('/?lines=bus-001');
+	await expect(second).toHaveAttribute('aria-pressed', 'false');
+	await page.getByRole('button', { name: 'Remove Bus 001' }).click();
+	await expect(page).toHaveURL('/');
+	await expect(selected).toHaveCount(0);
+
+	await page.goForward();
+	await expect(selected).toHaveText(['Bus 001']);
+	await page.goForward();
+	await expect(selected).toHaveText(['Bus 001', 'Bus 002']);
+});
+
+test('unchecking after a reload returns to the previous URL', async ({ page }) => {
+	const original = '/?source=newsletter&lines=rail-NEC#chart';
+	await page.goto(original);
+	const coast = page.getByRole('button', { name: 'NJCL North Jersey Coast Line', exact: true });
+	await coast.click();
+	const comparison = '/?source=newsletter&lines=rail-NEC,rail-NJCL#chart';
+	await expect(page).toHaveURL(comparison);
+	await page.reload();
+	await expect(coast).toHaveAttribute('aria-pressed', 'true');
+	await coast.click();
+	await expect(page).toHaveURL(original);
+	await page.goForward();
+	await expect(page).toHaveURL(comparison);
+	await expect(coast).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('restores selections with Back and Forward through removal and clearing', async ({ page }) => {
+	await page.goto('/');
+	const selected = page.locator('.chip-name');
+	const empty = page.getByRole('heading', { name: 'Select a line to start' });
+	await expect(empty).toBeVisible();
+	await page.getByRole('button', { name: '001 Newark', exact: true }).click();
+	await expect(page).toHaveURL('/?lines=bus-001');
+	await expect(selected).toHaveText(['Bus 001']);
+	await page.getByRole('button', { name: /002 Jersey City/ }).click();
+	await expect(selected).toHaveText(['Bus 001', 'Bus 002']);
+	await page.getByRole('button', { name: 'Remove Bus 001' }).click();
+	await expect(page).toHaveURL((url) => url.searchParams.get('lines') === 'bus-002');
+	await page.getByRole('button', { name: 'Clear all' }).click();
+	await expect(page).toHaveURL('/');
+	await expect(empty).toBeVisible();
+
+	await page.goBack();
+	await expect(selected).toHaveText(['Bus 002']);
+	await expect(page.locator('[data-line="bus-002"] line').first()).toHaveAttribute(
+		'stroke',
+		'#14813d'
+	);
+	await page.goBack();
+	await expect(selected).toHaveText(['Bus 001', 'Bus 002']);
+	await page.goBack();
+	await expect(selected).toHaveText(['Bus 001']);
+	await page.goBack();
+	await expect(page).toHaveURL('/');
+	await expect(empty).toBeVisible();
+	await page.goForward();
+	await expect(selected).toHaveText(['Bus 001']);
+	await page.goForward();
+	await expect(selected).toHaveText(['Bus 001', 'Bus 002']);
+	await page.goForward();
+	await expect(selected).toHaveText(['Bus 002']);
+	await page.goForward();
+	await expect(empty).toBeVisible();
+	await page.reload();
+	await expect(page).toHaveURL('/');
+	await expect(empty).toBeVisible();
+});
+
+test('ignores unknown and duplicate lines in shared URLs', async ({ page }) => {
+	await page.goto('/?lines=rail-NEC,unknown,bus-002,rail-NEC');
+	await expect(page.locator('.chip-name')).toHaveText(['Northeast Corridor', 'Bus 002']);
+});
+
+test('hides routes with only partial years in searches and shared links', async ({ page }) => {
+	await page.goto('/?lines=bus-810,bus-811,bus-814,bus-815,bus-818');
+	await expect(page).toHaveURL('/');
+	await expect(page.getByText('Select a line to start')).toBeVisible();
+	const picker = page.locator('.lists');
+	await expect(picker.locator('.list-heading')).toHaveText(['Totals 4', 'Bus routes 227']);
+	const search = page.getByRole('searchbox');
+	await search.fill('brun');
+	await expect(picker.locator('.badge')).toHaveText(['068', '138']);
+	await search.fill('810');
+	await expect(picker.getByText('No matching routes.')).toBeVisible();
+	await search.press('Enter');
+	await expect(page).toHaveURL('/');
+
+	await page.goto('/?lines=bus-007,bus-316,bus-810');
+	await expect(page.locator('.chip-name')).toHaveText(['Bus 316']);
+});
+
+const lightRailDivisions = {
+	HBLR: 'Hudson-Bergen Light Rail',
+	NLR: 'Newark Light Rail',
+	RL: 'Southern Light Rail (River LINE)'
+};
+
+test('lists totals first and compares the three mode totals', async ({ page }) => {
+	await page.goto('/');
+	const picker = page.locator('.lists');
+	const options = picker.getByRole('button');
+	for (const [mode, placeholder, total, ...divisions] of [
+		[
+			'Bus',
+			'Route or total',
+			'All bus routes',
+			'Northern Division',
+			'Central Division',
+			'Southern Division'
+		],
+		[
+			'Rail',
+			'Line or total',
+			'All rail lines',
+			'Hoboken Division',
+			'Newark Division',
+			'Atlantic City Line'
+		],
+		['Light rail', 'Division or total', 'All light rail', ...Object.values(lightRailDivisions)]
+	]) {
+		await page.getByRole('button', { name: mode, exact: true }).click();
+		await expect(page.getByRole('heading', { name: 'Select lines', exact: true })).toBeVisible();
+		await expect(picker.locator('.list-heading').first()).toContainText('Totals');
+		await expect(page.getByRole('searchbox')).toHaveAttribute('placeholder', placeholder);
+		await expect(options.first()).toHaveAccessibleName(total);
+		for (const [index, division] of divisions.entries()) {
+			await expect(options.nth(index + 1)).toHaveAccessibleName(division);
+		}
+		if (mode === 'Light rail') {
+			await expect(picker.locator('.list-heading')).toHaveCount(1);
+			await expect(options).toHaveCount(divisions.length + 1);
+			await expect(picker.locator('.badge')).toHaveCount(0);
+		} else {
+			await expect(options.nth(divisions.length + 1).locator('.badge')).toBeVisible();
+		}
+		await options.first().click();
+		await expect(options.first()).toHaveAttribute('aria-pressed', 'true');
+	}
+	await expect(page).toHaveURL('/?lines=bus-ALL,rail-ALL,light_rail-ALL');
+	await page.reload();
+	await expect(page.locator('.summary strong')).toHaveText('216,055,439');
+	await expect(page.getByText(selectionCount)).toHaveCount(0);
+	await expect(page.getByRole('img')).toHaveAccessibleName(
+		/FY 2026 All bus routes 130,225,270, All rail lines 63,113,728, All light rail 22,716,441/
+	);
+	await page.getByRole('button', { name: /FY 2019 / }).focus();
+	await expect(page.locator('.summary')).toContainText('2 of 3 series');
+	await expect(page.locator('.summary strong')).toHaveText('179,589,900');
+	await page.getByRole('button', { name: 'Fare recovery', exact: true }).click();
+	await expect(page.getByRole('row', { name: /FY 2026/ }).getByRole('cell')).toHaveText([
+		'28.1%',
+		'36.0%',
+		'10.4%'
+	]);
+});
+
+test('division icons show each share of full-year trips on the same mode', async ({ page }) => {
+	await page.goto('/');
+	const picker = page.locator('.lists');
+	for (const [mode, shares] of [
+		[
+			'Bus',
+			{ 'Northern Division': '49.7%', 'Central Division': '40.7%', 'Southern Division': '9.6%' }
+		],
+		[
+			'Light rail',
+			{
+				[lightRailDivisions.HBLR]: '70.4%',
+				[lightRailDivisions.NLR]: '22.2%',
+				[lightRailDivisions.RL]: '7.4%'
+			}
+		],
+		[
+			'Rail',
+			{ 'Hoboken Division': '38.8%', 'Newark Division': '60.4%', 'Atlantic City Line': '0.8%' }
+		]
+	] as const) {
+		await page.getByRole('button', { name: mode, exact: true }).click();
+		const slices = new Set<string>();
+		for (const [name, percent] of Object.entries(shares)) {
+			const row = picker.getByRole('button', { name, exact: true });
+			await expect(row).toHaveAccessibleDescription(
+				`${percent} of FY 2026 ${mode.toLowerCase()} trips`
+			);
+			const slice = row.locator('svg path[fill="currentColor"]');
+			slices.add((await slice.getAttribute('d'))!);
+		}
+		expect(slices.size).toBe(3);
+	}
+
+	await page.getByRole('searchbox').fill('Atlantic City');
+	const row = picker.getByRole('button', { name: 'Atlantic City Line', exact: true });
+	const icon = row.locator(':scope > svg');
+	await icon.hover();
+	await expect(page.getByRole('tooltip')).toHaveText('0.8% of FY 2026 rail trips');
+	await icon.click();
+	await expect(row).toHaveAttribute('aria-pressed', 'true');
+	await expect(page.getByRole('tooltip')).toBeHidden();
+});
+
+test('counts overlapping bus selections once and exports each series', async ({ page }) => {
+	await page.goto('/?lines=bus-006');
+	const search = page.getByRole('searchbox');
+	await search.fill('northern');
+	await search.press('Enter');
+	await expect(page).toHaveURL('/?lines=bus-006,bus-NORTHERN');
+	const trips = page.locator('.summary strong');
+	// Greenville's 006 is already part of the Northern Division.
+	await expect(trips).toHaveText('64,703,882');
+	await expect(page.getByText(selectionCount)).toHaveCount(0);
+	await search.fill('001');
+	await search.press('Enter');
+	await expect(trips).toHaveText('68,747,037');
+	await search.clear();
+	await page.getByRole('button', { name: 'All bus routes', exact: true }).click();
+	await expect(trips).toHaveText('130,225,270');
+	await expect(page.locator('g[data-line]')).toHaveCount(4);
+	await page.getByRole('button', { name: /FY 2019 / }).focus();
+	await expect(trips).toHaveText('155,060,500');
+	const pending = page.waitForEvent('download');
+	await page.getByText('Download CSV').click();
+	const download = await pending;
+	const csv = await readFile(await download.path(), 'utf8');
+	expect(csv).toContain('"bus","NORTHERN","Northern Division","2026","64703882",,"sum"');
+	expect(csv).toContain('"bus","ALL","All bus routes","2026","130225270","0.281"');
+});
+
+test('adds individual lines and the rest of one division as separate history steps', async ({
+	page
+}) => {
+	const original = '/?lines=rail-NEWARK,rail-HOBOKEN,rail-MNE';
+	await page.goto(original);
+	const newark = page.getByRole('region', { name: 'Newark Division lines' });
+	const hoboken = page.getByRole('region', { name: 'Hoboken Division lines' });
+	const coast = newark.getByRole('button', { name: /^NJCL.*North Jersey Coast Line/ });
+	await expect(hoboken.getByRole('button', { name: /^MNE\b/ })).toHaveAttribute(
+		'aria-pressed',
+		'true'
+	);
+	await coast.click();
+	await expect(coast).toHaveAttribute('aria-pressed', 'true');
+	await expect(page).toHaveURL(original + ',rail-NJCL');
+	await newark.getByRole('button', { name: 'Select all' }).click();
+	const comparison = original + ',rail-NJCL,rail-NEC,rail-RVL';
+	await expect(page).toHaveURL(comparison);
+	await expect(page.locator('.summary strong')).toHaveText('62,613,042');
+	await page.goBack();
+	await expect(page).toHaveURL(original + ',rail-NJCL');
+	await page.goForward();
+	await expect(page).toHaveURL(comparison);
+	await page.reload();
+	await expect(
+		newark.getByRole('button', { name: /^(NEC|NJCL|RVL)\b/, pressed: true })
+	).toHaveCount(3);
+	await newark.getByRole('button', { name: 'Deselect all' }).click();
+	await expect(page).toHaveURL(original);
+	await expect(coast).toHaveAttribute('aria-pressed', 'false');
+	await page.getByRole('button', { name: /^Remove Hoboken Division/ }).click();
+	await expect(hoboken).toHaveCount(0);
+	await expect(page).toHaveURL('/?lines=rail-NEWARK,rail-MNE');
+});
+
+test('shows eligible division members independently of the picker', async ({ page }) => {
+	await page.goto('/?lines=bus-NORTHERN');
+	await page.getByRole('button', { name: 'Rail', exact: true }).click();
+	const northern = page.getByRole('region', { name: 'Northern Division routes' });
+	await northern.getByRole('button', { name: 'Show all 79 routes' }).click();
+	await expect(northern.getByRole('button', { name: /^Bus 043\b/ })).toHaveCount(0);
+	const route = northern.getByRole('button', { name: /^Bus 083 Hackensack/ });
+	await route.click();
+	await expect(page.locator('g[data-line="bus-083"] line').first()).toBeVisible();
+	await expect(page.locator('.summary strong')).toHaveText('64,703,882');
+	await northern.getByRole('button', { name: 'Show fewer routes' }).click();
+	await expect(route).toHaveAttribute('aria-pressed', 'true');
+	await page.getByRole('button', { name: 'Bus', exact: true }).click();
+	await expect(
+		page.locator('.lists').getByRole('button', { name: /083 Hackensack/ })
+	).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('adds all routes in a bus division on a narrow phone', async ({ page }) => {
+	await page.setViewportSize({ width: 320, height: 760 });
+	await page.goto('/?lines=bus-NORTHERN,bus-001');
+	const northern = page.getByRole('region', { name: 'Northern Division routes' });
+	const routes = northern.getByRole('button', { name: /^Bus \d{3}/ });
+	await expect(routes).toHaveCount(79);
+	await expect(northern.getByRole('button', { name: /^Bus 006.*Ocean Avenue/ })).toBeVisible();
+	await northern.getByRole('button', { name: 'Select all' }).click();
+	await expect(northern.getByRole('button', { name: /^Bus \d{3}/, pressed: true })).toHaveCount(79);
+	const chart = page.getByRole('group', { name: 'Selected lines' });
+	await expect(chart.getByRole('button')).toHaveCount(81);
+	await expect(page.locator('.summary strong')).toHaveText('68,747,037');
+	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+	await page.goBack();
+	await expect(page).toHaveURL('/?lines=bus-NORTHERN,bus-001');
+});
+
+test('compares rail divisions on a phone without inferring fare recovery', async ({ page }) => {
+	await page.setViewportSize({ width: 320, height: 760 });
+	await page.goto('/');
+	await page.getByRole('button', { name: 'Rail', exact: true }).click();
+	await expect(page.getByRole('button', { name: 'NEC Northeast Corridor' })).toBeInViewport();
+	for (const name of ['Hoboken Division', 'Newark Division', 'Atlantic City Line']) {
+		await page.getByRole('button', { name, exact: true }).click();
+	}
+	await page.getByRole('button', { name: 'Done' }).click();
+	await expect(page).toHaveURL('/?lines=rail-HOBOKEN,rail-NEWARK,rail-ATLANTIC-CITY');
+	await expect(page.locator('.summary strong')).toHaveText('63,113,728');
+	await expect(page.getByRole('row', { name: /FY 2026/ }).getByRole('cell')).toHaveText([
+		'24,485,715',
+		'38,127,327',
+		'500,686'
+	]);
+	await page.getByRole('button', { name: 'Fare recovery', exact: true }).click();
+	await expect(page.getByText('No annual fare recovery figures')).toBeVisible();
+	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
+test('shows and shares every commuter rail line by abbreviation', async ({ page }) => {
+	const lines = {
+		NEC: 'Northeast Corridor',
+		NJCL: 'North Jersey Coast Line',
+		RVL: 'Raritan Valley',
+		MNE: 'Morristown / Morris & Essex',
+		'MOBO-HOB': 'Montclair-Boonton to Hoboken',
+		MNEG: 'Gladstone Branch',
+		'MOBO-NYP': 'Montclair-Boonton to New York',
+		PVL: 'Pascack Valley',
+		MNBN: 'Main / Bergen County',
+		PJL: 'Port Jervis',
+		ACRL: 'Atlantic City'
+	};
+	await page.goto('/');
+	await page.getByRole('button', { name: 'Rail', exact: true }).click();
+	await expect(page.locator('.route .badge.rail')).toHaveCount(Object.keys(lines).length);
+	for (const [code, name] of Object.entries(lines)) {
+		await page.getByRole('searchbox').fill(code.toLowerCase());
+		const route = page.getByRole('button', { name: `${code} ${name}`, exact: true });
+		await expect(route.locator('.badge')).toHaveText(code);
+		await route.click();
+	}
+	const ids = Object.keys(lines).map((code) => 'rail-' + code);
+	await expect(page).toHaveURL((url) => url.searchParams.get('lines') === ids.join(','));
+	await page.reload();
+	await expect(page.locator('.chip-name')).toHaveText(Object.values(lines));
+	await page.goBack();
+	await expect(page.locator('.chip-name')).toHaveText(Object.values(lines).slice(0, -1));
+	await page.goForward();
+	await expect(page.locator('.chip-name')).toHaveText(Object.values(lines));
+});
+
+test('searches and shares light rail divisions by abbreviation', async ({ page }) => {
+	await page.goto('/');
+	await page.getByRole('button', { name: 'Light rail', exact: true }).click();
+	const search = page.getByRole('searchbox');
+	const matches = page.locator('.lists').getByRole('button');
+	await search.fill('River');
+	await expect(matches).toHaveAccessibleName(lightRailDivisions.RL);
+	for (const [code, name] of Object.entries(lightRailDivisions)) {
+		await search.fill(code.toLowerCase());
+		await expect(matches).toHaveAccessibleName(name);
+		await matches.click();
+	}
+	await expect(page).toHaveURL('/?lines=light_rail-HBLR,light_rail-NLR,light_rail-RL');
+	await page.reload();
+	await expect(page.locator('.chip-name')).toHaveText(Object.values(lightRailDivisions));
+});
+
+test('counts light rail divisions once and retains their reported fare recovery', async ({
+	page
+}) => {
+	await page.goto('/?lines=light_rail-HBLR,light_rail-NLR,light_rail-RL');
+	const trips = page.locator('.summary strong');
+	await expect(trips).toHaveText('22,716,441');
+	const partial = page
+		.getByRole('row', { name: /FY 2018/ })
+		.getByRole('cell')
+		.first();
+	await partial.locator('summary').click();
+	await expect(partial).toContainText('7,761,990 est. trips');
+	await page.getByRole('button', { name: 'All light rail', exact: true }).click();
+	await expect(trips).toHaveText('22,716,441');
+	const latest = page.getByRole('row', { name: /FY 2026/ }).getByRole('cell');
+	await expect(latest).toHaveText(['15,992,819', '5,052,624', '1,670,998', '22,716,441']);
+	await page.getByRole('button', { name: 'Fare recovery', exact: true }).click();
+	await expect(latest).toHaveText(['10.5%', '20.7%', '2.0%', '10.4%']);
+	const pending = page.waitForEvent('download');
+	await page.getByText('Download CSV').click();
+	const download = await pending;
+	const rows = (await readFile(await download.path(), 'utf8')).split('\r\n');
+	expect(rows[0]).toMatch(/"level"$/);
+	expect(rows.filter((row) => row.endsWith('"division"'))).toHaveLength(27);
+	expect(rows.filter((row) => row.endsWith('"mode"'))).toHaveLength(9);
+	expect(rows[9]).toMatch(/^"light_rail","HBLR",.*"2026","15992819","0.105".*"division"$/);
+});
+
+test('finds bus destinations beyond the shortened route labels', async ({ page }) => {
+	await page.goto('/');
+	await page.getByRole('searchbox').fill('Jersey City');
+	await expect(page.getByRole('button', { name: /083 Hackensack/ })).toBeVisible();
+	await expect(page.getByRole('button', { name: /084 N\. Bergen/ })).toBeVisible();
+	await expect(page.getByRole('button', { name: /153 Fairview/ })).toHaveCount(0);
+});
+
+test('uses reviewed bus names while preserving route IDs and published CSV labels', async ({
+	page
+}) => {
+	await page.goto('/');
+	const search = page.getByRole('searchbox');
+	await search.fill('Winfield');
+	await expect(
+		page.getByRole('button', { name: '056 Elizabeth – Winfield', exact: true })
+	).toBeVisible();
+
+	// The timetable and embedded route list disagree on 109, so keep Kearny.
+	await search.fill('Kearny');
+	await expect(page.getByRole('button', { name: /109 North Newark/ })).toBeVisible();
+
+	const fullName = 'Montgomery Street – West Side Avenue';
+	await search.fill(fullName);
+	const route = page.getByRole('button', {
+		name: '009 Montgomery St – West Side Ave',
+		exact: true
+	});
+	await route.hover();
+	await expect(page.getByRole('tooltip')).toHaveText(fullName);
+	await route.click();
+	await expect(page).toHaveURL('/?lines=bus-009');
+	const pending = page.waitForEvent('download');
+	await page.getByText('Download CSV').click();
+	const download = await pending;
+	const csv = await readFile(await download.path(), 'utf8');
+	expect(csv).toContain('"bus","009","MONTGOMERY ST -","2026","177453"');
+});
+
+test('shows tooltips only for shortened line names', async ({ page }) => {
+	await page.clock.install({ time: '2026-01-01T12:00:00Z' });
+	// The annual table shows line names when comparing two or more routes.
+	await page.goto('/?lines=bus-001');
+	const tooltip = page.getByRole('tooltip');
+	const heading = page.getByRole('heading', { level: 1 });
+	const search = page.getByRole('searchbox');
+	await search.fill('153');
+	const route = page.getByRole('button', { name: /153 Fairview/ });
+	const fullName = 'Fairview – Fort Lee – New York';
+	await page.clock.pauseAt('2026-01-01T12:01:00Z');
+	await route.hover();
+	await page.clock.runFor(250);
+	await heading.hover();
+	await page.clock.runFor(500);
+	await expect(tooltip).toBeHidden();
+
+	await page.getByRole('button', { name: 'Clear search' }).press('Tab');
+	await expect(route).toBeFocused();
+	await page.clock.runFor(500);
+	await expect(tooltip).toHaveText(fullName);
+	await page.keyboard.press('Escape');
+	await expect(tooltip).toBeHidden();
+
+	await route.hover();
+	await page.clock.runFor(499);
+	await expect(tooltip).toBeHidden();
+	await page.clock.runFor(1);
+	await expect(tooltip).toHaveText(fullName);
+	await expect(tooltip).toHaveCSS('color', 'rgb(255, 255, 255)');
+	await expect(tooltip).toHaveCSS('background-color', 'rgb(38, 38, 38)');
+	await route.click();
+	for (const label of [
+		page.getByRole('button', { name: 'Remove Bus 153' }),
+		page.getByRole('table').getByText('Bus 153', { exact: true })
+	]) {
+		await heading.hover();
+		await expect(tooltip).toBeHidden();
+		await label.hover();
+		await page.clock.runFor(500);
+		await expect(tooltip).toHaveText(fullName);
+	}
+	await search.fill('010');
+	await page.getByRole('button', { name: /010 Bayonne – Jersey City/ }).hover();
+	await page.clock.runFor(500);
+	await expect(tooltip).toBeHidden();
+	await page.getByRole('button', { name: 'Rail', exact: true }).click();
+	await search.press('Tab');
+	await expect(page.getByRole('button', { name: 'All rail lines' })).toBeFocused();
+	await page.clock.runFor(500);
+	await expect(tooltip).toBeHidden();
+});
+
+test('places the line tooltip below the label unless it would run off screen', async ({ page }) => {
+	await page.goto('/');
+	// Keep the route visible when resizing, independent of the number of totals.
+	await page.getByRole('searchbox').fill('001');
+	const route = page.getByRole('button', { name: '001 Newark', exact: true });
+	const tooltip = page.getByRole('tooltip');
+	await route.hover();
+	await expect(tooltip).toBeVisible();
+	const { y: top, height } = (await route.boundingBox())!;
+	const bottom = top + height;
+	expect(await tooltip.evaluate((el) => el.getBoundingClientRect().top)).toBeGreaterThan(bottom);
+
+	await page.setViewportSize({ width: page.viewportSize()!.width, height: Math.ceil(bottom) + 10 });
+	await expect
+		.poll(() => tooltip.evaluate((el) => el.getBoundingClientRect().bottom))
+		.toBeLessThan(top);
+});
+
+test('starts both vertical scales at zero for one or more lines', async ({ page }) => {
+	await page.goto('/?lines=bus-001');
+	const baseline = page.getByRole('img').locator('text[text-anchor="end"]').first();
+	async function checkScales() {
+		for (const name of ['Line chart', 'Bar chart']) {
+			await page.getByRole('button', { name }).click();
+			await page.getByRole('button', { name: 'Ridership', exact: true }).click();
+			await expect(baseline).toHaveText('0');
+			await page.getByRole('button', { name: 'Fare recovery', exact: true }).click();
+			await expect(baseline).toHaveText('0%');
+		}
+	}
+	await checkScales();
+	await page.getByRole('button', { name: /002 Jersey City/ }).click();
+	await checkScales();
+});
+
+test('uses a solid line for every full year and preserves gaps', async ({ page }) => {
+	await page.goto('/?lines=bus-001');
+	await expect(page.getByRole('img')).toHaveAccessibleName(/FY 2019 estimated 4,339,051/);
+	await expect(page.getByRole('heading', { name: 'Newark', exact: true })).toHaveCount(0);
+	const newark = page.locator('[data-line="bus-001"]');
+	await expect(newark.locator('line')).toHaveCount(7);
+	await expect(newark.locator('line[stroke-dasharray]')).toHaveCount(0);
+	await expect(newark.locator('circle[r="5"][fill="#1162ce"]')).toHaveCount(8);
+	await page.getByRole('button', { name: /FY 2021 estimated/ }).hover();
+	await expect(page.getByText('2,846,845 trips')).toBeVisible();
+	await page.getByRole('button', { name: 'Clear all' }).click();
+	await page.getByRole('searchbox').fill('153');
+	await page.getByRole('button', { name: /153 Fairview/ }).click();
+	await expect(page.getByRole('img')).toHaveAccessibleName(
+		/FY 2020 unavailable, FY 2021 unavailable/
+	);
+	await page
+		.getByRole('row', { name: /FY 2020/ })
+		.locator('summary')
+		.click();
+	await expect(page.getByText('19,099 est. trips', { exact: false })).toBeVisible();
+});
+
+test('searches and downloads a route, preserving recovery ratios above 100%', async ({ page }) => {
+	await page.goto('/');
+	await page.getByRole('searchbox').fill('American Dream');
+	await page.getByRole('button', { name: /355 American/ }).click();
+	await page.getByRole('button', { name: 'Fare recovery', exact: true }).click();
+	await page.getByRole('button', { name: 'Bar chart' }).click();
+	await expect(page.getByRole('img')).toHaveAccessibleName(/FY 2026 169.7%/);
+	const pending = page.waitForEvent('download');
+	await page.getByText('Download CSV').click();
+	const download = await pending;
+	expect(download.suggestedFilename()).toBe('njtransit-bus-355.csv');
+	const rows = (await readFile(await download.path(), 'utf8')).split('\r\n');
+	expect(rows).toHaveLength(10);
+	expect(rows[9]).toContain('"2026","164842","1.697","reported"');
+});
+
+test('shows the selected lines and compares their combined trips with the previous FY', async ({
+	page
+}) => {
+	await page.goto('/?lines=bus-001');
+	const summary = page.locator('.summary');
+	const lines = page.getByRole('group', { name: 'Selected lines' });
+	const changes = lines.locator('.delta');
+	const first = lines.getByRole('button', { name: 'Remove Bus 001' });
+	const second = lines.getByRole('button', { name: 'Remove Bus 002' });
+	async function expectReading(year: number, trips: string, change: string) {
+		await expect(summary).toContainText('Passenger trips in FY ' + year);
+		await expect(summary.locator('strong')).toHaveText(trips);
+		await expect(summary.locator('.delta')).toHaveText(change);
+		await expect(summary.locator('.vs')).toHaveText('vs FY ' + (year - 1));
+	}
+
+	await expect(first).toContainText('4,043,155');
+	await expect(changes).toHaveCount(0);
+	await expectReading(2026, '4,043,155', '−9.2%');
+	await page.getByRole('button', { name: /002 Jersey City/ }).click();
+	await expect(second).toContainText('509,822');
+	await expect(changes).toHaveText(['−9.2%', '+0.9%']);
+	await expectReading(2026, '4,552,977', '−8.2%');
+
+	const previous = page.getByRole('button', { name: /FY 2025 Bus 001/ });
+	await previous.focus();
+	await expectReading(2025, '4,957,931', '+12.9%');
+	await expect(first).toContainText('4,452,460');
+	await expect(second).toContainText('505,471');
+	// Bus 002 reported zero trips in FY 2024.
+	await expect(changes).toHaveText(['+1.4%', '—']);
+	await previous.press('Escape');
+	await expect(changes).toHaveText(['−9.2%', '+0.9%']);
+	await expectReading(2026, '4,552,977', '−8.2%');
+
+	await first.click();
+	await expect(changes).toHaveCount(0);
+	await expectReading(2026, '509,822', '+0.9%');
+	await second.click();
+	await expect(page).toHaveURL('/');
+	await expect(lines).toHaveCount(0);
+	await expect(summary).toHaveCount(0);
+});
+
+test('distinguishes a missing line from zero trips when changing years on a phone', async ({
+	page
+}) => {
+	await page.setViewportSize({ width: 320, height: 800 });
+	await page.goto('/');
+	await page.getByRole('button', { name: 'Choose bus routes' }).click();
+	await page.getByRole('button', { name: '001 Newark', exact: true }).click();
+	await page.getByRole('button', { name: /002 Jersey City/ }).click();
+	await page.getByRole('button', { name: 'Done' }).click();
+	const summary = page.locator('.summary');
+	const second = page.getByRole('button', { name: 'Remove Bus 002' });
+	await page.getByRole('button', { name: /FY 2024 Bus 001/ }).focus();
+	await expect(summary.locator('strong')).toHaveText('4,390,060');
+	await expect(second.locator('b')).toHaveText('0');
+	await expect(page.locator('.chip .delta')).toHaveText(['+8.1%', '—']);
+	await expect(summary.locator('.delta')).toHaveText('—');
+
+	await page.getByRole('button', { name: /FY 2023 Bus 001/ }).focus();
+	await expect(summary).toContainText('1 of 2 lines');
+	await expect(summary.locator('strong')).toHaveText('4,062,732');
+	await expect(second.locator('b')).toHaveText('—');
+	await expect(page.locator('.chip .delta')).toHaveText(['+10.7%', '—']);
+	await expect(summary.locator('.delta')).toHaveText('—');
+	await second.click();
+	await expect(second).toHaveCount(0);
+	await expect(summary.locator('strong')).toHaveText('4,043,155');
+});
+
+test('compares routes, preserves missing years, and clears the whole selection', async ({
+	page
+}) => {
+	await page.goto('/?lines=bus-001');
+	const route = page.getByRole('button', { name: /010 Bayonne/ });
+	await route.click();
+	await expect(route).toHaveAttribute('aria-pressed', 'true');
+	await page.getByRole('searchbox').fill('153');
+	await page.getByRole('button', { name: /153 Fairview/ }).click();
+	const chart = page.getByRole('img');
+	await expect(chart).toHaveAccessibleName(
+		/FY 2026 Bus 001 4,043,155, Bus 010 1,782,398, Bus 153 19,675/
+	);
+	await expect(chart.locator('[data-line="bus-153"] line')).toHaveCount(4);
+	const first = page.getByRole('button', { name: 'Remove Bus 001' });
+	const second = page.getByRole('button', { name: 'Remove Bus 010' });
+	const color = await chart.locator('[data-line="bus-010"] line').first().getAttribute('stroke');
+	await page.getByRole('button', { name: /FY 2020 Bus 001/ }).hover();
+	await expect(first).toContainText('3,598,760');
+	await expect(page.getByRole('button', { name: 'Remove Bus 153' })).toContainText('—');
+	await first.click();
+	await expect(chart.locator('[data-line="bus-010"] line').first()).toHaveAttribute(
+		'stroke',
+		color!
+	);
+	await second.click();
+	await expect(chart).toHaveAccessibleName(/FY 2026 19,675/);
+	await expect(page.locator('.chip-name')).toHaveText(['Bus 153']);
+	await expect(page.getByRole('heading', { name: /^Fairview/ })).toHaveCount(0);
+	await page.getByRole('button', { name: /153 Fairview/ }).click();
+	await expect(chart).toHaveCount(0);
+	await expect(page).toHaveURL('/');
+	await expect(page.getByRole('button', { name: 'Clear all' })).toBeDisabled();
+	await page.getByRole('searchbox').fill('001');
+	await page.getByRole('searchbox').press('Enter');
+	await expect(chart).toHaveAccessibleName(/FY 2026 4,043,155/);
+});
+
+test('compares all modes on either chart and exports every selected line', async ({ page }) => {
+	await page.goto('/?lines=bus-001');
+	await page.getByRole('button', { name: 'Rail', exact: true }).click();
+	await page.getByRole('button', { name: 'Northeast Corridor' }).click();
+	await page.getByRole('button', { name: 'Light rail', exact: true }).click();
+	await page.getByRole('button', { name: 'Hudson-Bergen Light Rail' }).click();
+	const chart = page.getByRole('img');
+	await expect(chart).toHaveAccessibleName(
+		/FY 2026 Bus 001 4,043,155, Northeast Corridor 23,094,226, Hudson-Bergen Light Rail 15,992,819/
+	);
+	const colors = ['#1162ce', '#14813d', '#d13232'];
+	const series = chart.locator('g[data-line]');
+	for (const [i, color] of colors.entries()) {
+		await expect(series.nth(i).locator('line').first()).toHaveAttribute('stroke', color);
+	}
+	await page.getByRole('button', { name: 'Bar chart' }).click();
+	await expect(chart.locator('g[data-line] rect')).toHaveCount(20);
+	await expect(page.locator('.summary strong')).toHaveText('43,130,200');
+	await expect(page.locator('.summary .delta')).toHaveText('+1.7%');
+	await expect(page.locator('.chip .delta')).toHaveText(['−9.2%', '+4.2%', '+1.2%']);
+	for (const [i, color] of colors.entries()) {
+		await expect(series.nth(i).locator(`rect:not([fill="${color}"])`)).toHaveCount(0);
+	}
+	await page.getByRole('button', { name: 'Fare recovery', exact: true }).click();
+	await expect(chart.locator('g[data-line] rect')).toHaveCount(9);
+	await expect(page.locator('.summary strong')).toHaveCount(0);
+	await expect(page.locator('.chip .delta')).toHaveCount(0);
+	await expect(page.getByRole('button', { name: 'Remove Bus 001' })).toContainText('20.4%');
+	await expect(page.getByRole('row', { name: /FY 2026/ })).toHaveText(/20.4%.*51.5%.*10.5%/);
+	const pending = page.waitForEvent('download');
+	await page.getByText('Download CSV').click();
+	const download = await pending;
+	expect(download.suggestedFilename()).toBe('njtransit-comparison.csv');
+	const rows = (await readFile(await download.path(), 'utf8')).split('\r\n');
+	expect(rows).toHaveLength(28);
+	expect(rows[9]).toContain('"2026","4043155","0.204"');
+	expect(rows[18]).toContain('"2026","23094226","0.515"');
+	expect(rows[27]).toContain('"2026","15992819","0.105"');
+	await page.getByRole('button', { name: 'Clear all' }).click();
+	await expect(page.getByRole('heading', { name: 'Select a division to start' })).toBeVisible();
+	await expect(page.getByRole('table')).toHaveCount(0);
+	await expect(chart).toHaveCount(0);
+	await expect(page.getByText('Download CSV')).toHaveCount(0);
+});
+
+test('compares multiple selected lines on a narrow screen', async ({ page }) => {
+	await page.setViewportSize({ width: 320, height: 760 });
+	await page.goto('/');
+	const title = page.getByRole('heading', { name: 'Select lines', exact: true });
+	await expect(title).toBeVisible();
+	await page.getByRole('button', { name: 'Rail', exact: true }).click();
+	await page.getByRole('button', { name: 'Northeast Corridor' }).click();
+	await page.getByRole('button', { name: 'ACRL Atlantic City', exact: true }).click();
+	await page.getByRole('button', { name: 'Light rail', exact: true }).click();
+	await expect(title).toBeVisible();
+	const riverLine = page.getByRole('button', { name: /River LINE/ });
+	await expect(riverLine).toBeInViewport({ ratio: 1 });
+	await riverLine.click();
+	await page.getByRole('button', { name: 'Done' }).click();
+	await expect(title).toBeVisible();
+	await expect(page.getByRole('img')).toHaveAccessibleName(
+		/FY 2026 Northeast Corridor 23,094,226, Atlantic City 500,686, Southern Light Rail \(River LINE\) 1,670,998/
+	);
+	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+	await page.getByRole('button', { name: 'About the data' }).click();
+	await expect(page.getByRole('dialog')).toBeVisible();
+	await page.keyboard.press('Escape');
+	await expect(page.getByRole('dialog')).toBeHidden();
+	await page.getByRole('button', { name: 'Clear all' }).click();
+	await expect(page.getByRole('img')).toHaveCount(0);
+});

@@ -1,0 +1,41 @@
+<script lang="ts">
+	import BusIcon from 'phosphor-svelte/lib/BusIcon';
+	import CaretDownIcon from 'phosphor-svelte/lib/CaretDownIcon';
+	import ChartBarIcon from 'phosphor-svelte/lib/ChartBarIcon';
+	import ChartLineIcon from 'phosphor-svelte/lib/ChartLineIcon';
+	import CheckIcon from 'phosphor-svelte/lib/CheckIcon';
+	import ChecksIcon from 'phosphor-svelte/lib/ChecksIcon';
+	import CircleIcon from 'phosphor-svelte/lib/CircleIcon';
+	import DownloadSimpleIcon from 'phosphor-svelte/lib/DownloadSimpleIcon';
+	import InfoIcon from 'phosphor-svelte/lib/InfoIcon';
+	import MagnifyingGlassIcon from 'phosphor-svelte/lib/MagnifyingGlassIcon';
+	import TrainIcon from 'phosphor-svelte/lib/TrainIcon';
+	import TramIcon from 'phosphor-svelte/lib/TramIcon';
+	import XCircleIcon from 'phosphor-svelte/lib/XCircleIcon';
+	import XIcon from 'phosphor-svelte/lib/XIcon';
+
+	const icons = {
+		bus: BusIcon,
+		rail: TrainIcon,
+		light_rail: TramIcon,
+		mode: CircleIcon,
+		info: InfoIcon,
+		search: MagnifyingGlassIcon,
+		download: DownloadSimpleIcon,
+		line: ChartLineIcon,
+		bar: ChartBarIcon,
+		check: CheckIcon,
+		checks: ChecksIcon,
+		clear: XCircleIcon,
+		close: XIcon,
+		down: CaretDownIcon
+	};
+	let {
+		name,
+		size = 18,
+		filled = false
+	}: { name: keyof typeof icons; size?: number; filled?: boolean } = $props();
+	let Glyph = $derived(icons[name]);
+</script>
+
+<Glyph {size} weight={filled ? 'fill' : undefined} aria-hidden="true" />

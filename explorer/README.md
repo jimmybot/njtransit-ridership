@@ -1,0 +1,115 @@
+# NJ Transit Ridership Explorer
+
+Select Bus, Rail, or Light rail. Each list starts with Totals. Bus and Rail also list individual routes and lines. Search by route number, line name, or division. On a phone, open the list and tap Done when you finish selecting. Select an item again to remove it, use the × beside its chart label, or choose Clear all.
+
+The homepage opens with no lines selected. Copy the address bar link to share your selection in order. For example, `?lines=bus-001,rail-NEC,light_rail-HBLR` opens Bus 001, the Northeast Corridor, and Hudson-Bergen Light Rail. Clearing all lines or removing the last one removes the `lines` parameter.
+
+Use Back and Forward to revisit previous selections. If removing a line restores the previous URL, the explorer goes back one step so you can use Forward to restore that line.
+
+Switch between ridership and fare recovery, or between lines and grouped bars. Hover, focus, or tap a year to compare the values for that year. Select a partial entry in the table to see its estimated subtotal and covered months.
+
+Hover over a shortened label in the picker, chart legend, or table header for half a second to see the full line name. Keyboard focus also shows the name on picker and legend buttons. Press Escape to dismiss it. Labels that already show the full name or have no longer description skip the tooltip.
+
+## Ridership totals
+
+Select a bus or commuter rail division to see its routes or lines above the chart. Choose one to compare it with the division, or use **Select all** to add the entire list in one step. **Deselect all** removes only that division’s individual lines. The division total stays selected.
+
+For long bus lists, choose **Show all** to expand the list. Hover over a number or focus it with the keyboard to see the route name.
+
+The picker and division lists include only routes and lines with at least one full year of reported or estimated ridership. Shared links skip routes without a full year. For eligible routes, the table and CSV retain partial-year subtotals.
+
+Each division’s pie icon shows its share of passenger trips for that mode in the latest full fiscal year. Hover over the icon for the percentage and year. The [division table](../data/derived/divisions.md#fy2026-ridership-shares) lists the FY2026 figures.
+
+Select the first option in each mode to compare all three totals, or open `?lines=bus-ALL,rail-ALL,light_rail-ALL`. The following IDs also work alongside individual lines in shared links.
+
+| Mode       | Total            | Divisions and reporting groups                       |
+| ---------- | ---------------- | ---------------------------------------------------- |
+| Bus        | `bus-ALL`        | `bus-NORTHERN`, `bus-CENTRAL`, `bus-SOUTHERN`        |
+| Rail       | `rail-ALL`       | `rail-HOBOKEN`, `rail-NEWARK`, `rail-ATLANTIC-CITY`  |
+| Light rail | `light_rail-ALL` | `light_rail-HBLR`, `light_rail-NLR`, `light_rail-RL` |
+
+Bus and commuter rail divisions add the available full-year trips for their [fixed lists of lines](../data/derived/divisions.md). Greenville stays in Northern. Atlantic City appears separately from Newark for ridership reporting. The divisions add up to the mode totals from FY2023 onward. FY2019–22 bus totals use an independent quarterly series and can differ from the sum of the divisions.
+
+Light rail has three [division totals](../data/derived/divisions.md#light-rail-divisions). Use `HBLR` for Hudson-Bergen, `NLR` for Newark, and `RL` for Southern Light Rail (River LINE) in searches and shared links. Each total covers a whole system. The reports give no separate count for services such as 8th Street–Hoboken.
+
+The headline counts overlapping selections once. For example, `?lines=bus-NORTHERN,bus-006` shows Northern and Route 006 side by side, with Northern’s total in the headline. The chart, table, and CSV keep both series. Whole modes and light rail divisions show reported fare recovery when available. Bus and commuter rail divisions have no reported ratio.
+
+## Commuter rail links
+
+Use these abbreviations in the rail search box or after `rail-` in a link. They draw on NJ Transit’s [rail schedules](https://www.transit.land/data/feeds/f-dr5-nj~transit~rail), [service alerts](https://www.njtransit.com/travel-alerts-to?line=BNTN&tab=Rail), and [service notices](https://www.njtransit.com/press-releases/nj-transit-service-plan-afternoon-commute). The explorer adds `-HOB` and `-NYP` to `MOBO` because the annual reports separate the two destinations. Search for `MOBO` to find both.
+
+| Abbreviation | Commuter rail line            |
+| ------------ | ----------------------------- |
+| `ACRL`       | Atlantic City                 |
+| `MNEG`       | Gladstone Branch              |
+| `MNBN`       | Main / Bergen County          |
+| `MOBO-HOB`   | Montclair-Boonton to Hoboken  |
+| `MOBO-NYP`   | Montclair-Boonton to New York |
+| `MNE`        | Morristown / Morris & Essex   |
+| `NJCL`       | North Jersey Coast Line       |
+| `NEC`        | Northeast Corridor            |
+| `PVL`        | Pascack Valley                |
+| `PJL`        | Port Jervis                   |
+| `RVL`        | Raritan Valley                |
+
+## Line names
+
+The December 13, 2026 [All Schedules update](../data/derived/README.md#bus-route-names) corrected 29 labels in the route picker and 19 full names used for search and tooltips. For example, search for “West Side Avenue” to find 009 Montgomery St – West Side Ave. From the repository root, run `python3 data/apply_bus_names.py --check` to verify the saved sources and labels offline.
+
+Many bus descriptions in the ridership reports end after 16 characters. The [tooltip names](src/lib/bus-names.json) expand these descriptions using NJ Transit's [FY 2019–22](https://pub.njleg.gov/publications/budget/governors-budget/2023/NJT_response_2023.pdf#page=15) and [FY 2021–24](https://pub.njleg.gov/publications/budget/governors-budget/2025/NJT_response_2025.pdf#page=32) ridership tables, [bus schedules](https://www.njtransit.com/all-schedules-to), and [New York route list](https://www.njtransit.com/getting-new-york-bus). Historical names also draw on the [route 95 notice](https://www.njtransit.com/press-releases/nj-transit-proposes-discontinuation-bus-route-95) and [July 2022 service schedule](https://www.njtransit.com/independence-day-7422).
+
+Names describe the route across the dataset. Service patterns and endpoints can vary by year. Historical records with no verified description keep their route number. CSV downloads retain the original database names.
+
+## How to read the series
+
+Ridership shows the sum of full-year trips for the selected lines. The percentage change compares that sum with the previous fiscal year. When comparing lines, each label also shows the change in that line’s trips from the previous fiscal year. A dash means the comparison lacks a full-year figure or the previous value was zero. If some lines lack data, the summary shows how many contributed and omits the combined change when the two years cover different lines. Fare recovery ratios stay separate for each line.
+
+The chart uses the same solid line for all full fiscal years. For FY2019–22, the bus and light rail figures are estimates. Each weekday, Saturday, and Sunday average is multiplied by the number of those days in its month or quarter. The resulting counts are summed from July through June. For example, FY2019 covers July 2018 through June 2019. Rounding and holiday service can affect the estimates.
+
+Annual reports supply passenger trips from FY2023 and fare recovery ratios from FY2024. Gaps indicate missing full-year values. The table and CSV retain the estimate status.
+
+## Timetable artwork
+
+With no selections, the illustration follows the active tab. Once you make a selection, the chart shows one illustration for each selected mode, in bus, rail, and light rail order. The [local SVGs](static/timetables) use NJ Transit timetable artwork in the explorer’s blue palette.
+
+- **Bus** — The [April 15, 2000 Route 40 timetable](https://web.archive.org/web/20000829090041id_/http://www.njtransit.state.nj.us/docs/Pdffiles/T0040.pdf) contains the same illustration as the [October 16, 1999 cover](https://i.ebayimg.com/images/g/HzkAAOSwUllk64Qq/s-l1600.jpg). The SVG uses the PDF’s original bus, NJ emblems, and side lettering, with slightly heavier linework for small screens. The destination sign and front “TRANSIT” use regular Helvetica converted to outlines with the PDF’s spacing and angles.
+- **Commuter rail** — Passenger cab car from the [April 27, 2003 Northeast Corridor timetable](https://web.archive.org/web/20030806194501id_/http://www.njtransit.com/pdf/rail/r0070.pdf). The SVG retains the train and a short section of track, with thicker outlines for small screens.
+- **Light rail** — The three-quarter view of car 2010A adapts the side windows, doors, and lettering from the [May 22, 2000 Hudson-Bergen Light Rail timetable](https://web.archive.org/web/20000823011035id_/http://www.njtransit.state.nj.us/docs/pdffiles/r0100.pdf). The car and track share a perspective based on [Kinkisharyo’s drawings of the three-section vehicle](https://www.kinkisharyo.com/wp-content/uploads/2015/08/NJT3.pdf#page=2). The tapered cab, curved roof, and raised pantograph follow [the manufacturer’s photos](https://www.kinkisharyo.com/projects/jersey-city-nj-new-jersey-transit-njt-5-section-lrv/jersey-city-nj-new-jersey-transit-njt-3-section-lrv/).
+
+## Data source
+
+The explorer reads individual lines, their division assignments, and the `ridership_summaries` view from [the SQLite database](../data/derived/njtransit.sqlite) in the SvelteKit server load function. The root page is prerendered during the build. The browser filters data locally. Download CSV includes both metrics for all selections and a `level` column with `mode`, `division`, or `line`. The [totals CSV](../data/derived/ridership_summaries.csv) contains all 12 series. Rebuild after refreshing SQLite to update a production preview.
+
+## Run locally
+
+Use Node.js 24 and Bun from this directory.
+
+```sh
+bun install --frozen-lockfile
+bun run dev
+```
+
+## Validate and preview
+
+```sh
+bun run check
+bunx playwright install chromium
+bunx playwright test
+bun run build
+bun run preview
+```
+
+## Deploy to Cloudflare Workers
+
+Run these commands from `explorer/` in a checkout that includes `../data/derived/njtransit.sqlite`. Sign in with `bunx wrangler login` if you haven’t already.
+
+```sh
+bun install --frozen-lockfile
+bun run preview:worker
+```
+
+Stop the local preview with Ctrl+C. Run `bun run deploy` to rebuild and publish the `njtransit-ridership` Worker using [wrangler.jsonc](wrangler.jsonc).
+
+The build reads SQLite and prerenders the explorer. [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/) serves only the contents of `build/`, including the public ridership data needed for filtering and CSV downloads. The raw reports, review archives, and database stay outside the deployment. Rebuild and redeploy after updating the data.
+
+See [coverage, source selection, and database rebuild instructions](../data/derived/README.md) for the fiscal year definitions, historical estimation method, and known gaps.

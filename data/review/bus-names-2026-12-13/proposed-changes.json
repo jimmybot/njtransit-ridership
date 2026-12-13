@@ -1,0 +1,1395 @@
+{
+  "metadata": {
+    "status": "Preview only. No names have been applied.",
+    "date": "2026-12-13",
+    "source": "https://www.njtransit.com/all-schedules-to",
+    "source_sha256": "960110051388f16116760c7690be139f729cb99de04b251acd6eb7f6457139cb",
+    "retrieved_utc": "2026-12-13T06:18:24+00:00",
+    "route_list": "bus-routes.json holds the complete busRoutes array, with duplicate IDs retained. See all-schedules.html.gz for the original page.",
+    "timetable_titles": "timetable-titles.json contains the numeric timetable titles from a separate rendered All Schedules search capture. Combined titles and repeats are preserved. The go 25 and go 28 strings are not treated as routes 025 and 028.",
+    "fields": {
+      "full_name": "Effective full name for tooltips and search. Same as picker if there is no tooltip_entry.",
+      "picker": "Effective short label from explorer/src/lib/transit.ts. Proposed changes are route overrides in the names map.",
+      "division_lookup_name": "Name in data/derived/divisions.csv. Does not change the division.",
+      "tooltip_entry": "Value in explorer/src/lib/bus-names.json. Null means no explicit key."
+    },
+    "decision": {
+      "rename": "Proposed full name, division lookup label, and picker update.",
+      "picker": "Proposed picker update only.",
+      "hold": "Needs review. Keep current values.",
+      "same": "Retain current names.",
+      "historical": "No full-year data. Preserve historical records.",
+      "source": "No matching local record. Do not add."
+    },
+    "scope": "A single display name per code across years. The published source descriptions, database names, division assignments, ridership, fare recovery, and explorer CSV names remain unchanged.",
+    "inputs": {
+      "data/derived/divisions.csv": "c25419e7f76375d79b7b9e410350ffde680ea1bcd42836dc440a04b0519f5a18",
+      "data/derived/njtransit.sqlite": "59edee885d676c1b4fc70dbb5ab3575d66981b51c37331a54c54a753e4748e79",
+      "explorer/src/lib/transit.ts": "86311488de702052b17fcb2c4ba817d5a8c0bd5b2b4a68c6f2ab5a77b6ae8885",
+      "explorer/src/lib/bus-names.json": "d651b49f505926bb7a2ac09799bfed0cd9b2994acec45911125b1e927ed6039f"
+    }
+  },
+  "rows": [
+    {
+      "code": "009",
+      "decision": "rename",
+      "reason": "Both labels include West Side. The older report stops at “ST-WE”.",
+      "division": "Central",
+      "first_full_year": 2024,
+      "last_full_year": 2026,
+      "fy2026_trips": 177453,
+      "in_explorer": true,
+      "database_name": "MONTGOMERY ST -",
+      "published_descriptions": [
+        "MONTGOMERY ST-WE",
+        "MONTGOMERY ST -"
+      ],
+      "busRoutes": [
+        "MONTGOMERY ST - WEST SIDE AVENUE"
+      ],
+      "timetable_titles": [
+        "Montgomery & West Side"
+      ],
+      "before": {
+        "full_name": "Montgomery Street",
+        "picker": "Montgomery St",
+        "division_lookup_name": "Montgomery Street",
+        "tooltip_entry": "Montgomery Street"
+      },
+      "after": {
+        "full_name": "Montgomery Street – West Side Avenue",
+        "picker": "Montgomery St – West Side Ave",
+        "division_lookup_name": "Montgomery Street – West Side Avenue",
+        "tooltip_entry": "Montgomery Street – West Side Avenue"
+      },
+      "changes": {
+        "full_name": {
+          "from": "Montgomery Street",
+          "to": "Montgomery Street – West Side Avenue"
+        },
+        "picker": {
+          "from": "Montgomery St",
+          "to": "Montgomery St – West Side Ave"
+        },
+        "division_lookup_name": {
+          "from": "Montgomery Street",
+          "to": "Montgomery Street – West Side Avenue"
+        },
+        "tooltip_entry": {
+          "from": "Montgomery Street",
+          "to": "Montgomery Street – West Side Avenue"
+        }
+      },
+      "different_busRoutes": true
+    },
+    {
+      "code": "014",
+      "decision": "rename",
+      "reason": "The route list adds NJ 440. The timetable calls this the 440 Shopper. Retain the expanded street names.",
+      "division": "Central",
+      "first_full_year": 2024,
+      "last_full_year": 2026,
+      "fy2026_trips": 158844,
+      "in_explorer": true,
+      "database_name": "DUNCAN - MALLORY",
+      "published_descriptions": [
+        "DUNCAN-MALLORY-N",
+        "DUNCAN - MALLORY"
+      ],
+      "busRoutes": [
+        "DUNCAN - MALLORY - NJ 440"
+      ],
+      "timetable_titles": [
+        "440 Shopper"
+      ],
+      "before": {
+        "full_name": "Duncan – Mallory",
+        "picker": "Duncan – Mallory",
+        "division_lookup_name": "Duncan Avenue – Mallory Avenue",
+        "tooltip_entry": null
+      },
+      "after": {
+        "full_name": "Duncan Avenue – Mallory Avenue – NJ 440",
+        "picker": "Duncan – Mallory – NJ 440",
+        "division_lookup_name": "Duncan Avenue – Mallory Avenue – NJ 440",
+        "tooltip_entry": "Duncan Avenue – Mallory Avenue – NJ 440"
+      },
+      "changes": {
+        "full_name": {
+          "from": "Duncan – Mallory",
+          "to": "Duncan Avenue – Mallory Avenue – NJ 440"
+        },
+        "picker": {
+          "from": "Duncan – Mallory",
+          "to": "Duncan – Mallory – NJ 440"
+        },
+        "division_lookup_name": {
+          "from": "Duncan Avenue – Mallory Avenue",
+          "to": "Duncan Avenue – Mallory Avenue – NJ 440"
+        },
+        "tooltip_entry": {
+          "from": null,
+          "to": "Duncan Avenue – Mallory Avenue – NJ 440"
+        }
+      },
+      "different_busRoutes": true
+    },
+    {
+      "code": "056",
+      "decision": "picker",
+      "reason": "Correct “Wnfiel” to Winfield.",
+      "division": "Central",
+      "first_full_year": 2019,
+      "last_full_year": 2026,
+      "fy2026_trips": 38363,
+      "in_explorer": true,
+      "database_name": "ELIZABETH-WNFIEL",
+      "published_descriptions": [
+        "ELIZABETH-WNFIEL"
+      ],
+      "busRoutes": [
+        "ELIZABETH - WINFIELD"
+      ],
+      "timetable_titles": [
+        "Elizabeth - Winfield (Combined)"
+      ],
+      "before": {
+        "full_name": "Elizabeth – Winfield",
+        "picker": "Elizabeth – Wnfiel…",
+        "division_lookup_name": "Elizabeth – Winfield",
+        "tooltip_entry": "Elizabeth – Winfield"
+      },
+      "after": {
+        "full_name": "Elizabeth – Winfield",
+        "picker": "Elizabeth – Winfield",
+        "division_lookup_name": "Elizabeth – Winfield",
+        "tooltip_entry": "Elizabeth – Winfield"
+      },
+      "changes": {
+        "picker": {
+          "from": "Elizabeth – Wnfiel…",
+          "to": "Elizabeth – Winfield"
+        }
+      },
+      "different_busRoutes": false
+    },
+    {
+      "code": "070",
+      "decision": "rename",
+      "reason": "The route list specifies the mall. The timetable uses the town name.",
+      "division": "Central",
+      "first_full_year": 2019,
+      "last_full_year": 2026,
+      "fy2026_trips": 1330567,
+      "in_explorer": true,
+      "database_name": "NEWARK-LIVINGSTO",
+      "published_descriptions": [
+        "NEWARK-LIVINGSTO"
+      ],
+      "busRoutes": [
+        "NEWARK - LIVINGSTON MALL"
+      ],
+      "timetable_titles": [
+        "Newark - Livingston"
+      ],
+      "before": {
+        "full_name": "Newark – Livingston",
+        "picker": "Newark – Livingsto…",
+        "division_lookup_name": "Newark – Livingston",
+        "tooltip_entry": "Newark – Livingston"
+      },
+      "after": {
+        "full_name": "Newark – Livingston Mall",
+        "picker": "Newark – Livingston Mall",
+        "division_lookup_name": "Newark – Livingston Mall",
+        "tooltip_entry": "Newark – Livingston Mall"
+      },
+      "changes": {
+        "full_name": {
+          "from": "Newark – Livingston",
+          "to": "Newark – Livingston Mall"
+        },
+        "picker": {
+          "from": "Newark – Livingsto…",
+          "to": "Newark – Livingston Mall"
+        },
+        "division_lookup_name": {
+          "from": "Newark – Livingston",
+          "to": "Newark – Livingston Mall"
+        },
+        "tooltip_entry": {
+          "from": "Newark – Livingston",
+          "to": "Newark – Livingston Mall"
+        }
+      },
+      "different_busRoutes": true
+    },
+    {
+      "code": "082",
+      "decision": "picker",
+      "reason": "Both sources agree with the full name. The abbreviated report starts with Union City.",
+      "division": "Northern",
+      "first_full_year": 2019,
+      "last_full_year": 2026,
+      "fy2026_trips": 43103,
+      "in_explorer": true,
+      "database_name": "UNION CITY-JERSE",
+      "published_descriptions": [
+        "UNION CITY-JERSE"
+      ],
+      "busRoutes": [
+        "JERSEY CITY HEIGHTS - EXCHANGE PLACE"
+      ],
+      "timetable_titles": [
+        "Jersey City Heights - Exchange Place"
+      ],
+      "before": {
+        "full_name": "Jersey City Heights – Exchange Place",
+        "picker": "Union City – Jerse…",
+        "division_lookup_name": "Jersey City Heights – Exchange Place",
+        "tooltip_entry": "Jersey City Heights – Exchange Place"
+      },
+      "after": {
+        "full_name": "Jersey City Heights – Exchange Place",
+        "picker": "Jersey City Heights – Exchange Place",
+        "division_lookup_name": "Jersey City Heights – Exchange Place",
+        "tooltip_entry": "Jersey City Heights – Exchange Place"
+      },
+      "changes": {
+        "picker": {
+          "from": "Union City – Jerse…",
+          "to": "Jersey City Heights – Exchange Place"
+        }
+      },
+      "different_busRoutes": false
+    },
+    {
+      "code": "085",
+      "decision": "rename",
+      "reason": "Both current lists name American Dream. The existing label includes Harmon Meadow instead.",
+      "division": "Northern",
+      "first_full_year": 2019,
+      "last_full_year": 2026,
+      "fy2026_trips": 634859,
+      "in_explorer": true,
+      "database_name": "MILL CREEK-HARMO",
+      "published_descriptions": [
+        "MILL CREEK-HARMO"
+      ],
+      "busRoutes": [
+        "AMERICAN DREAM - MILL CREEK  - HOBOKEN"
+      ],
+      "timetable_titles": [
+        "American Dream - Mill Creek - Hoboken"
+      ],
+      "before": {
+        "full_name": "Mill Creek – Harmon Meadow – Hoboken",
+        "picker": "Mill Creek – Harmo…",
+        "division_lookup_name": "Mill Creek – Harmon Meadow – Hoboken",
+        "tooltip_entry": "Mill Creek – Harmon Meadow – Hoboken"
+      },
+      "after": {
+        "full_name": "American Dream – Mill Creek – Hoboken",
+        "picker": "American Dream – Mill Creek – Hoboken",
+        "division_lookup_name": "American Dream – Mill Creek – Hoboken",
+        "tooltip_entry": "American Dream – Mill Creek – Hoboken"
+      },
+      "changes": {
+        "full_name": {
+          "from": "Mill Creek – Harmon Meadow – Hoboken",
+          "to": "American Dream – Mill Creek – Hoboken"
+        },
+        "picker": {
+          "from": "Mill Creek – Harmo…",
+          "to": "American Dream – Mill Creek – Hoboken"
+        },
+        "division_lookup_name": {
+          "from": "Mill Creek – Harmon Meadow – Hoboken",
+          "to": "American Dream – Mill Creek – Hoboken"
+        },
+        "tooltip_entry": {
+          "from": "Mill Creek – Harmon Meadow – Hoboken",
+          "to": "American Dream – Mill Creek – Hoboken"
+        }
+      },
+      "different_busRoutes": true
+    },
+    {
+      "code": "101",
+      "decision": "rename",
+      "reason": "The route list adds Montclair between the published endpoints.",
+      "division": "Northern",
+      "first_full_year": 2024,
+      "last_full_year": 2026,
+      "fy2026_trips": 84791,
+      "in_explorer": true,
+      "database_name": "WEST ORANGE-NEW",
+      "published_descriptions": [
+        "WEST ORANGE-NEW"
+      ],
+      "busRoutes": [
+        "WEST ORANGE - MONTCLAIR - NEW YORK"
+      ],
+      "timetable_titles": [
+        "West Orange - New York"
+      ],
+      "before": {
+        "full_name": "West Orange – New York",
+        "picker": "West Orange – New",
+        "division_lookup_name": "West Orange – New York",
+        "tooltip_entry": "West Orange – New York"
+      },
+      "after": {
+        "full_name": "West Orange – Montclair – New York",
+        "picker": "West Orange – Montclair – New York",
+        "division_lookup_name": "West Orange – Montclair – New York",
+        "tooltip_entry": "West Orange – Montclair – New York"
+      },
+      "changes": {
+        "full_name": {
+          "from": "West Orange – New York",
+          "to": "West Orange – Montclair – New York"
+        },
+        "picker": {
+          "from": "West Orange – New",
+          "to": "West Orange – Montclair – New York"
+        },
+        "division_lookup_name": {
+          "from": "West Orange – New York",
+          "to": "West Orange – Montclair – New York"
+        },
+        "tooltip_entry": {
+          "from": "West Orange – New York",
+          "to": "West Orange – Montclair – New York"
+        }
+      },
+      "different_busRoutes": true
+    },
+    {
+      "code": "105",
+      "decision": "rename",
+      "reason": "The route list identifies Cedar Grove along the route.",
+      "division": "Northern",
+      "first_full_year": 2024,
+      "last_full_year": 2026,
+      "fy2026_trips": 78354,
+      "in_explorer": true,
+      "database_name": "WEST CALDWELL-NE",
+      "published_descriptions": [
+        "WEST CALDWELL-NE"
+      ],
+      "busRoutes": [
+        "WEST CALDWELL - CEDAR GROVE - NEW YORK"
+      ],
+      "timetable_titles": [
+        "West Caldwell - New York"
+      ],
+      "before": {
+        "full_name": "West Caldwell – New York",
+        "picker": "West Caldwell – Ne…",
+        "division_lookup_name": "West Caldwell – New York",
+        "tooltip_entry": "West Caldwell – New York"
+      },
+      "after": {
+        "full_name": "West Caldwell – Cedar Grove – New York",
+        "picker": "West Caldwell – Cedar Grove – New York",
+        "division_lookup_name": "West Caldwell – Cedar Grove – New York",
+        "tooltip_entry": "West Caldwell – Cedar Grove – New York"
+      },
+      "changes": {
+        "full_name": {
+          "from": "West Caldwell – New York",
+          "to": "West Caldwell – Cedar Grove – New York"
+        },
+        "picker": {
+          "from": "West Caldwell – Ne…",
+          "to": "West Caldwell – Cedar Grove – New York"
+        },
+        "division_lookup_name": {
+          "from": "West Caldwell – New York",
+          "to": "West Caldwell – Cedar Grove – New York"
+        },
+        "tooltip_entry": {
+          "from": "West Caldwell – New York",
+          "to": "West Caldwell – Cedar Grove – New York"
+        }
+      },
+      "different_busRoutes": true
+    },
+    {
+      "code": "139",
+      "decision": "rename",
+      "reason": "The route list identifies Route 9 and retains Old Bridge.",
+      "division": "Central",
+      "first_full_year": 2019,
+      "last_full_year": 2026,
+      "fy2026_trips": 2078406,
+      "in_explorer": true,
+      "database_name": "LAKEWOOD-OLD BRI",
+      "published_descriptions": [
+        "LAKEWOOD-OLD BRI"
+      ],
+      "busRoutes": [
+        "LAKEWOOD - OLD BRIDGE - NEW YORK (VIA ROUTE 9)"
+      ],
+      "timetable_titles": [
+        "Lakewood - New York"
+      ],
+      "before": {
+        "full_name": "Lakewood – Old Bridge – New York",
+        "picker": "Lakewood – Old Bri…",
+        "division_lookup_name": "Lakewood – Old Bridge – New York",
+        "tooltip_entry": "Lakewood – Old Bridge – New York"
+      },
+      "after": {
+        "full_name": "Lakewood – Old Bridge – New York (via Route 9)",
+        "picker": "Lakewood – New York via Route 9",
+        "division_lookup_name": "Lakewood – Old Bridge – New York (via Route 9)",
+        "tooltip_entry": "Lakewood – Old Bridge – New York (via Route 9)"
+      },
+      "changes": {
+        "full_name": {
+          "from": "Lakewood – Old Bridge – New York",
+          "to": "Lakewood – Old Bridge – New York (via Route 9)"
+        },
+        "picker": {
+          "from": "Lakewood – Old Bri…",
+          "to": "Lakewood – New York via Route 9"
+        },
+        "division_lookup_name": {
+          "from": "Lakewood – Old Bridge – New York",
+          "to": "Lakewood – Old Bridge – New York (via Route 9)"
+        },
+        "tooltip_entry": {
+          "from": "Lakewood – Old Bridge – New York",
+          "to": "Lakewood – Old Bridge – New York (via Route 9)"
+        }
+      },
+      "different_busRoutes": true
+    },
+    {
+      "code": "148",
+      "decision": "picker",
+      "reason": "Restore the missing “New” in New York.",
+      "division": "Northern",
+      "first_full_year": 2019,
+      "last_full_year": 2026,
+      "fy2026_trips": 29183,
+      "in_explorer": true,
+      "database_name": "MIDLAND PARK-YOR",
+      "published_descriptions": [
+        "MIDLAND PARK-YOR"
+      ],
+      "busRoutes": [
+        "MIDLAND PARK - NEW YORK"
+      ],
+      "timetable_titles": [
+        "Midland Park - New York"
+      ],
+      "before": {
+        "full_name": "Midland Park – New York",
+        "picker": "Midland Park – Yor…",
+        "division_lookup_name": "Midland Park – New York",
+        "tooltip_entry": "Midland Park – New York"
+      },
+      "after": {
+        "full_name": "Midland Park – New York",
+        "picker": "Midland Park – New York",
+        "division_lookup_name": "Midland Park – New York",
+        "tooltip_entry": "Midland Park – New York"
+      },
+      "changes": {
+        "picker": {
+          "from": "Midland Park – Yor…",
+          "to": "Midland Park – New York"
+        }
+      },
+      "different_busRoutes": false
+    },
+    {
+      "code": "156",
+      "decision": "picker",
+      "reason": "Correct “Engelwood” to Englewood.",
+      "division": "Northern",
+      "first_full_year": 2019,
+      "last_full_year": 2026,
+      "fy2026_trips": 1927386,
+      "in_explorer": true,
+      "database_name": "ENGELWOOD CLIFFS",
+      "published_descriptions": [
+        "ENGELWOOD CLIFFS"
+      ],
+      "busRoutes": [
+        "ENGLEWOOD CLIFFS - FORT LEE - NEW YORK"
+      ],
+      "timetable_titles": [
+        "Englewood Cliffs - Fort Lee - New York"
+      ],
+      "before": {
+        "full_name": "Englewood Cliffs – Fort Lee – New York",
+        "picker": "Engelwood Cliffs",
+        "division_lookup_name": "Englewood Cliffs – Fort Lee – New York",
+        "tooltip_entry": "Englewood Cliffs – Fort Lee – New York"
+      },
+      "after": {
+        "full_name": "Englewood Cliffs – Fort Lee – New York",
+        "picker": "Englewood Cliffs – Fort Lee – New York",
+        "division_lookup_name": "Englewood Cliffs – Fort Lee – New York",
+        "tooltip_entry": "Englewood Cliffs – Fort Lee – New York"
+      },
+      "changes": {
+        "picker": {
+          "from": "Engelwood Cliffs",
+          "to": "Englewood Cliffs – Fort Lee – New York"
+        }
+      },
+      "different_busRoutes": false
+    },
+    {
+      "code": "181",
+      "decision": "picker",
+      "reason": "Both sources agree with the full name. The old picker starts with Hoboken.",
+      "division": "Northern",
+      "first_full_year": 2019,
+      "last_full_year": 2026,
+      "fy2026_trips": 176578,
+      "in_explorer": true,
+      "database_name": "HOBOKEN-NEW YORK",
+      "published_descriptions": [
+        "HOBOKEN-NEW YORK"
+      ],
+      "busRoutes": [
+        "UNION CITY - NEW YORK (GWB)"
+      ],
+      "timetable_titles": [
+        "Union City - New York (Gwb)"
+      ],
+      "before": {
+        "full_name": "Union City – New York (GWB)",
+        "picker": "Hoboken – New York",
+        "division_lookup_name": "Union City – New York (GWB)",
+        "tooltip_entry": "Union City – New York (GWB)"
+      },
+      "after": {
+        "full_name": "Union City – New York (GWB)",
+        "picker": "Union City – New York (GWB)",
+        "division_lookup_name": "Union City – New York (GWB)",
+        "tooltip_entry": "Union City – New York (GWB)"
+      },
+      "changes": {
+        "picker": {
+          "from": "Hoboken – New York",
+          "to": "Union City – New York (GWB)"
+        }
+      },
+      "different_busRoutes": false
+    },
+    {
+      "code": "188",
+      "decision": "picker",
+      "reason": "Both sources agree with the full name. The old picker starts with River Road.",
+      "division": "Northern",
+      "first_full_year": 2019,
+      "last_full_year": 2026,
+      "fy2026_trips": 257702,
+      "in_explorer": true,
+      "database_name": "RIVER ROAD-NEW Y",
+      "published_descriptions": [
+        "RIVER ROAD-NEW Y"
+      ],
+      "busRoutes": [
+        "WEST NEW YORK - NEW YORK (GWB)"
+      ],
+      "timetable_titles": [
+        "West New York - New York (Gwb)"
+      ],
+      "before": {
+        "full_name": "West New York – New York (GWB)",
+        "picker": "River Road – New Y…",
+        "division_lookup_name": "West New York – New York (GWB)",
+        "tooltip_entry": "West New York – New York (GWB)"
+      },
+      "after": {
+        "full_name": "West New York – New York (GWB)",
+        "picker": "West New York – New York (GWB)",
+        "division_lookup_name": "West New York – New York (GWB)",
+        "tooltip_entry": "West New York – New York (GWB)"
+      },
+      "changes": {
+        "picker": {
+          "from": "River Road – New Y…",
+          "to": "West New York – New York (GWB)"
+        }
+      },
+      "different_busRoutes": false
+    },
+    {
+      "code": "193",
+      "decision": "rename",
+      "reason": "The route list and the combined timetable identify express service.",
+      "division": "Northern",
+      "first_full_year": 2019,
+      "last_full_year": 2026,
+      "fy2026_trips": 496798,
+      "in_explorer": true,
+      "database_name": "WILLOWBROOK-NEW",
+      "published_descriptions": [
+        "WILLOWBROOK-NEW"
+      ],
+      "busRoutes": [
+        "WILLOWBROOK - NEW YORK EXPRESS"
+      ],
+      "timetable_titles": [
+        "Willowbrook - New York",
+        "Wayne Park & Rides - New York Express (Combined Schedule)"
+      ],
+      "before": {
+        "full_name": "Willowbrook – New York",
+        "picker": "Willowbrook – New",
+        "division_lookup_name": "Willowbrook – New York",
+        "tooltip_entry": "Willowbrook – New York"
+      },
+      "after": {
+        "full_name": "Willowbrook – New York Express",
+        "picker": "Willowbrook – New York Express",
+        "division_lookup_name": "Willowbrook – New York Express",
+        "tooltip_entry": "Willowbrook – New York Express"
+      },
+      "changes": {
+        "full_name": {
+          "from": "Willowbrook – New York",
+          "to": "Willowbrook – New York Express"
+        },
+        "picker": {
+          "from": "Willowbrook – New",
+          "to": "Willowbrook – New York Express"
+        },
+        "division_lookup_name": {
+          "from": "Willowbrook – New York",
+          "to": "Willowbrook – New York Express"
+        },
+        "tooltip_entry": {
+          "from": "Willowbrook – New York",
+          "to": "Willowbrook – New York Express"
+        }
+      },
+      "different_busRoutes": true
+    },
+    {
+      "code": "195",
+      "decision": "picker",
+      "reason": "Remove the second b from “Willowbbrook”.",
+      "division": "Northern",
+      "first_full_year": 2019,
+      "last_full_year": 2026,
+      "fy2026_trips": 237275,
+      "in_explorer": true,
+      "database_name": "WILLOWBBROOK-CED",
+      "published_descriptions": [
+        "WILLOWBBROOK-CED"
+      ],
+      "busRoutes": [
+        "WILLOWBROOK - CEDAR GROVE - NEW YORK"
+      ],
+      "timetable_titles": [
+        "Willowbrook - Cedar Grove - New York"
+      ],
+      "before": {
+        "full_name": "Willowbrook – Cedar Grove – New York",
+        "picker": "Willowbbrook – Ced…",
+        "division_lookup_name": "Willowbrook – Cedar Grove – New York",
+        "tooltip_entry": "Willowbrook – Cedar Grove – New York"
+      },
+      "after": {
+        "full_name": "Willowbrook – Cedar Grove – New York",
+        "picker": "Willowbrook – Cedar Grove – New York",
+        "division_lookup_name": "Willowbrook – Cedar Grove – New York",
+        "tooltip_entry": "Willowbrook – Cedar Grove – New York"
+      },
+      "changes": {
+        "picker": {
+          "from": "Willowbbrook – Ced…",
+          "to": "Willowbrook – Cedar Grove – New York"
+        }
+      },
+      "different_busRoutes": false
+    },
+    {
+      "code": "346",
+      "decision": "rename",
+      "reason": "Use the shuttle name from the route list. The ridership source still identifies the Dinky.",
+      "division": "Southern",
+      "first_full_year": 2023,
+      "last_full_year": 2026,
+      "fy2026_trips": 11435,
+      "in_explorer": true,
+      "database_name": "PRINCETON DINKY",
+      "published_descriptions": [
+        "PRINCETON DINKY"
+      ],
+      "busRoutes": [
+        "PRINCETON RAIL SHUTTLE SERVICE"
+      ],
+      "timetable_titles": [],
+      "before": {
+        "full_name": "Princeton Dinky",
+        "picker": "Princeton Dinky",
+        "division_lookup_name": "Princeton Dinky substitute bus",
+        "tooltip_entry": null
+      },
+      "after": {
+        "full_name": "Princeton Rail Shuttle Service",
+        "picker": "Princeton Rail Shuttle Service",
+        "division_lookup_name": "Princeton Rail Shuttle Service",
+        "tooltip_entry": "Princeton Rail Shuttle Service"
+      },
+      "changes": {
+        "full_name": {
+          "from": "Princeton Dinky",
+          "to": "Princeton Rail Shuttle Service"
+        },
+        "picker": {
+          "from": "Princeton Dinky",
+          "to": "Princeton Rail Shuttle Service"
+        },
+        "division_lookup_name": {
+          "from": "Princeton Dinky substitute bus",
+          "to": "Princeton Rail Shuttle Service"
+        },
+        "tooltip_entry": {
+          "from": null,
+          "to": "Princeton Rail Shuttle Service"
+        }
+      },
+      "different_busRoutes": true
+    },
+    {
+      "code": "361",
+      "decision": "rename",
+      "reason": "The route list identifies Ivy Hill. The timetable uses a shorter name.",
+      "division": "Central",
+      "first_full_year": 2019,
+      "last_full_year": 2026,
+      "fy2026_trips": 31432,
+      "in_explorer": true,
+      "database_name": "NEWARK EXPRESS",
+      "published_descriptions": [
+        "NEWARK EXPRESS"
+      ],
+      "busRoutes": [
+        "NEWARK - IVY HILL EXPRESS"
+      ],
+      "timetable_titles": [
+        "Newark Express"
+      ],
+      "before": {
+        "full_name": "Newark Express",
+        "picker": "Newark Express",
+        "division_lookup_name": "Newark Express",
+        "tooltip_entry": null
+      },
+      "after": {
+        "full_name": "Newark – Ivy Hill Express",
+        "picker": "Newark – Ivy Hill Express",
+        "division_lookup_name": "Newark – Ivy Hill Express",
+        "tooltip_entry": "Newark – Ivy Hill Express"
+      },
+      "changes": {
+        "full_name": {
+          "from": "Newark Express",
+          "to": "Newark – Ivy Hill Express"
+        },
+        "picker": {
+          "from": "Newark Express",
+          "to": "Newark – Ivy Hill Express"
+        },
+        "division_lookup_name": {
+          "from": "Newark Express",
+          "to": "Newark – Ivy Hill Express"
+        },
+        "tooltip_entry": {
+          "from": null,
+          "to": "Newark – Ivy Hill Express"
+        }
+      },
+      "different_busRoutes": true
+    },
+    {
+      "code": "378",
+      "decision": "rename",
+      "reason": "The route list identifies UPS in Secaucus.",
+      "division": "Central",
+      "first_full_year": 2019,
+      "last_full_year": 2026,
+      "fy2026_trips": 5669,
+      "in_explorer": true,
+      "database_name": "NEWARK-SECAUCUS",
+      "published_descriptions": [
+        "NEWARK-SECAUCUS"
+      ],
+      "busRoutes": [
+        "NEWARK - UPS SECAUCUS EXPRESS"
+      ],
+      "timetable_titles": [
+        "Newark - Secaucus Express"
+      ],
+      "before": {
+        "full_name": "Newark – Secaucus Express",
+        "picker": "Newark – Secaucus",
+        "division_lookup_name": "Newark – Secaucus Express",
+        "tooltip_entry": "Newark – Secaucus Express"
+      },
+      "after": {
+        "full_name": "Newark – UPS Secaucus Express",
+        "picker": "Newark – UPS Secaucus Express",
+        "division_lookup_name": "Newark – UPS Secaucus Express",
+        "tooltip_entry": "Newark – UPS Secaucus Express"
+      },
+      "changes": {
+        "full_name": {
+          "from": "Newark – Secaucus Express",
+          "to": "Newark – UPS Secaucus Express"
+        },
+        "picker": {
+          "from": "Newark – Secaucus",
+          "to": "Newark – UPS Secaucus Express"
+        },
+        "division_lookup_name": {
+          "from": "Newark – Secaucus Express",
+          "to": "Newark – UPS Secaucus Express"
+        },
+        "tooltip_entry": {
+          "from": "Newark – Secaucus Express",
+          "to": "Newark – UPS Secaucus Express"
+        }
+      },
+      "different_busRoutes": true
+    },
+    {
+      "code": "405",
+      "decision": "picker",
+      "reason": "Correct “Marcantvi” to Merchantville and distinguish route 407.",
+      "division": "Southern",
+      "first_full_year": 2019,
+      "last_full_year": 2026,
+      "fy2026_trips": 108727,
+      "in_explorer": true,
+      "database_name": "CAMDEN-MARCANTVI",
+      "published_descriptions": [
+        "CAMDEN-MARCANTVI"
+      ],
+      "busRoutes": [
+        "CAMDEN - MERCHANTVILLE - CHERRY HILL MALL"
+      ],
+      "timetable_titles": [
+        "Camden - Merchantville - Cherry Hill Mall"
+      ],
+      "before": {
+        "full_name": "Camden – Merchantville – Cherry Hill Mall",
+        "picker": "Camden – Marcantvi…",
+        "division_lookup_name": "Camden – Merchantville – Cherry Hill Mall",
+        "tooltip_entry": "Camden – Merchantville – Cherry Hill Mall"
+      },
+      "after": {
+        "full_name": "Camden – Merchantville – Cherry Hill Mall",
+        "picker": "Camden – Merchantville – Cherry Hill Mall",
+        "division_lookup_name": "Camden – Merchantville – Cherry Hill Mall",
+        "tooltip_entry": "Camden – Merchantville – Cherry Hill Mall"
+      },
+      "changes": {
+        "picker": {
+          "from": "Camden – Marcantvi…",
+          "to": "Camden – Merchantville – Cherry Hill Mall"
+        }
+      },
+      "different_busRoutes": false
+    },
+    {
+      "code": "407",
+      "decision": "picker",
+      "reason": "Correct “Marcantvi” to Merchantville and distinguish route 405.",
+      "division": "Southern",
+      "first_full_year": 2019,
+      "last_full_year": 2026,
+      "fy2026_trips": 149540,
+      "in_explorer": true,
+      "database_name": "CAMDEN-MARCANTVI",
+      "published_descriptions": [
+        "CAMDEN-MARCANTVI"
+      ],
+      "busRoutes": [
+        "CAMDEN - MERCHANTVILLE - MOORESTOWN MALL"
+      ],
+      "timetable_titles": [
+        "Camden - Merchantville - Moorestown Mall"
+      ],
+      "before": {
+        "full_name": "Camden – Merchantville – Moorestown Mall",
+        "picker": "Camden – Marcantvi…",
+        "division_lookup_name": "Camden – Merchantville – Moorestown Mall",
+        "tooltip_entry": "Camden – Merchantville – Moorestown Mall"
+      },
+      "after": {
+        "full_name": "Camden – Merchantville – Moorestown Mall",
+        "picker": "Camden – Merchantville – Moorestown Mall",
+        "division_lookup_name": "Camden – Merchantville – Moorestown Mall",
+        "tooltip_entry": "Camden – Merchantville – Moorestown Mall"
+      },
+      "changes": {
+        "picker": {
+          "from": "Camden – Marcantvi…",
+          "to": "Camden – Merchantville – Moorestown Mall"
+        }
+      },
+      "different_busRoutes": false
+    },
+    {
+      "code": "413",
+      "decision": "rename",
+      "reason": "Both current lists end at Florence. The existing label ends at Burlington.",
+      "division": "Southern",
+      "first_full_year": 2019,
+      "last_full_year": 2026,
+      "fy2026_trips": 263793,
+      "in_explorer": true,
+      "database_name": "CAMDEN-MOUNT HOL",
+      "published_descriptions": [
+        "CAMDEN-MOUNT HOL"
+      ],
+      "busRoutes": [
+        "CAMDEN - MT. HOLLY - FLORENCE"
+      ],
+      "timetable_titles": [
+        "Camden - Mt. Holly - Florence"
+      ],
+      "before": {
+        "full_name": "Camden – Mount Holly – Burlington",
+        "picker": "Camden – Mount Hol…",
+        "division_lookup_name": "Camden – Mount Holly – Burlington",
+        "tooltip_entry": "Camden – Mount Holly – Burlington"
+      },
+      "after": {
+        "full_name": "Camden – Mount Holly – Florence",
+        "picker": "Camden – Mount Holly – Florence",
+        "division_lookup_name": "Camden – Mount Holly – Florence",
+        "tooltip_entry": "Camden – Mount Holly – Florence"
+      },
+      "changes": {
+        "full_name": {
+          "from": "Camden – Mount Holly – Burlington",
+          "to": "Camden – Mount Holly – Florence"
+        },
+        "picker": {
+          "from": "Camden – Mount Hol…",
+          "to": "Camden – Mount Holly – Florence"
+        },
+        "division_lookup_name": {
+          "from": "Camden – Mount Holly – Burlington",
+          "to": "Camden – Mount Holly – Florence"
+        },
+        "tooltip_entry": {
+          "from": "Camden – Mount Holly – Burlington",
+          "to": "Camden – Mount Holly – Florence"
+        }
+      },
+      "different_busRoutes": true
+    },
+    {
+      "code": "414",
+      "decision": "picker",
+      "reason": "Restore Philadelphia and follow the timetable’s direction and station name.",
+      "division": "Southern",
+      "first_full_year": 2019,
+      "last_full_year": 2026,
+      "fy2026_trips": 14857,
+      "in_explorer": true,
+      "database_name": "PHILADELPHI-MOOR",
+      "published_descriptions": [
+        "PHILADELPHI-MOOR"
+      ],
+      "busRoutes": [
+        "PHILADELPHIA - MOORESTOWN"
+      ],
+      "timetable_titles": [
+        "Moorestown - 30th Street Philadelphia"
+      ],
+      "before": {
+        "full_name": "Moorestown – 30th Street Philadelphia",
+        "picker": "Philadelphi – Moor…",
+        "division_lookup_name": "Moorestown – 30th Street Philadelphia",
+        "tooltip_entry": "Moorestown – 30th Street Philadelphia"
+      },
+      "after": {
+        "full_name": "Moorestown – 30th Street Philadelphia",
+        "picker": "Moorestown – 30th Street Philadelphia",
+        "division_lookup_name": "Moorestown – 30th Street Philadelphia",
+        "tooltip_entry": "Moorestown – 30th Street Philadelphia"
+      },
+      "changes": {
+        "picker": {
+          "from": "Philadelphi – Moor…",
+          "to": "Moorestown – 30th Street Philadelphia"
+        }
+      },
+      "different_busRoutes": true
+    },
+    {
+      "code": "417",
+      "decision": "rename",
+      "reason": "The timetable names 30th Street. The route list gives only the shorter Willingboro Express name.",
+      "division": "Southern",
+      "first_full_year": 2019,
+      "last_full_year": 2026,
+      "fy2026_trips": 9070,
+      "in_explorer": true,
+      "database_name": "MT. HOLLY-WILLIN",
+      "published_descriptions": [
+        "MT. HOLLY-WILLIN"
+      ],
+      "busRoutes": [
+        "WILLINGBORO EXPRESS"
+      ],
+      "timetable_titles": [
+        "Mt. Holly - Willingboro - 30th Street Philadelphia Express"
+      ],
+      "before": {
+        "full_name": "Mount Holly – Willingboro – Philadelphia Express",
+        "picker": "Mt. Holly – Willin…",
+        "division_lookup_name": "Mount Holly – Willingboro – Philadelphia Express",
+        "tooltip_entry": "Mount Holly – Willingboro – Philadelphia Express"
+      },
+      "after": {
+        "full_name": "Mount Holly – Willingboro – 30th Street Philadelphia Express",
+        "picker": "Mount Holly – Philadelphia Express",
+        "division_lookup_name": "Mount Holly – Willingboro – 30th Street Philadelphia Express",
+        "tooltip_entry": "Mount Holly – Willingboro – 30th Street Philadelphia Express"
+      },
+      "changes": {
+        "full_name": {
+          "from": "Mount Holly – Willingboro – Philadelphia Express",
+          "to": "Mount Holly – Willingboro – 30th Street Philadelphia Express"
+        },
+        "picker": {
+          "from": "Mt. Holly – Willin…",
+          "to": "Mount Holly – Philadelphia Express"
+        },
+        "division_lookup_name": {
+          "from": "Mount Holly – Willingboro – Philadelphia Express",
+          "to": "Mount Holly – Willingboro – 30th Street Philadelphia Express"
+        },
+        "tooltip_entry": {
+          "from": "Mount Holly – Willingboro – Philadelphia Express",
+          "to": "Mount Holly – Willingboro – 30th Street Philadelphia Express"
+        }
+      },
+      "different_busRoutes": true
+    },
+    {
+      "code": "450",
+      "decision": "rename",
+      "reason": "The route list adds Audubon. The timetable reverses the same two endpoints.",
+      "division": "Southern",
+      "first_full_year": 2019,
+      "last_full_year": 2026,
+      "fy2026_trips": 158715,
+      "in_explorer": true,
+      "database_name": "CHERRY HILL MALL",
+      "published_descriptions": [
+        "CHERRY HILL MALL"
+      ],
+      "busRoutes": [
+        "CHERRY HILL MALL - AUDUBON -CAMDEN"
+      ],
+      "timetable_titles": [
+        "Camden - Cherry Hill Mall"
+      ],
+      "before": {
+        "full_name": "Cherry Hill Mall – Camden",
+        "picker": "Cherry Hill Mall",
+        "division_lookup_name": "Cherry Hill Mall – Camden",
+        "tooltip_entry": "Cherry Hill Mall – Camden"
+      },
+      "after": {
+        "full_name": "Cherry Hill Mall – Audubon – Camden",
+        "picker": "Cherry Hill Mall – Audubon – Camden",
+        "division_lookup_name": "Cherry Hill Mall – Audubon – Camden",
+        "tooltip_entry": "Cherry Hill Mall – Audubon – Camden"
+      },
+      "changes": {
+        "full_name": {
+          "from": "Cherry Hill Mall – Camden",
+          "to": "Cherry Hill Mall – Audubon – Camden"
+        },
+        "picker": {
+          "from": "Cherry Hill Mall",
+          "to": "Cherry Hill Mall – Audubon – Camden"
+        },
+        "division_lookup_name": {
+          "from": "Cherry Hill Mall – Camden",
+          "to": "Cherry Hill Mall – Audubon – Camden"
+        },
+        "tooltip_entry": {
+          "from": "Cherry Hill Mall – Camden",
+          "to": "Cherry Hill Mall – Audubon – Camden"
+        }
+      },
+      "different_busRoutes": true
+    },
+    {
+      "code": "603",
+      "decision": "rename",
+      "reason": "Both sources specify Hamilton Square and Hamilton Marketplace. The shared 603/613 title also lists Yardville.",
+      "division": "Southern",
+      "first_full_year": 2019,
+      "last_full_year": 2026,
+      "fy2026_trips": 196926,
+      "in_explorer": true,
+      "database_name": "MERCER MALL-HAMI",
+      "published_descriptions": [
+        "MERCER MALL-HAMI"
+      ],
+      "busRoutes": [
+        "MERCER MALL-HAMILTON SQUARE-HAMILTON MARKETPLACE"
+      ],
+      "timetable_titles": [
+        "Mercer Mall - Hamilton Square - Yardville - Hamilton Marketplace"
+      ],
+      "before": {
+        "full_name": "Mercer Mall – Hamilton",
+        "picker": "Mercer Mall – Hami…",
+        "division_lookup_name": "Mercer Mall – Hamilton",
+        "tooltip_entry": "Mercer Mall – Hamilton"
+      },
+      "after": {
+        "full_name": "Mercer Mall – Hamilton Square – Hamilton Marketplace",
+        "picker": "Mercer Mall – Hamilton Marketplace",
+        "division_lookup_name": "Mercer Mall – Hamilton Square – Hamilton Marketplace",
+        "tooltip_entry": "Mercer Mall – Hamilton Square – Hamilton Marketplace"
+      },
+      "changes": {
+        "full_name": {
+          "from": "Mercer Mall – Hamilton",
+          "to": "Mercer Mall – Hamilton Square – Hamilton Marketplace"
+        },
+        "picker": {
+          "from": "Mercer Mall – Hami…",
+          "to": "Mercer Mall – Hamilton Marketplace"
+        },
+        "division_lookup_name": {
+          "from": "Mercer Mall – Hamilton",
+          "to": "Mercer Mall – Hamilton Square – Hamilton Marketplace"
+        },
+        "tooltip_entry": {
+          "from": "Mercer Mall – Hamilton",
+          "to": "Mercer Mall – Hamilton Square – Hamilton Marketplace"
+        }
+      },
+      "different_busRoutes": true
+    },
+    {
+      "code": "608",
+      "decision": "rename",
+      "reason": "The route list and the individual timetable both use Ewing. West Trenton appears in the historical report.",
+      "division": "Southern",
+      "first_full_year": 2019,
+      "last_full_year": 2026,
+      "fy2026_trips": 275107,
+      "in_explorer": true,
+      "database_name": "HAMILTON-WEST TR",
+      "published_descriptions": [
+        "HAMILTON-WEST TR"
+      ],
+      "busRoutes": [
+        "HAMILTON - EWING"
+      ],
+      "timetable_titles": [
+        "Hamilton - Ewing",
+        "Capital Connection"
+      ],
+      "before": {
+        "full_name": "Hamilton – West Trenton",
+        "picker": "Hamilton – West Tr…",
+        "division_lookup_name": "Hamilton – West Trenton",
+        "tooltip_entry": "Hamilton – West Trenton"
+      },
+      "after": {
+        "full_name": "Hamilton – Ewing",
+        "picker": "Hamilton – Ewing",
+        "division_lookup_name": "Hamilton – Ewing",
+        "tooltip_entry": "Hamilton – Ewing"
+      },
+      "changes": {
+        "full_name": {
+          "from": "Hamilton – West Trenton",
+          "to": "Hamilton – Ewing"
+        },
+        "picker": {
+          "from": "Hamilton – West Tr…",
+          "to": "Hamilton – Ewing"
+        },
+        "division_lookup_name": {
+          "from": "Hamilton – West Trenton",
+          "to": "Hamilton – Ewing"
+        },
+        "tooltip_entry": {
+          "from": "Hamilton – West Trenton",
+          "to": "Hamilton – Ewing"
+        }
+      },
+      "different_busRoutes": true
+    },
+    {
+      "code": "712",
+      "decision": "rename",
+      "reason": "The route list specifies the mall. Remove the report prefix (366) from the picker.",
+      "division": "Northern",
+      "first_full_year": 2019,
+      "last_full_year": 2026,
+      "fy2026_trips": 931625,
+      "in_explorer": true,
+      "database_name": "(366) HACKENSACK",
+      "published_descriptions": [
+        "(366) HACKENSACK"
+      ],
+      "busRoutes": [
+        "HACKENSACK - PATERSON - WILLOWBROOK MALL"
+      ],
+      "timetable_titles": [
+        "Hackensack - Paterson - Willowbrook"
+      ],
+      "before": {
+        "full_name": "Hackensack – Paterson – Willowbrook",
+        "picker": "(366) Hackensack…",
+        "division_lookup_name": "Hackensack – Paterson – Willowbrook",
+        "tooltip_entry": "Hackensack – Paterson – Willowbrook"
+      },
+      "after": {
+        "full_name": "Hackensack – Paterson – Willowbrook Mall",
+        "picker": "Hackensack – Paterson – Willowbrook Mall",
+        "division_lookup_name": "Hackensack – Paterson – Willowbrook Mall",
+        "tooltip_entry": "Hackensack – Paterson – Willowbrook Mall"
+      },
+      "changes": {
+        "full_name": {
+          "from": "Hackensack – Paterson – Willowbrook",
+          "to": "Hackensack – Paterson – Willowbrook Mall"
+        },
+        "picker": {
+          "from": "(366) Hackensack…",
+          "to": "Hackensack – Paterson – Willowbrook Mall"
+        },
+        "division_lookup_name": {
+          "from": "Hackensack – Paterson – Willowbrook",
+          "to": "Hackensack – Paterson – Willowbrook Mall"
+        },
+        "tooltip_entry": {
+          "from": "Hackensack – Paterson – Willowbrook",
+          "to": "Hackensack – Paterson – Willowbrook Mall"
+        }
+      },
+      "different_busRoutes": true
+    },
+    {
+      "code": "875",
+      "decision": "rename",
+      "reason": "Both current lists start at Morristown. The historical label starts at Rockaway.",
+      "division": "Central",
+      "first_full_year": 2019,
+      "last_full_year": 2026,
+      "fy2026_trips": 19595,
+      "in_explorer": true,
+      "database_name": "ROCKAWAY-DOVER-R",
+      "published_descriptions": [
+        "ROCKAWAY-DOVER-R"
+      ],
+      "busRoutes": [
+        "MORRISTOWN - DOVER - ROXBURY"
+      ],
+      "timetable_titles": [
+        "Morristown - Dover - Roxbury"
+      ],
+      "before": {
+        "full_name": "Rockaway – Dover – Roxbury",
+        "picker": "Rockaway – Dover – R…",
+        "division_lookup_name": "Rockaway – Dover – Roxbury",
+        "tooltip_entry": "Rockaway – Dover – Roxbury"
+      },
+      "after": {
+        "full_name": "Morristown – Dover – Roxbury",
+        "picker": "Morristown – Dover – Roxbury",
+        "division_lookup_name": "Morristown – Dover – Roxbury",
+        "tooltip_entry": "Morristown – Dover – Roxbury"
+      },
+      "changes": {
+        "full_name": {
+          "from": "Rockaway – Dover – Roxbury",
+          "to": "Morristown – Dover – Roxbury"
+        },
+        "picker": {
+          "from": "Rockaway – Dover – R…",
+          "to": "Morristown – Dover – Roxbury"
+        },
+        "division_lookup_name": {
+          "from": "Rockaway – Dover – Roxbury",
+          "to": "Morristown – Dover – Roxbury"
+        },
+        "tooltip_entry": {
+          "from": "Rockaway – Dover – Roxbury",
+          "to": "Morristown – Dover – Roxbury"
+        }
+      },
+      "different_busRoutes": true
+    },
+    {
+      "code": "880",
+      "decision": "rename",
+      "reason": "Both lists use Morristown and Rockaway. This also corrects “Morros” in the picker.",
+      "division": "Central",
+      "first_full_year": 2019,
+      "last_full_year": 2026,
+      "fy2026_trips": 78315,
+      "in_explorer": true,
+      "database_name": "MORROS-DOVER-ROC",
+      "published_descriptions": [
+        "MORROS-DOVER-ROC"
+      ],
+      "busRoutes": [
+        "MORRISTOWN - DOVER - ROCKAWAY"
+      ],
+      "timetable_titles": [
+        "Morristown - Dover - Rockaway"
+      ],
+      "before": {
+        "full_name": "Morris – Dover – Rockaway Mall",
+        "picker": "Morros – Dover – Roc…",
+        "division_lookup_name": "Morris – Dover – Rockaway Mall",
+        "tooltip_entry": "Morris – Dover – Rockaway Mall"
+      },
+      "after": {
+        "full_name": "Morristown – Dover – Rockaway",
+        "picker": "Morristown – Dover – Rockaway",
+        "division_lookup_name": "Morristown – Dover – Rockaway",
+        "tooltip_entry": "Morristown – Dover – Rockaway"
+      },
+      "changes": {
+        "full_name": {
+          "from": "Morris – Dover – Rockaway Mall",
+          "to": "Morristown – Dover – Rockaway"
+        },
+        "picker": {
+          "from": "Morros – Dover – Roc…",
+          "to": "Morristown – Dover – Rockaway"
+        },
+        "division_lookup_name": {
+          "from": "Morris – Dover – Rockaway Mall",
+          "to": "Morristown – Dover – Rockaway"
+        },
+        "tooltip_entry": {
+          "from": "Morris – Dover – Rockaway Mall",
+          "to": "Morristown – Dover – Rockaway"
+        }
+      },
+      "different_busRoutes": true
+    }
+  ]
+}

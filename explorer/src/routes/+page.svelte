@@ -1,0 +1,412 @@
+<script lang="ts">
+	import { onMount } from 'svelte';
+	import { SvelteURLSearchParams } from 'svelte/reactivity';
+	import { browser } from '$app/env';
+	import { goto } from '$app/navigation';
+	import { asset, resolve } from '$app/paths';
+	import { page } from '$app/state';
+	import type { PageProps } from './$types';
+	import {
+		modes,
+		displayName,
+		fullName,
+		lineCode,
+		lineId,
+		percent,
+		seriesColor,
+		type Mode,
+		type Line,
+		type Metric
+	} from '#lib/transit.js';
+	import AnnualData from '#lib/AnnualData.svelte';
+	import DivisionIcon from '#lib/DivisionIcon.svelte';
+	import DivisionLines from '#lib/DivisionLines.svelte';
+	import Icon from '#lib/Icon.svelte';
+	import { lineTooltip } from '#lib/lineTooltip.js';
+	import Trend from '#lib/Trend.svelte';
+	import './explorer.css';
+
+	let { data }: PageProps = $props();
+	const modeKeys: Mode[] = ['bus', 'rail', 'light_rail'];
+	const timetableArt = {
+		bus: asset('timetables/bus.svg'),
+		rail: asset('timetables/rail.svg'),
+		light_rail: asset('timetables/light-rail.svg')
+	};
+	let mode = $state<Mode>('bus');
+	let metric = $state<Metric>('trips');
+	let bars = $state(false);
+	let query = $state('');
+	let expanded = $state(false);
+	let notes: HTMLDialogElement;
+	let search: HTMLInputElement;
+
+	let lines = $derived(data.lines.filter((l) => l.mode === mode));
+	let modeTotal = $derived(
+		lines.find((l) => l.kind === 'mode')?.years.findLast((y) => y.trips !== null && y.months === 12)
+	);
+	let byId = $derived(new Map(data.lines.map((line) => [lineId(line), line])));
+	let currentUrl = $derived(page.shallow?.url ?? page.url);
+	let picks = $derived.by(() => {
+		// The prerendered homepage has no selection. Read shared links in the browser.
+		const raw = browser ? currentUrl.searchParams.get('lines') : null;
+		if (!raw) return [];
+		const ids = new Set(raw.split(',').map((id) => id.trim()));
+		return [...ids]
+			.filter((id) => byId.has(id))
+			.map((id, i) => ({ id, color: page.state.lineColors?.[i] ?? seriesColor(i) }));
+	});
+	let selected = $derived(picks.map(({ id, color }) => ({ ...byId.get(id)!, color })));
+	let colors = $derived(new Map(picks.map(({ id, color }) => [id, color])));
+	let divisions = $derived(
+		selected
+			.filter((item) => item.kind === 'division')
+			.map((division) => ({
+				division,
+				members: data.lines.filter(
+					(line) =>
+						line.kind === 'line' &&
+						line.mode === division.mode &&
+						line.division === division.division
+				)
+			}))
+			.filter(({ members }) => members.length > 0)
+	);
+	let selectedModes = $derived(
+		modeKeys.filter((key) => selected.some((line) => line.mode === key))
+	);
+	onMount(() => {
+		mode = selected.at(-1)?.mode ?? 'bus';
+		if (!selected.length && currentUrl.searchParams.has('lines')) {
+			setSelection([], { replace: true });
+		}
+	});
+	const itemNames = { bus: 'Route', rail: 'Line', light_rail: 'Division' };
+	let label = $derived(itemNames[mode]);
+	let filtered = $derived.by(() => {
+		const q = query.toLowerCase().trim();
+		const matches = lines.filter((l) =>
+			[lineCode(l), l.name, displayName(l), fullName(l), aliases(l)]
+				.join(' ')
+				.toLowerCase()
+				.includes(q)
+		);
+		return [
+			{ label: 'Totals', items: matches.filter((l) => l.kind !== 'line') },
+			{
+				label: mode === 'bus' ? 'Bus routes' : modes[mode] + ' lines',
+				items: matches.filter((l) => l.kind === 'line')
+			}
+		].filter((group) => group.items.length);
+	});
+
+	function divisionShare(line: Line) {
+		if (line.kind !== 'division' || !modeTotal?.trips) return;
+		const trips = line.years.find((y) => y.year === modeTotal.year)?.trips;
+		if (trips == null) return;
+		const fraction = trips / modeTotal.trips;
+		return {
+			fraction,
+			description: `${percent(fraction)} of FY ${modeTotal.year} ${modes[mode].toLowerCase()} trips`
+		};
+	}
+
+	function aliases(line: Line) {
+		const other: Record<string, string> = {
+			'11000': 'N.E.C.',
+			'13000': 'N.J.C.L.',
+			'18000': 'ACL',
+			NLR: 'City Subway',
+			'16510/16530': 'Boonton Montclair',
+			'16550': 'Boonton Montclair'
+		};
+		return other[line.code] ?? '';
+	}
+
+	function switchMode(next: Mode) {
+		mode = next;
+		query = '';
+		expanded = true;
+	}
+
+	function previousUrl() {
+		const nav = window.navigation;
+		// Older browsers can only check the previous URL recorded by the explorer.
+		if (!nav?.currentEntry) return page.state.previousUrl;
+		return nav.entries()[nav.currentEntry.index - 1]?.url;
+	}
+
+	function setSelection(next: typeof picks, { replace = false, uncheck = false } = {}) {
+		const params = new SvelteURLSearchParams(currentUrl.search);
+		params.delete('lines');
+		// Encode each ID separately to keep the commas readable in shared links.
+		const ids = next.map(({ id }) => encodeURIComponent(id)).join(',');
+		const search = [params.toString(), ids && `lines=${ids}`].filter(Boolean).join('&');
+		const hash = currentUrl.hash;
+		const href = search
+			? resolve(`/?${search}${hash}`)
+			: hash
+				? resolve(`/#${hash.slice(1)}`)
+				: resolve('/');
+		if (uncheck && previousUrl() === currentUrl.origin + href) {
+			history.back();
+			return;
+		}
+		void goto(href, {
+			shallow: true,
+			replace,
+			// History preserves colors after removals. A new tab assigns colors in URL order.
+			state: {
+				...page.state,
+				previousUrl: replace ? page.state.previousUrl : currentUrl.href,
+				lineColors: next.map(({ color }) => color)
+			},
+			persistState: true
+		});
+	}
+
+	function toggle(items: Line | Line[]) {
+		const ids = (Array.isArray(items) ? items : [items]).map(lineId);
+		const missing = ids.filter((id) => !colors.has(id));
+		if (!missing.length) {
+			const removed = new Set(ids);
+			setSelection(
+				picks.filter((pick) => !removed.has(pick.id)),
+				{ uncheck: true }
+			);
+			return;
+		}
+
+		// Fill unused colors in order and add the whole batch in one history entry.
+		const used = new Set(colors.values());
+		let index = 0;
+		const additions = missing.map((id) => {
+			while (used.has(seriesColor(index))) index++;
+			return { id, color: seriesColor(index++) };
+		});
+		setSelection([...picks, ...additions]);
+	}
+
+	function clearAll() {
+		setSelection([]);
+		query = '';
+	}
+</script>
+
+<svelte:head>
+	<title>NJ Transit Ridership Explorer</title>
+	<meta
+		name="description"
+		content="Compare annual NJ Transit ridership by mode, division, or line, and explore reported fare recovery for bus, rail, and light rail."
+	/>
+</svelte:head>
+
+<header class="mast">
+	<div class="wrap mast-inner">
+		<a class="brand" href={resolve('/')}>
+			<svg viewBox="0 0 44 28" aria-hidden="true" width="41" height="28">
+				<path d="M0 27 14 1h9L9 27" fill="#ff863b" />
+				<path d="M11 27 25 1h9L20 27" fill="#d575be" />
+				<path d="M22 27 36 1h8L30 27" fill="#57acff" />
+			</svg>
+			<h1>NJ Transit Ridership Explorer</h1>
+		</a>
+		<button class="about" onclick={() => notes.showModal()}>
+			<Icon name="info" /><span>About the data</span>
+		</button>
+	</div>
+</header>
+
+<main class="wrap">
+	<aside class="panel" aria-labelledby="selector-title">
+		<div class="pick-title">
+			<h2 id="selector-title">Select lines</h2>
+			<button class="clear-all" disabled={!selected.length} onclick={clearAll}>
+				<Icon name="clear" size={16} /><span>Clear all</span>
+			</button>
+		</div>
+		<div class="modes" role="group" aria-label="Transit mode">
+			{#each modeKeys as key (key)}
+				<button aria-pressed={mode === key} onclick={() => switchMode(key)}>
+					<Icon name={key} size={19} /><span>{modes[key]}</span>
+				</button>
+			{/each}
+		</div>
+		<button class="picker" aria-expanded={expanded} onclick={() => (expanded = !expanded)}>
+			<span>
+				{expanded ? 'Done' : `Choose ${modes[mode].toLowerCase()} ${label.toLowerCase()}s`}
+			</span>
+			<Icon name="down" />
+		</button>
+		<div class={['picker-body', { expanded }]}>
+			<div class="search">
+				<Icon name="search" size={19} />
+				<input
+					{@attach (element: HTMLInputElement) => {
+						search = element;
+					}}
+					type="search"
+					aria-label={mode === 'light_rail' ? 'Search light rail divisions' : 'Search lines'}
+					placeholder={label + ' or total'}
+					bind:value={query}
+					onkeydown={(event) => {
+						if (event.key === 'Enter' && filtered.length) toggle(filtered[0].items[0]);
+					}}
+				/>
+				{#if query}<button
+						aria-label="Clear search"
+						onclick={() => {
+							query = '';
+							search.focus();
+						}}
+					>
+						<Icon name="close" size={16} />
+					</button>{/if}
+			</div>
+			{#key mode + query}
+				<div class={['lists', { 'light-rail': mode === 'light_rail' }]}>
+					{#each filtered as group (group.label)}
+						<div class="list-heading">
+							<span>{group.label}</span>
+							<span class="count">{group.items.length}</span>
+						</div>
+						{#each group.items as line (line.code)}
+							{@const color = colors.get(lineId(line))}
+							{@const name = displayName(line)}
+							{@const share = divisionShare(line)}
+							<button
+								class={['route', { aggregate: line.kind !== 'line' }]}
+								{@attach lineTooltip(line, name)}
+								aria-pressed={!!color}
+								aria-describedby={share ? `share-${line.code}` : undefined}
+								style:--series={color}
+								onclick={() => toggle(line)}
+							>
+								{#if share}
+									<DivisionIcon {...share} />
+									<span hidden id={`share-${line.code}`}>{share.description}</span>
+								{:else if line.kind !== 'line'}
+									<Icon name="mode" size={19} filled={line.kind === 'mode'} />
+								{:else}
+									<span class={['badge', { rail: mode === 'rail' }]}>
+										<span>{lineCode(line)}</span>
+									</span>
+								{/if}
+								<span>{name}</span>
+								<span class="checkmark">
+									{#if color}<Icon name="check" size={14} />{/if}
+								</span>
+							</button>
+						{/each}
+					{:else}
+						<p class="no-match">No matching {label.toLowerCase()}s.</p>
+					{/each}
+				</div>
+			{/key}
+		</div>
+	</aside>
+
+	<div class="content">
+		{#if selected.length}
+			<div class="above-trend">
+				{#if divisions.length}
+					<div class="division-lists">
+						{#each divisions as { division, members } (lineId(division))}
+							<DivisionLines {division} {members} {colors} ontoggle={toggle} />
+						{/each}
+					</div>
+				{/if}
+				<div class="timetables">
+					{#each selectedModes as key (key)}
+						<img class="timetable" src={timetableArt[key]} alt="" />
+					{/each}
+				</div>
+			</div>
+			<Trend lines={selected} bind:metric bind:bars onremove={toggle} />
+			<AnnualData lines={selected} {metric} />
+		{:else}
+			<section class="panel no-lines" aria-live="polite">
+				<img class="timetable" src={timetableArt[mode]} alt="" />
+				{#if mode === 'light_rail'}
+					<h2>Select a division to start</h2>
+					<p>
+						Compare the three light rail systems. Ridership for individual services within each
+						system is unavailable.
+					</p>
+				{:else}
+					<h2>Select a line to start</h2>
+					<p>Compare totals, divisions, and individual lines across bus, rail, and light rail.</p>
+				{/if}
+			</section>
+		{/if}
+	</div>
+</main>
+
+<dialog
+	{@attach (element: HTMLDialogElement) => {
+		notes = element;
+	}}
+	aria-labelledby="notes-title"
+>
+	<div class="section-title">
+		<h2 id="notes-title">About the data</h2>
+		<button aria-label="Close" onclick={() => notes.close()}>
+			<Icon name="close" size={22} />
+		</button>
+	</div>
+	<article>
+		<p>
+			This data explorer is built as a public service. NJ Transit supplied these figures through
+			open public records requests (OPRA). A fiscal year runs from July 1 through June 30 of the
+			year shown.
+		</p>
+		<h3>Totals and divisions</h3>
+		<p>
+			Each mode uses NJ Transit's overall figures when available. Bus and rail divisions sum lines
+			with full-year figures, so coverage can vary. FY 2019–22 bus totals use separate quarterly
+			estimates and can differ from the sum of the divisions.
+		</p>
+		<p>
+			Each light rail division covers a whole system. For example, Hudson-Bergen Light Rail includes
+			the 8th Street–Hoboken service, but the reports give no separate count for it.
+		</p>
+		<p>
+			The same groups apply in every year. For example, Greenville Bus Garage buses were originally
+			a part of the Central Division but were moved to the Northern Division; regardless of year,
+			Greenville buses will be included in the Northern Division. When selections overlap, the
+			headline counts trips once. The chart and table still show each selection.
+		</p>
+		<h3>Reported ridership</h3>
+		<p>
+			Annual passenger trips come from the FY 2023–24 comparison and June fiscal year reports
+			through FY 2026. Rail records start in FY 2023. Some bus routes appear in only a few reports,
+			and some route descriptions are abbreviated.
+		</p>
+		<h3>Estimates and gaps</h3>
+		<p>
+			For FY 2019–22, bus and light rail estimates use monthly or quarterly daily averages
+			multiplied by calendar counts of weekdays, Saturdays, and Sundays. Rounding, holidays, and
+			service changes can affect the estimates.
+		</p>
+		<p>
+			Records begin in January 2018. The explorer lists lines with at least one full year of
+			ridership data. The chart shows full years only. Select a partial entry in the table to see
+			the covered months and estimated subtotal. A gap does not establish that a line was out of
+			service.
+		</p>
+		<h3>Fare recovery</h3>
+		<p>
+			The fare recovery ratio shows the share of operating costs covered by fares. The reports give
+			ratios for individual bus and rail lines and for each light rail division in FY 2024–26. Bus
+			and rail division ratios are unavailable as they cannot be derived from individual line ratios
+			without knowing each line's total fare revenue or operating cost. Future OPRA requests may be
+			able to fill in this gap. Some reported values exceed 100%. Changes are shown in percentage
+			points (pp).
+		</p>
+		<h3>Downloads</h3>
+		<p>
+			The CSV identifies each selection as a mode, division, or line. It includes annual trips, fare
+			recovery, estimation status, and missing months. Ratios are decimals, so 0.25 means 25%.
+		</p>
+	</article>
+</dialog>

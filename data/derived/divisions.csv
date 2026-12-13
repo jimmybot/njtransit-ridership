@@ -1,0 +1,341 @@
+mode,code,division,name,basis,detail
+bus,001,Central,Newark – Jersey City,garage,Multiple Central garages
+bus,002,Central,Jersey City – Journal Square – Secaucus,garage,Kearny Point
+bus,005,Central,Kinney (Newark – East Orange),garage,Orange
+bus,006,Northern,Ocean Avenue – Journal Square,garage,Greenville
+bus,007,Central,Newark City Subway corridor,historical,Newark City Subway corridor
+bus,008,Central,Bergen Avenue,garage,Kearny Point
+bus,009,Central,Montgomery Street – West Side Avenue,garage,Kearny Point
+bus,010,Northern,Bayonne – Jersey City,shared,Greenville and Meadowlands
+bus,011,Central,Newark – Willowbrook,garage,Orange
+bus,012,Northern,Bayonne – Broadway (54th Street to 1st Street),garage,Greenville
+bus,013,Central,Broad Street – Clinton Avenue,garage,Multiple Central garages
+bus,014,Central,Duncan Avenue – Mallory Avenue – NJ 440,garage,Kearny Point
+bus,016,Northern,Journal Square – Communipaw – Newport Mall,garage,Greenville
+bus,021,Central,Main Street,garage,Orange
+bus,022,Northern,North Bergen – Union City – Hoboken,garage,Meadowlands
+bus,023,Northern,North Bergen – Weehawken – Hoboken,garage,Meadowlands
+bus,024,Central,Elizabethport – Dayton – Orange,garage,Multiple Central garages
+bus,025,Central,Springfield Avenue,garage,Hilton
+bus,026,Central,Irvington – Elizabeth,garage,Hilton
+bus,027,Central,Mount Prospect,garage,Multiple Central garages
+bus,028,Central,Newark – Montclair State – Willowbrook,garage,Orange
+bus,029,Central,Bloomfield Avenue,garage,Orange
+bus,030,Central,North Arlington – Kearny – Newark,garage,Big Tree
+bus,031,Central,South Orange Avenue – Newark Penn Station,garage,Orange
+bus,034,Central,Market Street,garage,Orange
+bus,037,Central,Lyons Avenue,garage,Hilton
+bus,039,Central,Irvington – Newark,garage,Hilton
+bus,040,Central,Kearny – Jersey Gardens,garage,Big Tree
+bus,041,Central,Park Avenue,garage,Orange
+bus,042,Central,18th Avenue,historical,Newark and Essex County services
+bus,043,Northern,Newark – Jersey City,historical,Former Greenville and Wayne services
+bus,044,Central,Tremont Avenue – Central Avenue – Newark Penn Station,garage,Big Tree
+bus,048,Central,Elizabeth – Woodbridge – Perth Amboy,garage,Ironbound
+bus,052,Central,Morris Avenue,garage,Hilton
+bus,056,Central,Elizabeth – Winfield,garage,Ironbound
+bus,057,Central,Elizabeth – Tremley,garage,Ironbound
+bus,058,Central,Elizabeth – Kenilworth,garage,Ironbound
+bus,059,Central,Plainfield – Newark,garage,Ironbound
+bus,062,Central,Newark – Newark Airport – Elizabeth,garage,Ironbound
+bus,063,Central,Lakewood – Jersey City – Weehawken Express,garage,Howell
+bus,064,Central,Lakewood – Jersey City – Weehawken,garage,Howell
+bus,065,Central,Newark – Somerville,garage,Ironbound
+bus,066,Central,Newark – Mountainside – Somerville,garage,Ironbound
+bus,067,Central,Toms River – Lakewood – Newark,garage,Howell
+bus,068,Central,Old Bridge – East Brunswick – Jersey City – Weehawken,garage,Howell
+bus,070,Central,Newark – Livingston Mall,garage,Hilton
+bus,071,Central,Newark – West Caldwell,garage,Orange
+bus,072,Northern,Paterson – Bloomfield – Newark,garage,Market Street
+bus,073,Central,Newark – Orange – Livingston Mall,garage,Orange
+bus,074,Northern,Paterson – Nutley – Newark,garage,Market Street
+bus,075,Northern,Butler – Newark,historical,Former Greenville and Wayne services
+bus,076,Central,Newark – Hackensack,garage,Big Tree
+bus,078,Central,Newark – Secaucus,garage,Big Tree
+bus,079,Central,Newark – Parsippany Express,garage,Orange
+bus,080,Northern,Greenville – Journal Square – Exchange Place,garage,Greenville
+bus,081,Northern,Bayonne – Jersey City,garage,Greenville
+bus,082,Northern,Jersey City Heights – Exchange Place,garage,Meadowlands
+bus,083,Northern,Hackensack – Jersey City – Journal Square,garage,Meadowlands
+bus,084,Northern,North Bergen – Jersey City – Journal Square,garage,Meadowlands
+bus,085,Northern,American Dream – Mill Creek – Hoboken,garage,Meadowlands
+bus,086,Northern,Union City – Jersey City – Newport Centre Mall,garage,Meadowlands
+bus,087,Northern,Jersey City – Hoboken,garage,Greenville
+bus,088,Northern,North Bergen – Jersey City – Journal Square,garage,Meadowlands
+bus,089,Northern,North Bergen – Hoboken,garage,Meadowlands
+bus,090,Central,Grove Street Crosstown,garage,Hilton
+bus,092,Central,Orange Crosstown,garage,Orange
+bus,093,Central,Bloomfield – City Subway,historical,Newark and Essex County services
+bus,094,Central,Stuyvesant Crosstown,garage,Orange
+bus,095,Central,Watchung – Newark Penn Station via Route 22,historical,Newark and Essex County services
+bus,096,Central,18th Street Crosstown,garage,Orange
+bus,097,Central,East Orange – Montclair,garage,Orange
+bus,099,Central,Clifton Avenue Crosstown,garage,Big Tree
+bus,101,Northern,West Orange – Montclair – New York,garage,Wayne
+bus,102,Central,Bloomfield – New York,garage,Ironbound
+bus,105,Northern,West Caldwell – Cedar Grove – New York,garage,Wayne
+bus,107,Central,South Orange – Irvington – New York,garage,Hilton
+bus,108,Central,Newark – New York,garage,Hilton
+bus,109,Central,North Newark – Kearny – New York,garage,Ironbound
+bus,111,Central,New York – IKEA – Jersey Gardens,garage,Ironbound
+bus,112,Central,Clark – New York,garage,Ironbound
+bus,113,Central,Dunellen – New York,garage,Ironbound
+bus,114,Central,Bridgewater – New York,garage,Ironbound
+bus,115,Central,Rahway – New York,garage,Ironbound
+bus,116,Central,Perth Amboy – New York,garage,Ironbound
+bus,117,Central,Somerville – New York Express,garage,Ironbound
+bus,119,Northern,Bayonne – Jersey City – New York,shared,Greenville and Meadowlands
+bus,120,Northern,Bayonne – Downtown New York,garage,Greenville
+bus,121,Northern,North Bergen – New York,garage,Meadowlands
+bus,122,Northern,Secaucus – New York,garage,Meadowlands
+bus,123,Northern,Jersey City – Union City – New York,garage,Meadowlands
+bus,124,Northern,Secaucus – New York,garage,Meadowlands
+bus,125,Northern,Jersey City – Journal Square – New York,garage,Meadowlands
+bus,126,Northern,Hoboken – New York,shared,Greenville and Meadowlands
+bus,127,Northern,Ridgefield – Union City – New York,garage,Oradell
+bus,128,Northern,North Bergen – Boulevard East – New York,shared,Meadowlands and other divisions
+bus,129,Northern,Secaucus – Union City – New York,garage,Meadowlands
+bus,130,Central,Lakewood – New York Union Hill Express,garage,Howell
+bus,131,Central,Sayreville – New York,garage,Howell
+bus,132,Central,Lakewood – New York (Gordon’s Corner Express),garage,Howell
+bus,133,Central,Old Bridge – Aberdeen – New York,garage,Howell
+bus,134,Central,Browntown – New York,historical,Browntown and Great Adventure services
+bus,135,Central,Freehold – Matawan – New York,garage,Howell
+bus,136,Central,Lakewood – New York Freehold Mall Express,garage,Howell
+bus,137,Central,"Toms River (Seaside, Seasonal) – New York",garage,Howell
+bus,138,Central,Old Bridge – East Brunswick – New York,garage,Howell
+bus,139,Central,Lakewood – Old Bridge – New York (via Route 9),garage,Howell
+bus,144,Northern,Elmwood Park – Hackensack – New York,garage,Oradell
+bus,145,Northern,Fair Lawn – New York,garage,Wayne
+bus,148,Northern,Midland Park – New York,garage,Wayne
+bus,151,Northern,Paterson – New York Express,garage,Wayne
+bus,153,Northern,Fairview – Fort Lee – New York,garage,Fairview and other Northern garages
+bus,154,Northern,Fort Lee – Palisades Park – New York,garage,Fairview and other Northern garages
+bus,155,Northern,Bogota – Ridgefield Park – New York,garage,Westwood
+bus,156,Northern,Englewood Cliffs – Fort Lee – New York,garage,Fairview and other Northern garages
+bus,157,Northern,Teaneck – Ridgefield Park – New York,garage,Westwood
+bus,158,Northern,Fort Lee – Edgewater – New York,shared,Meadowlands and other divisions
+bus,159,Northern,Fort Lee – New York,garage,Fairview and other Northern garages
+bus,160,Northern,Elmwood Park – Wallington – New York,garage,Wayne
+bus,161,Northern,Paterson – Passaic – New York,garage,Wayne
+bus,162,Northern,Maywood – New York,garage,Oradell
+bus,163,Northern,Ridgewood – New York,garage,Oradell
+bus,164,Northern,Midland Park – Fair Lawn – New York,garage,Oradell
+bus,165,Northern,Westwood – New York,garage,Westwood
+bus,166,Northern,Cresskill – Bergenfield – New York,garage,Oradell
+bus,167,Northern,Harrington Park – Teaneck – New York,garage,Westwood
+bus,168,Northern,Paramus – New York,garage,Westwood
+bus,171,Northern,Paterson – New York (GWB),garage,Market Street
+bus,175,Northern,Ridgewood – New York (GWB),garage,Market Street
+bus,177,Northern,Harrington Park – New Milford – New York Express,garage,Westwood
+bus,178,Northern,Hackensack – Englewood – New York (GWB),garage,Market Street
+bus,181,Northern,Union City – New York (GWB),garage,Meadowlands
+bus,182,Northern,Hackensack – New York (GWB),garage,Market Street
+bus,186,Northern,Dumont – New York (GWB),garage,Market Street
+bus,188,Northern,West New York – New York (GWB),garage,Meadowlands
+bus,190,Northern,Paterson – Secaucus – New York,garage,Meadowlands
+bus,191,Northern,Willowbrook – Montclair – New York,garage,Wayne
+bus,192,Northern,Clifton – New York,garage,Wayne
+bus,193,Northern,Willowbrook – New York Express,garage,Wayne
+bus,194,Northern,Stockholm – West Milford – New York,garage,Wayne
+bus,195,Northern,Willowbrook – Cedar Grove – New York,garage,Wayne
+bus,196,Northern,Warwick – Ringwood – New York,garage,Wayne
+bus,197,Northern,Warwick – Wayne – New York,garage,Wayne
+bus,198,Northern,Wayne – William Paterson University – New York,garage,Wayne
+bus,199,Northern,Clifton – Lyndhurst – New York,garage,Wayne
+bus,216,,,unknown,Unidentified source codes
+bus,250,Central,GO25 Irvington – Springfield Avenue,garage,Hilton
+bus,258,Central,GO28 Newark Airport – Newark – Bloomfield,garage,Orange
+bus,304,Northern,New York – Mountain Creek,historical,Mountain Creek and Meadowlands events
+bus,307,Central,Freehold – Great Adventure,historical,Browntown and Great Adventure services
+bus,308,Central,New York – Newark Penn Station – Six Flags Great Adventure (Seasonal),shared,Great Adventure from New York and Newark
+bus,309,Central,Toms River – Great Adventure,historical,Browntown and Great Adventure services
+bus,311,Central,Asbury Park – Great Adventure,historical,Browntown and Great Adventure services
+bus,313,Southern,Cape May – Wildwood – Philadelphia via Millville,garage,Multiple Southern garages
+bus,315,Southern,Cape May – Wildwood – Philadelphia via Tuckahoe,garage,Multiple Southern garages
+bus,316,Southern,Cape May – Wildwood – Philadelphia Express (seasonal),garage,Multiple Southern garages
+bus,317,Southern,Asbury Park – Fort Dix – Philadelphia,garage,Newton Avenue
+bus,318,Southern,Philadelphia – Great Adventure,historical,"Philadelphia, Camden, and Atlantic City services"
+bus,319,Southern,New York – Atlantic City – Wildwood – Cape May (Seasonal),shared,Egg Harbor and other divisions
+bus,320,Northern,Mill Creek – North Bergen Park & Ride – New York,garage,Meadowlands
+bus,321,Northern,Vince Lombardi Park & Ride – New York,shared,Meadowlands and other divisions
+bus,324,Northern,Wayne Route 23 Transit Center – New York Express,garage,Wayne
+bus,329,Northern,Harmon Cove – Secaucus Junction,garage,Meadowlands
+bus,332,Central,Northeast Corridor / Princeton Branch substitute bus,historical,Rail substitute buses
+bus,333,Central,North Jersey Coast Line substitute bus,historical,Rail substitute buses
+bus,334,Central,Raritan Valley Line substitute bus,historical,Rail substitute buses
+bus,335,Central,Morris & Essex substitute bus,historical,Rail substitute buses
+bus,337,Northern,Main Line substitute bus,historical,Main Line substitute bus
+bus,340,Southern,Atlantic City Line substitute bus,historical,"Philadelphia, Camden, and Atlantic City services"
+bus,343,Southern,River LINE substitute bus,historical,"Philadelphia, Camden, and Atlantic City services"
+bus,344,,,unknown,Unidentified source codes
+bus,346,Southern,Princeton Rail Shuttle Service,garage,Hamilton
+bus,347,Central,Newark City Subway substitute bus,historical,Newark City Subway corridor
+bus,348,,,unknown,Unidentified source codes
+bus,351,Northern,New York – Meadowlands Sports Complex,historical,Mountain Creek and Meadowlands events
+bus,353,Northern,Meadowlands Sports Complex – Secaucus Junction (Special Event Service),shared,Meadowlands and other divisions
+bus,355,Northern,American Dream – New York,shared,Meadowlands and other divisions
+bus,356,Central,Secaucus Junction – American Dream,historical,Ironbound shuttle to American Dream
+bus,361,Central,Newark – Ivy Hill Express,garage,Hilton
+bus,375,Central,Springfield Avenue Express,garage,Hilton
+bus,378,Central,Newark – UPS Secaucus Express,garage,Big Tree
+bus,386,,,unknown,Unidentified source codes
+bus,400,Southern,Sicklerville – Philadelphia,garage,Washington Township
+bus,401,Southern,Salem – Philadelphia,garage,Washington Township
+bus,402,Southern,Pennsville – Philadelphia,garage,Washington Township
+bus,403,Southern,Camden – Lindenwold PATCO – Turnersville,garage,Washington Township
+bus,404,Southern,Cherry Hill Mall – Pennsauken – Philadelphia,garage,Newton Avenue
+bus,405,Southern,Camden – Merchantville – Cherry Hill Mall,garage,Newton Avenue
+bus,406,Southern,Berlin – Marlton – Philadelphia,garage,Washington Township
+bus,407,Southern,Camden – Merchantville – Moorestown Mall,garage,Newton Avenue
+bus,408,Southern,Millville – Philadelphia,garage,Washington Township
+bus,409,Southern,Trenton – Willingboro – Philadelphia,garage,Newton Avenue
+bus,410,Southern,Bridgeton – Philadelphia,garage,Washington Township
+bus,412,Southern,Sewell – Glassboro – Philadelphia,garage,Washington Township
+bus,413,Southern,Camden – Mount Holly – Florence,garage,Newton Avenue
+bus,414,Southern,Moorestown – 30th Street Philadelphia,garage,Newton Avenue
+bus,417,Southern,Mount Holly – Willingboro – 30th Street Philadelphia Express,garage,Newton Avenue
+bus,418,Southern,Trenton – Willingboro – Philadelphia Express,garage,Newton Avenue
+bus,419,Southern,Camden – Route 73/Pennsauken Station – Riverside,garage,Newton Avenue
+bus,450,Southern,Cherry Hill Mall – Audubon – Camden,garage,Newton Avenue
+bus,451,Southern,Camden – Voorhees Town Center,garage,Newton Avenue
+bus,452,Southern,Camden – 36th Street Station,garage,Newton Avenue
+bus,453,Southern,Ferry Avenue PATCO – Camden,garage,Newton Avenue
+bus,455,Southern,Cherry Hill Mall – Woodbury – Paulsboro,garage,Newton Avenue
+bus,457,Southern,Moorestown Mall – Camden,garage,Newton Avenue
+bus,459,Southern,Voorhees Town Center – Camden County College – Avandale Park & Ride,garage,Washington Township
+bus,460,Southern,Camden Seasonal,historical,"Philadelphia, Camden, and Atlantic City services"
+bus,463,Southern,Woodbury – Avandale Park & Ride,garage,Washington Township
+bus,468,Southern,Penns Grove – Salem – Woodstown,area,Salem County contract
+bus,501,Southern,Atlantic City – Brigantine Beach,garage,Egg Harbor
+bus,502,Southern,Atlantic City – Hamilton Mall – Atlantic Cape Community College,garage,Egg Harbor
+bus,503,Southern,Atlantic City area,historical,"Philadelphia, Camden, and Atlantic City services"
+bus,504,Southern,Atlantic City – Ventnor Plaza – Margate,garage,Egg Harbor
+bus,505,Southern,Atlantic City – Margate – Longport,garage,Egg Harbor
+bus,507,Southern,Atlantic City – Ocean City,garage,Egg Harbor
+bus,508,Southern,Atlantic City – Richard Stockton University – Hamilton Mall,garage,Egg Harbor
+bus,509,Southern,Atlantic City – Somers Point,garage,Egg Harbor
+bus,510,Southern,Cape May – Wildwood Shuttle,garage,Egg Harbor
+bus,551,Southern,Philadelphia – Atlantic City,garage,Washington Township
+bus,552,Southern,Cape May – Atlantic City,garage,Egg Harbor
+bus,553,Southern,Upper Deerfield – Atlantic City,garage,Egg Harbor
+bus,554,Southern,Lindenwold PATCO – Atlantic City,garage,Washington Township
+bus,555,Southern,Avandale Park & Ride – 30th Street Philadelphia,garage,Washington Township
+bus,559,Southern,Lakewood – Atlantic City,garage,Egg Harbor
+bus,600,Southern,Trenton – Plainsboro (US 1 Corridor),garage,Hamilton
+bus,601,Southern,College of New Jersey – Trenton – Hamilton Marketplace,garage,Hamilton
+bus,602,Southern,Pennington – Trenton,historical,Mercer County services
+bus,603,Southern,Mercer Mall – Hamilton Square – Hamilton Marketplace,garage,Hamilton
+bus,604,Southern,East Trenton – Trenton Transit Center,historical,Mercer County services
+bus,605,Southern,Montgomery Township – Princeton – Quaker Bridge Mall,garage,Hamilton
+bus,606,Southern,Princeton – Mercerville – Hamilton Marketplace,garage,Hamilton
+bus,607,Southern,Ewing – Trenton – Independence Plaza,garage,Hamilton
+bus,608,Southern,Hamilton – Ewing,garage,Hamilton
+bus,609,Southern,Ewing – Quaker Bridge Mall,garage,Hamilton
+bus,610,Southern,Trenton seasonal,garage,Hamilton
+bus,611,Southern,Trenton – River View Plaza Circulator,garage,Hamilton
+bus,612,Southern,Lawrence – West Windsor – Princeton Junction Shuttle,garage,Hamilton
+bus,613,Southern,Mercer Mall – Yardville – Hamilton Marketplace,garage,Hamilton
+bus,619,Southern,Ewing – Mercer County College,garage,Hamilton
+bus,624,Southern,Pennington – East Trenton,garage,Hamilton
+bus,655,Southern,Princeton – Plainsboro,historical,Mercer County services
+bus,660,Southern,,series,600 series
+bus,661,Southern,,series,600 series
+bus,662,Southern,,series,600 series
+bus,663,Southern,,series,600 series
+bus,664,Southern,,series,600 series
+bus,665,Southern,,series,600 series
+bus,666,Southern,,series,600 series
+bus,667,Southern,,series,600 series
+bus,669,Southern,,series,600 series
+bus,670,Southern,,series,600 series
+bus,671,Southern,,series,600 series
+bus,673,Southern,,series,600 series
+bus,674,Southern,,series,600 series
+bus,675,Southern,,series,600 series
+bus,676,Southern,,series,600 series
+bus,677,Southern,,series,600 series
+bus,678,Southern,,series,600 series
+bus,679,Southern,,series,600 series
+bus,680,Southern,,series,600 series
+bus,681,Southern,,series,600 series
+bus,682,Southern,,series,600 series
+bus,683,Southern,,series,600 series
+bus,684,Southern,,series,600 series
+bus,685,Southern,,series,600 series
+bus,688,Southern,,series,600 series
+bus,689,Southern,,series,600 series
+bus,692,Southern,,series,600 series
+bus,695,Southern,,series,600 series
+bus,696,Southern,,series,600 series
+bus,698,Southern,,series,600 series
+bus,702,Northern,Paterson – Elmwood Park,area,Passaic County contracts
+bus,703,Northern,Haledon – Paterson – East Rutherford,garage,Market Street
+bus,704,Northern,Paterson – Willowbrook Mall,garage,Market Street
+bus,705,Northern,Passaic – Willowbrook Mall,area,Passaic County contracts
+bus,707,Northern,Paterson – Saddle Brook,area,Passaic County contracts
+bus,709,Northern,Bloomfield – Passaic – Paramus,area,Passaic County contracts
+bus,712,Northern,Hackensack – Paterson – Willowbrook Mall,garage,Market Street
+bus,722,Northern,Paterson – Paramus Park,area,Passaic County contracts
+bus,740,Northern,,series,700 series
+bus,744,Northern,Paterson – Greystone Park,area,Passaic County contracts
+bus,746,Northern,Pompton Lakes – Ridgewood,area,Passaic County contracts
+bus,748,Northern,Paterson – Willowbrook Mall,area,Passaic County contracts
+bus,751,Northern,Paramus – Fairview – Edgewater,area,Bergen County contracts
+bus,752,Northern,Oakland – Ridgewood – Hackensack,area,Bergen County contracts
+bus,753,Northern,New Milford – Paramus,area,Bergen County contracts
+bus,755,Northern,Paramus – Fort Lee – Edgewater,area,Bergen County contracts
+bus,756,Northern,Englewood Cliffs – Fort Lee – Paramus,area,Bergen County contracts
+bus,758,Northern,Passaic – Paramus Park,area,Passaic County contracts
+bus,762,Northern,Hackensack – New Milford – Paramus,area,Bergen County contracts
+bus,770,Northern,Paterson – Hackensack,garage,Market Street
+bus,772,Northern,New Milford – Secaucus,area,Bergen County contracts
+bus,780,Northern,Passaic – Hackensack – Englewood,area,Bergen County contracts
+bus,801,Central,Metropark Loop,area,Middlesex County contract
+bus,802,Central,Metropark Loop,area,Middlesex County contract
+bus,803,Central,Metropark Loop,area,Middlesex County contract
+bus,804,Central,Metropark Loop,area,Middlesex County contract
+bus,805,Central,Metropark Loop,area,Middlesex County contract
+bus,810,Central,New Brunswick – Woodbridge Center,area,Middlesex County contract
+bus,811,Central,New Brunswick – South River,area,Middlesex County contract
+bus,812,Central,,series,Middlesex route numbers
+bus,813,Central,Perth Amboy – Middlesex County College,area,Middlesex County contract
+bus,814,Central,North Brunswick – New Brunswick – Middlesex County College,area,Middlesex County contract
+bus,815,Central,New Brunswick – East Brunswick – Woodbridge Center,area,Middlesex County contract
+bus,816,Central,,series,Middlesex route numbers
+bus,817,Central,Perth Amboy – Middletown,area,Middlesex County contract
+bus,818,Central,New Brunswick – East Brunswick – Old Bridge,area,Middlesex County contract
+bus,819,Central,Piscataway – Plainfield – Metuchen – Middlesex Mall,area,Middlesex County contract
+bus,820,Central,,series,Middlesex route numbers
+bus,821,Central,,series,Middlesex route numbers
+bus,822,Central,Plainfield – North Plainfield,area,Middlesex County contract
+bus,830,Southern,Asbury Park – Point Pleasant Beach,garage,Neptune (Monmouth County locals)
+bus,831,Southern,Red Bank – Monmouth Mall – Long Branch,garage,Neptune (Monmouth County locals)
+bus,832,Southern,Brookdale Community College – Red Bank,garage,Neptune (Monmouth County locals)
+bus,833,Southern,Red Bank – Freehold Raceway Mall,historical,Former Monmouth County locals
+bus,834,Southern,Red Bank – Highlands,garage,Neptune (Monmouth County locals)
+bus,835,Southern,Red Bank – Sea Bright,historical,Former Monmouth County locals
+bus,836,Southern,Asbury Park – Freehold Raceway Mall – Centra State,garage,Neptune (Monmouth County locals)
+bus,837,Southern,Long Branch – Asbury Park – Seaview Square Mall,garage,Neptune (Monmouth County locals)
+bus,838,Southern,Freehold – Red Bank – Sea Bright,garage,Neptune (Monmouth County locals)
+bus,871,Central,Morristown – Boonton – Willowbrook,garage,Morris
+bus,872,Central,Morristown – Rt. 10 – Parsippany-Troy Hills,garage,Morris
+bus,873,Central,Greystone – Morristown – Livingston,garage,Morris
+bus,874,Central,Morristown – Willowbrook,garage,Morris
+bus,875,Central,Morristown – Dover – Roxbury,garage,Morris
+bus,878,Central,Morris (Convent Station) – Florham Park (Campus Drive),garage,Morris
+bus,880,Central,Morristown – Dover – Rockaway,garage,Morris
+bus,970,Northern,Passaic – Clifton – Totowa – Wayne,historical,Passaic County minibuses
+bus,971,Northern,Paterson – Totowa – Wayne,historical,Passaic County minibuses
+bus,986,Central,Summit – Murray Hill – Plainfield,garage,Kearny Point
+rail,11000,Newark,Northeast Corridor,rail,Newark Division
+rail,13000,Newark,North Jersey Coast Line,rail,Newark Division
+rail,15000,Newark,Raritan Valley Line,rail,Newark Division
+rail,16500,Hoboken,Morristown (Morris & Essex),rail,Hoboken Division
+rail,16510/16530,Hoboken,Montclair-Boonton to Hoboken,rail,Hoboken Division
+rail,16520,Hoboken,Gladstone Branch,rail,Hoboken Division
+rail,16550,Hoboken,Montclair-Boonton to New York,rail,Hoboken Division
+rail,17500,Hoboken,Pascack Valley Line,rail,Hoboken Division
+rail,17510/20,Hoboken,Main Line and Bergen County Line,rail,Hoboken Division
+rail,17800,Hoboken,Port Jervis Line,rail,Hoboken Division
+rail,18000,Atlantic City,Atlantic City Line,rail,Newark Division
