@@ -1,18 +1,22 @@
-# NJ Transit Ridership Explorer
+# NJ Ridership Explorer
 
 On a phone, tap **Select a line to start** or use the menu button in the upper left to open the full-screen selector. Tap **Done** in the upper right to return to the chart.
+
+Open `/bus`, `/train`, or `/light-rail` to start on the Bus, Rail, or Light rail tab with no lines selected. On phones, these links open the selector. Links with selected lines, such as `/train?lines=rail-NEC`, open the chart first. Use `/about` to open About directly.
 
 Select Bus, Rail, or Light rail. Each list starts with Totals. Bus and Rail also list individual routes and lines. Search by route number, line name, or division. Select an item again to remove it, use the × beside its chart label, or choose Clear all.
 
 The homepage opens with no lines selected. Copy the address bar link to share your selection in order. For example, `?lines=bus-001,rail-NEC,light_rail-HBLR` opens Bus 001, the Northeast Corridor, and Hudson-Bergen Light Rail. Clearing all lines or removing the last one removes the `lines` parameter.
 
-Use Back and Forward to revisit previous selections. If removing a line restores the previous URL, the explorer goes back one step so you can use Forward to restore that line.
+Links also preserve the metric and chart type. Ridership and Line are the defaults, so their parameters are optional. Use `metric=fare-recovery` for Fare recovery and `chart=stacked` or `chart=indexed` for the other chart types. For example, `?lines=bus-001,rail-NEC&metric=fare-recovery&chart=indexed` compares fare recovery for Bus 001 and the Northeast Corridor relative to their base years.
+
+Use Back and Forward to revisit tabs, selections, and chart settings. If removing a line restores the previous URL, the explorer goes back one step so you can use Forward to restore that line.
 
 Choose ridership or fare recovery, then choose a chart view. Hover, focus, or tap a year to compare the values for that year. Select a partial entry in the table to see its estimated subtotal and covered months.
 
 - **Line** plots each selection’s annual values.
 - **Stacked** shows how each selection contributes to total ridership. Each band’s thickness represents its trips. The top edge shows the sum of available trips. Stacking is unavailable for fare recovery because the percentages cannot be added together.
-- **Indexed** sets each selection’s first positive annual value to 100. An index of 85 means a 15% decrease since that year. If base years differ, each label shows its own year. Missing values leave gaps, and a later zero means a 100% decrease. A series with no positive value has no index.
+- **Indexed** sets each selection’s first positive annual value to 100%. An index of 85% means a 15% decrease since that year. If base years differ, each label shows its own year. Missing values leave gaps, and a later zero means a 100% decrease. A series with no positive value has no index.
 
 The table and CSV keep the original annual values in every view.
 
@@ -88,7 +92,7 @@ Names describe the route across the dataset. Service patterns and endpoints can 
 
 In Line and Stacked, the ridership headline shows the sum of full-year trips for the selected lines. The percentage change compares that sum with the previous fiscal year. When comparing lines, each label also shows the change in that line’s trips from the previous fiscal year. A dash means the comparison lacks a full-year figure or the previous value was zero. If some lines lack data, the summary shows how many contributed and omits the combined change when the two years cover different lines. Fare recovery ratios stay separate for each line.
 
-Indexed compares each value with its base year. For example, if fare recovery rises from 20% in the base year to 25%, the index is 125 and the change is +25%.
+Indexed compares each value with its base year. For example, if fare recovery rises from 20% in the base year to 25%, the index is 125% and the change is +25%.
 
 The ridership chart uses solid lines for all fiscal years. [NJ Transit’s budget responses](../data/derived/README.md#annual-counts-from-budget-responses) supply bus ridership for FY2018–25, including contracted routes, and rail and light rail ridership for FY2018–22. The detailed comparison and June reports supply rail and light rail ridership from FY2023 onward. The explorer skips projections. For example, Route 082 in FY2020 shows the published 43,918 trips even though the monthly averages omit April.
 
@@ -106,7 +110,7 @@ On mobile, the welcome screen picks a random illustration when the page loads an
 
 ## Data source
 
-The explorer reads `line_series`, `rail_group_members`, `line_divisions`, and `ridership_summaries` from [the SQLite database](../data/derived/njtransit.sqlite) in the SvelteKit server load function. The root page is prerendered during the build. The browser filters data locally. Download CSV includes both metrics for all selections and a `level` column with `mode`, `division`, or `line`. The [totals CSV](../data/derived/ridership_summaries.csv) contains all 12 series. Rebuild after refreshing SQLite to update a production preview.
+The explorer reads `line_series`, `rail_group_members`, `line_divisions`, and `ridership_summaries` from [the SQLite database](../data/derived/njtransit.sqlite) in the SvelteKit server load function. The build prerenders the homepage, all three selector paths, and About. The browser filters data locally. Download CSV includes both metrics for all selections and a `level` column with `mode`, `division`, or `line`. The [totals CSV](../data/derived/ridership_summaries.csv) contains all 12 series. Rebuild after refreshing SQLite to update a production preview.
 
 ## Run locally
 

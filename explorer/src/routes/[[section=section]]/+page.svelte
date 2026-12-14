@@ -5,6 +5,7 @@
 	import { goto } from '$app/navigation';
 	import { asset, resolve } from '$app/paths';
 	import { page } from '$app/state';
+	import { modeSections, type Section } from '../../params.js';
 	import type { PageProps } from './$types';
 	import {
 		modes,
@@ -19,7 +20,7 @@
 		type Metric
 	} from '#lib/transit.js';
 	import AnnualData from '#lib/AnnualData.svelte';
-	import type { ChartType } from '#lib/chart.js';
+	import { chartView, type ChartType } from '#lib/chart.js';
 	import DivisionIcon from '#lib/DivisionIcon.svelte';
 	import DivisionLines from '#lib/DivisionLines.svelte';
 	import Icon from '#lib/Icon.svelte';
@@ -28,6 +29,7 @@
 	import './explorer.css';
 
 	let { data }: PageProps = $props();
+	const appName = 'NJ Ridership Explorer';
 	const modeKeys: Mode[] = ['bus', 'rail', 'light_rail'];
 	const mobile = new MediaQuery('(max-width: 860px)');
 	const welcomeMode = modeKeys[Math.floor(Math.random() * modeKeys.length)];
@@ -36,24 +38,25 @@
 		rail: asset('timetables/rail.svg'),
 		light_rail: asset('timetables/light-rail.svg')
 	};
-	let mode = $state<Mode>('bus');
-	let metric = $state<Metric>('trips');
-	let chart = $state<ChartType>('line');
-	let query = $state('');
-	let selector: HTMLDialogElement;
+	const searches = $state<Record<Mode, string>>({ bus: '', rail: '', light_rail: '' });
 	let menuButton: HTMLButtonElement;
-	let notes: HTMLDialogElement;
 	let search: HTMLInputElement;
 
-	let lines = $derived(data.lines.filter((l) => l.mode === mode));
-	let modeTotal = $derived(
-		lines.find((l) => l.kind === 'mode')?.years.findLast((y) => y.trips !== null && y.months === 12)
-	);
 	let byId = $derived(new Map(data.lines.map((line) => [lineId(line), line])));
 	let currentUrl = $derived(page.shallow?.url ?? page.url);
+	let section = $derived<Section | ''>((page.shallow ?? page).params?.section ?? '');
+	// The prerendered homepage has no search parameters. Read shared links in the browser.
+	let params = $derived(browser ? currentUrl.searchParams : null);
+	let metric = $derived<Metric>(params?.get('metric') === 'fare-recovery' ? 'ratio' : 'trips');
+	let chart = $derived.by((): ChartType => {
+		const type = params?.get('chart');
+		if (type === 'indexed' || type === 'stacked') return type;
+		// Fare recovery shows Line, but switching back to Ridership restores Stacked.
+		if (!type && metric === 'ratio' && page.state.stackedRidership) return 'stacked';
+		return 'line';
+	});
 	let picks = $derived.by(() => {
-		// The prerendered homepage has no selection. Read shared links in the browser.
-		const raw = browser ? currentUrl.searchParams.get('lines') : null;
+		const raw = params?.get('lines');
 		if (!raw) return [];
 		const ids = new Set(raw.split(',').map((id) => id.trim()));
 		return [...ids]
@@ -61,6 +64,17 @@
 			.map((id, i) => ({ id, color: page.state.lineColors?.[i] ?? seriesColor(i) }));
 	});
 	let selected = $derived(picks.map(({ id, color }) => ({ ...byId.get(id)!, color })));
+	let sectionMode = $derived(modeKeys.find((key) => modeSections[key] === section));
+	let mode = $derived(sectionMode ?? page.state.selectorMode ?? selected.at(-1)?.mode ?? 'bus');
+	let query = $derived(searches[mode]);
+	// A shared chart opens on the chart. A bare mode link opens the mobile selector.
+	let selectorVisible = $derived(
+		mobile.current && (page.state.selecting || (!!sectionMode && !selected.length))
+	);
+	let lines = $derived(data.lines.filter((l) => l.mode === mode));
+	let modeTotal = $derived(
+		lines.find((l) => l.kind === 'mode')?.years.findLast((y) => y.trips !== null && y.months === 12)
+	);
 	let colors = $derived(new Map(picks.map(({ id, color }) => [id, color])));
 	let divisions = $derived(
 		selected
@@ -80,9 +94,13 @@
 		modeKeys.filter((key) => selected.some((line) => line.mode === key))
 	);
 	onMount(() => {
-		mode = selected.at(-1)?.mode ?? 'bus';
-		if (!selected.length && currentUrl.searchParams.has('lines')) {
-			setSelection([], { replace: true });
+		// Normalize shared settings without adding a history entry.
+		if (
+			params?.has('metric') ||
+			params?.has('chart') ||
+			(!selected.length && params?.has('lines'))
+		) {
+			updateView({ replace: true });
 		}
 	});
 	const itemNames = { bus: 'Route', rail: 'Line', light_rail: 'Division' };
@@ -130,14 +148,33 @@
 	}
 
 	function switchMode(next: Mode) {
-		mode = next;
-		query = '';
+		searches[next] = '';
+		updateView({ nextSection: modeSections[next] });
+	}
+
+	function dialogVisible(visible: boolean) {
+		return (element: HTMLDialogElement) => {
+			if (visible && !element.open) element.showModal();
+			if (!visible && element.open) element.close();
+		};
 	}
 
 	function openSelector() {
 		// The welcome button disappears once a line is selected. Return focus to the header.
 		menuButton.focus({ preventScroll: true });
-		selector.showModal();
+		updateView({ nextSection: modeSections[mode], selecting: true });
+	}
+
+	function closeSelector() {
+		updateView({ nextSection: '', selecting: false, replace: true, reusePrevious: true });
+	}
+
+	function closeAbout() {
+		if (page.state.previousUrl && page.state.previousUrl === previousUrl()) {
+			history.back();
+		} else {
+			updateView({ nextSection: '', replace: true });
+		}
 	}
 
 	function previousUrl() {
@@ -147,19 +184,32 @@
 		return nav.entries()[nav.currentEntry.index - 1]?.url;
 	}
 
-	function setSelection(next: typeof picks, { replace = false, uncheck = false } = {}) {
-		const params = new SvelteURLSearchParams(currentUrl.search);
-		params.delete('lines');
+	function updateView({
+		nextSection = section,
+		selecting = selectorVisible,
+		selection = picks,
+		nextMetric = metric,
+		nextChart = chart,
+		replace = false,
+		reusePrevious = false
+	} = {}) {
+		const other = new SvelteURLSearchParams(currentUrl.search);
+		for (const key of ['lines', 'metric', 'chart']) other.delete(key);
 		// Encode each ID separately to keep the commas readable in shared links.
-		const ids = next.map(({ id }) => encodeURIComponent(id)).join(',');
-		const search = [params.toString(), ids && `lines=${ids}`].filter(Boolean).join('&');
+		const ids = selection.map(({ id }) => encodeURIComponent(id)).join(',');
+		const view = chartView(nextMetric, nextChart);
+		const search = [
+			other.toString(),
+			ids && `lines=${ids}`,
+			nextMetric === 'ratio' && 'metric=fare-recovery',
+			view !== 'line' && `chart=${view}`
+		]
+			.filter(Boolean)
+			.join('&');
 		const hash = currentUrl.hash;
-		const href = search
-			? resolve(`/?${search}${hash}`)
-			: hash
-				? resolve(`/#${hash.slice(1)}`)
-				: resolve('/');
-		if (uncheck && previousUrl() === currentUrl.origin + href) {
+		const href = resolve(`${nextSection}${search ? `?${search}` : ''}${hash}`);
+		if (currentUrl.href === currentUrl.origin + href && selecting === selectorVisible) return;
+		if (reusePrevious && previousUrl() === currentUrl.origin + href) {
 			history.back();
 			return;
 		}
@@ -169,8 +219,11 @@
 			// History preserves colors after removals. A new tab assigns colors in URL order.
 			state: {
 				...page.state,
+				selectorMode: mode,
+				selecting,
 				previousUrl: replace ? page.state.previousUrl : currentUrl.href,
-				lineColors: next.map(({ color }) => color)
+				lineColors: selection.map(({ color }) => color),
+				stackedRidership: nextChart === 'stacked' && view === 'line'
 			},
 			persistState: true
 		});
@@ -181,10 +234,7 @@
 		const missing = ids.filter((id) => !colors.has(id));
 		if (!missing.length) {
 			const removed = new Set(ids);
-			setSelection(
-				picks.filter((pick) => !removed.has(pick.id)),
-				{ uncheck: true }
-			);
+			updateView({ selection: picks.filter((pick) => !removed.has(pick.id)), reusePrevious: true });
 			return;
 		}
 
@@ -195,17 +245,17 @@
 			while (used.has(seriesColor(index))) index++;
 			return { id, color: seriesColor(index++) };
 		});
-		setSelection([...picks, ...additions]);
+		updateView({ selection: [...picks, ...additions] });
 	}
 
 	function clearAll() {
-		setSelection([]);
-		query = '';
+		updateView({ selection: [] });
+		searches[mode] = '';
 	}
 </script>
 
 <svelte:head>
-	<title>NJ Transit Ridership Explorer</title>
+	<title>{appName}</title>
 	<meta
 		name="description"
 		content="Compare annual NJ Transit ridership by mode, division, or line, and explore reported fare recovery for bus, rail, and light rail."
@@ -223,19 +273,19 @@
 				aria-label="Select lines"
 				aria-controls="line-selector"
 				aria-expanded={selecting}
-				onclick={selecting ? () => selector.close() : openSelector}
+				onclick={selecting ? closeSelector : openSelector}
 			>
 				<Icon name={selecting ? 'close' : 'menu'} size={24} />
 			</button>
-			<a class="brand" href={resolve('/')} onclick={selecting ? () => selector.close() : undefined}>
+			<a class="brand" href={resolve('')}>
 				<svg viewBox="0 0 44 28" aria-hidden="true" width="41" height="28">
 					<path d="M0 27 14 1h9L9 27" fill="#ff863b" />
 					<path d="M11 27 25 1h9L20 27" fill="#d575be" />
 					<path d="M22 27 36 1h8L30 27" fill="#57acff" />
 				</svg>
-				<h1>NJ TRANSIT Ridership Explorer</h1>
+				<h1>{appName}</h1>
 			</a>
-			<button class="about" onclick={() => notes.showModal()}>
+			<button class="about" onclick={() => updateView({ nextSection: 'about' })}>
 				<Icon name="info" /><span>About</span>
 			</button>
 		</div>
@@ -249,7 +299,7 @@
 			<button class="clear-all" disabled={!selected.length} onclick={clearAll}>
 				<Icon name="clear" size={16} /><span>Clear all</span>
 			</button>
-			<button class="done" onclick={() => selector.close()}><span>Done</span></button>
+			<button class="done" onclick={closeSelector}><span>Done</span></button>
 		</div>
 		<div class="modes" role="group" aria-label="Transit mode">
 			{#each modeKeys as key (key)}
@@ -268,7 +318,7 @@
 					type="search"
 					aria-label={mode === 'light_rail' ? 'Search light rail divisions' : 'Search lines'}
 					placeholder={label + ' or total'}
-					bind:value={query}
+					bind:value={searches[mode]}
 					onkeydown={(event) => {
 						if (event.key === 'Enter' && filtered.length) toggle(filtered[0].items[0]);
 					}}
@@ -276,7 +326,7 @@
 				{#if query}<button
 						aria-label="Clear search"
 						onclick={() => {
-							query = '';
+							searches[mode] = '';
 							search.focus();
 						}}
 					>
@@ -332,9 +382,8 @@
 	<dialog
 		id="line-selector"
 		aria-labelledby="selector-title"
-		{@attach (element: HTMLDialogElement) => {
-			selector = element;
-		}}
+		{@attach dialogVisible(selectorVisible)}
+		oncancel={closeSelector}
 	>
 		{@render masthead(true)}
 		{@render lineSelector()}
@@ -361,7 +410,12 @@
 					{/each}
 				</div>
 			</div>
-			<Trend lines={selected} bind:metric bind:chart onremove={toggle} />
+			<Trend
+				lines={selected}
+				bind:metric={() => metric, (nextMetric) => updateView({ nextMetric })}
+				bind:chart={() => chart, (nextChart) => updateView({ nextChart })}
+				onremove={toggle}
+			/>
 			<AnnualData lines={selected} {metric} />
 		{:else}
 			<section class="panel no-lines" aria-live="polite">
@@ -384,14 +438,13 @@
 </main>
 
 <dialog
-	{@attach (element: HTMLDialogElement) => {
-		notes = element;
-	}}
+	{@attach dialogVisible(section === 'about')}
+	oncancel={closeAbout}
 	aria-labelledby="notes-title"
 >
 	<div class="section-title">
 		<h2 id="notes-title">About</h2>
-		<button aria-label="Close" onclick={() => notes.close()}>
+		<button aria-label="Close" onclick={closeAbout}>
 			<Icon name="close" size={22} />
 		</button>
 	</div>
@@ -423,9 +476,9 @@
 			together.
 		</p>
 		<p>
-			The indexed chart sets each series to 100 in its first year with a positive value. An index of
-			120 means a 20% increase since that year. If the base years differ, each label shows its own
-			year.
+			The indexed chart sets each series to 100% in its first year with a positive value. An index
+			of 120% means a 20% increase since that year. If the base years differ, each label shows its
+			own year.
 		</p>
 		<h3>Reported ridership</h3>
 		<p>

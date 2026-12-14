@@ -8,6 +8,9 @@ declare global {
 		interface PageState {
 			lineColors?: string[];
 			previousUrl?: string;
+			stackedRidership?: boolean;
+			selectorMode?: import('#lib/transit.js').Mode;
+			selecting?: boolean;
 		}
 		// interface Platform {}
 	}

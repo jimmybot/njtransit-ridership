@@ -2,10 +2,13 @@ import { change, distinctTrips, lineId, shortLabel, type Metric, type Series } f
 
 export type ChartType = 'line' | 'stacked' | 'indexed';
 
+export function chartView(metric: Metric, chart: ChartType) {
+	return chart === 'stacked' && metric === 'ratio' ? 'line' : chart;
+}
+
 // All selections share the same fiscal-year grid, including gaps.
 export function chartData(lines: Series[], metric: Metric, chart: ChartType) {
-	// Keep the preferred ridership view while displaying a non-additive metric.
-	const view = chart === 'stacked' && metric === 'ratio' ? 'line' : chart;
+	const view = chartView(metric, chart);
 	const counted = distinctTrips(lines);
 	const stacked = view === 'stacked';
 	const indexed = view === 'indexed';

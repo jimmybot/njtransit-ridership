@@ -1,8 +1,11 @@
 import { DatabaseSync } from 'node:sqlite';
 import { resolve } from 'node:path';
 import type { Line, Mode, Year } from '#lib/transit.js';
+import { sections } from '../../params.js';
+import type { EntryGenerator } from './$types';
 
 export const prerender = true;
+export const entries: EntryGenerator = () => sections.map((section) => ({ section }));
 
 const totals = {
 	bus: 'All bus routes',

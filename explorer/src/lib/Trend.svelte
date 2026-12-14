@@ -26,8 +26,12 @@
 		{ id: 'indexed', label: 'Indexed', name: 'Indexed chart' }
 	] as const;
 	const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 2 });
-	const tickLabel = (n: number) =>
-		indexed || metric === 'trips' ? compact.format(n) : +(n * 100).toFixed(2) + '%';
+	const formatIndex = (value: number | null) =>
+		value === null ? undefined : value.toFixed(1) + '%';
+	function tickLabel(n: number) {
+		if (indexed) return compact.format(n) + '%';
+		return metric === 'trips' ? compact.format(n) : +(n * 100).toFixed(2) + '%';
+	}
 
 	let { series, counted, view } = $derived(chartData(lines, metric, chart));
 	let indexed = $derived(view === 'indexed');
@@ -123,7 +127,7 @@
 	type Point = Item['points'][number];
 	function chipValue(point: Point) {
 		if (point.value === null) return;
-		const value = indexed && multi ? point.top?.toFixed(1) : format(point.value, metric);
+		const value = indexed && multi ? formatIndex(point.top) : format(point.value, metric);
 		if (value && metric === 'ratio' && point.estimate) return 'Est. ' + value;
 		return value;
 	}
@@ -141,7 +145,7 @@
 		if (!indexed) return raw;
 		return point.top === null
 			? raw + ', index unavailable'
-			: `${raw}, index ${point.top.toFixed(1)}, ${point.comparison?.label} vs FY ${baseYear}`;
+			: `${raw}, index ${formatIndex(point.top)}, ${point.comparison?.label} vs FY ${baseYear}`;
 	}
 	function columnLabel(index: number) {
 		const labels = plotted.map(
@@ -208,7 +212,7 @@
 				{#if indexed}
 					{metrics[metric]} index in FY {current.year}{!multi && readEstimate ? ' (estimated)' : ''}
 					{#if commonBase}
-						<span class="base">FY {commonBase} = 100</span>
+						<span class="base">FY {commonBase} = 100%</span>
 					{/if}
 				{:else if metric === 'ratio'}
 					Fare recovery ratio in FY {current.year}{!multi && readEstimate ? ' (estimated)' : ''}
@@ -230,7 +234,7 @@
 						{summary.value === null
 							? '—'
 							: indexed
-								? summary.value.toFixed(1)
+								? formatIndex(summary.value)
 								: format(summary.value, metric)}
 					</strong>
 					<div class="comparison">
@@ -270,7 +274,7 @@
 					<span class="chip-title">
 						<span class="chip-name">{item.label}</span>
 						{#if item.baseYear && !commonBase}
-							<span class="base">FY {item.baseYear} = 100</span>
+							<span class="base">FY {item.baseYear} = 100%</span>
 						{/if}
 					</span>
 					{#if indexed && !item.baseYear && item.points.some((p) => p.value !== null)}
@@ -406,7 +410,7 @@
 						{#if point.y === null}
 							Unavailable
 						{:else if indexed}
-							{reading.top?.toFixed(1)} · {reading.comparison?.label}
+							{formatIndex(reading.top)} · {reading.comparison?.label}
 						{:else}
 							{format(reading.value!, metric) + (metric === 'trips' ? ' trips' : ' recovery')}
 						{/if}
