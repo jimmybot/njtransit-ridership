@@ -62,6 +62,25 @@ test('selector links open a mode without selecting lines', async ({ page }) => {
 	}
 });
 
+test('PATH previews the train without clearing selected lines', async ({ page }) => {
+	await page.goto('/?lines=bus-001');
+	const path = page.getByRole('button', { name: 'PATH', exact: true });
+	await path.click();
+	await expect(page).toHaveURL('/path?lines=bus-001');
+	await expect(path).toHaveAttribute('aria-pressed', 'true');
+	await expect(page.locator('.content')).toHaveText('Coming soon...');
+	const art = page.locator('img.timetable');
+	await expect(art).toBeVisible();
+	await expect(art).toHaveAttribute('src', /timetables\/path\.svg$/);
+	await art.evaluate((el: HTMLImageElement) => el.decode());
+	await expect(page.getByRole('searchbox')).toBeHidden();
+	await expect(page.locator('.route')).toHaveCount(0);
+	await expect(page.getByRole('button', { name: 'Clear all' })).toBeHidden();
+
+	await page.getByRole('button', { name: 'Bus', exact: true }).click();
+	await expect(page.locator('.chip-name')).toHaveText(['Bus 001']);
+});
+
 test('Back and Forward keep searches with their selector tabs', async ({ page }) => {
 	await page.goto('/bus');
 	const search = page.getByRole('searchbox');
@@ -1320,6 +1339,28 @@ test('stacks trips across modes and exports every selected line', async ({ page 
 	await expect(page.getByRole('table')).toHaveCount(0);
 	await expect(chart).toHaveCount(0);
 	await expect(page.getByText('Download CSV')).toHaveCount(0);
+});
+
+test('a direct PATH link shows the preview in the mobile selector', async ({ page }) => {
+	await page.setViewportSize({ width: 320, height: 760 });
+	await page.goto('/path');
+	const selector = page.getByRole('dialog', { name: 'Select lines' });
+	await expect(selector.getByRole('button', { name: 'PATH', pressed: true })).toBeInViewport({
+		ratio: 1
+	});
+	await expect(selector.getByRole('heading', { name: 'Coming soon...' })).toBeVisible();
+	await expect(selector.locator('img[src$="timetables/path.svg"]')).toBeVisible();
+	await expect(selector.getByRole('searchbox')).toBeHidden();
+	await expect(selector.locator('.route')).toHaveCount(0);
+
+	await page.setViewportSize({ width: 568, height: 320 });
+	await expect(selector.getByRole('img', { name: /PATH train 5584/ })).toBeInViewport({ ratio: 1 });
+	await expect(selector.getByRole('heading', { name: 'Coming soon...' })).toBeInViewport({
+		ratio: 1
+	});
+	await selector.getByRole('button', { name: 'Done' }).click();
+	await expect(page).toHaveURL('/');
+	await expect(selector).toBeHidden();
 });
 
 test('mobile mode links show the selector unless a chart is shared', async ({ page }) => {

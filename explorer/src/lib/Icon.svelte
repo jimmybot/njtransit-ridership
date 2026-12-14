@@ -11,6 +11,7 @@
 	import MagnifyingGlassIcon from 'phosphor-svelte/lib/MagnifyingGlassIcon';
 	import PercentIcon from 'phosphor-svelte/lib/PercentIcon';
 	import StackIcon from 'phosphor-svelte/lib/StackIcon';
+	import SubwayIcon from 'phosphor-svelte/lib/SubwayIcon';
 	import TrainIcon from 'phosphor-svelte/lib/TrainIcon';
 	import TramIcon from 'phosphor-svelte/lib/TramIcon';
 	import XCircleIcon from 'phosphor-svelte/lib/XCircleIcon';
@@ -20,6 +21,7 @@
 		bus: BusIcon,
 		rail: TrainIcon,
 		light_rail: TramIcon,
+		path: SubwayIcon,
 		mode: CircleIcon,
 		info: InfoIcon,
 		menu: ListIcon,

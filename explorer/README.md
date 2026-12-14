@@ -4,6 +4,8 @@ On a phone, tap **Select a line to start** or use the menu button in the upper l
 
 Open `/bus`, `/train`, or `/light-rail` to start on the Bus, Rail, or Light rail tab with no lines selected. On phones, these links open the selector. Links with selected lines, such as `/train?lines=rail-NEC`, open the chart first. Use `/about` to open About directly.
 
+The PATH tab at `/path` shows “Coming soon...” and has no lines to select yet. Switch back to Bus, Rail, or Light rail to see your previous selections.
+
 Select Bus, Rail, or Light rail. Each list starts with Totals. Bus and Rail also list individual routes and lines. Search by route number, line name, or division. Select an item again to remove it, use the × beside its chart label, or choose Clear all.
 
 The homepage opens with no lines selected. Copy the address bar link to share your selection in order. For example, `?lines=bus-001,rail-NEC,light_rail-HBLR` opens Bus 001, the Northeast Corridor, and Hudson-Bergen Light Rail. Clearing all lines or removing the last one removes the `lines` parameter.
@@ -102,15 +104,16 @@ All full-year trip counts come from NJ Transit or sums of its published counts. 
 
 ## Timetable artwork
 
-On mobile, the welcome screen picks a random illustration when the page loads and keeps it as you switch tabs. On desktop, the illustration follows the active tab. Once you make a selection, the chart shows one illustration for each selected mode, in bus, rail, and light rail order. The [local SVGs](static/timetables) use NJ Transit timetable artwork in the explorer’s blue palette.
+On mobile, the welcome screen picks a random NJ Transit illustration when the page loads and keeps it as you switch tabs. On desktop, the illustration follows the active tab. Once you make a selection, the chart shows one illustration for each selected mode, in bus, rail, and light rail order. The [local SVGs](static/timetables) share the explorer’s blue palette.
 
 - **Bus** — The [April 15, 2000 Route 40 timetable](https://web.archive.org/web/20000829090041id_/http://www.njtransit.state.nj.us/docs/Pdffiles/T0040.pdf) contains the same illustration as the [October 16, 1999 cover](https://i.ebayimg.com/images/g/HzkAAOSwUllk64Qq/s-l1600.jpg). The SVG uses the PDF’s original bus, NJ emblems, and side lettering, with slightly heavier linework for small screens. The destination sign and front “TRANSIT” use regular Helvetica converted to outlines with the PDF’s spacing and angles.
 - **Commuter rail** — Passenger cab car from the [April 27, 2003 Northeast Corridor timetable](https://web.archive.org/web/20030806194501id_/http://www.njtransit.com/pdf/rail/r0070.pdf). The SVG retains the train and a short section of track, with thicker outlines for small screens.
 - **Light rail** — The three-quarter view of car 2010A adapts the side windows, doors, and lettering from the [May 22, 2000 Hudson-Bergen Light Rail timetable](https://web.archive.org/web/20000823011035id_/http://www.njtransit.state.nj.us/docs/pdffiles/r0100.pdf). The car and track share a perspective based on [Kinkisharyo’s drawings of the three-section vehicle](https://www.kinkisharyo.com/wp-content/uploads/2015/08/NJT3.pdf#page=2). The tapered cab, curved roof, and raised pantograph follow [the manufacturer’s photos](https://www.kinkisharyo.com/projects/jersey-city-nj-new-jersey-transit-njt-5-section-lrv/jersey-city-nj-new-jersey-transit-njt-3-section-lrv/).
+- **PATH** — The [original illustration](static/timetables/path.svg) shows Newark-bound PA-5 car 5584 with the interior lights on. The car proportions and window spacing follow [Khalis Ward’s Harrison photograph](https://images.cf.nycsubway.org/images/i120000/img_120303.jpg). The cab and markings draw on [Trevor Logan’s front view](https://upload.wikimedia.org/wikipedia/commons/b/b8/PATH_Kawasaki_5602c.jpg) and [the Port Authority’s photograph](https://s7d9.scene7.com/is/image/panynjaviation/2_PATH%3Aphoto-4x3).
 
 ## Data source
 
-The explorer reads `line_series`, `rail_group_members`, `line_divisions`, and `ridership_summaries` from [the SQLite database](../data/derived/njtransit.sqlite) in the SvelteKit server load function. The build prerenders the homepage, all three selector paths, and About. The browser filters data locally. Download CSV includes both metrics for all selections and a `level` column with `mode`, `division`, or `line`. The [totals CSV](../data/derived/ridership_summaries.csv) contains all 12 series. Rebuild after refreshing SQLite to update a production preview.
+The explorer reads `line_series`, `rail_group_members`, `line_divisions`, and `ridership_summaries` from [the SQLite database](../data/derived/njtransit.sqlite) in the SvelteKit server load function. The build prerenders the homepage, all four selector paths, and About. The browser filters data locally. Download CSV includes both metrics for all selections and a `level` column with `mode`, `division`, or `line`. The [totals CSV](../data/derived/ridership_summaries.csv) contains all 12 series. Rebuild after refreshing SQLite to update a production preview.
 
 ## Run locally
 

@@ -45,6 +45,7 @@
 	let byId = $derived(new Map(data.lines.map((line) => [lineId(line), line])));
 	let currentUrl = $derived(page.shallow?.url ?? page.url);
 	let section = $derived<Section | ''>((page.shallow ?? page).params?.section ?? '');
+	let isPath = $derived(section === 'path');
 	// The prerendered homepage has no search parameters. Read shared links in the browser.
 	let params = $derived(browser ? currentUrl.searchParams : null);
 	let metric = $derived<Metric>(params?.get('metric') === 'fare-recovery' ? 'ratio' : 'trips');
@@ -67,9 +68,9 @@
 	let sectionMode = $derived(modeKeys.find((key) => modeSections[key] === section));
 	let mode = $derived(sectionMode ?? page.state.selectorMode ?? selected.at(-1)?.mode ?? 'bus');
 	let query = $derived(searches[mode]);
-	// A shared chart opens on the chart. A bare mode link opens the mobile selector.
+	// PATH lives in the mobile selector, even when the URL preserves a previous chart.
 	let selectorVisible = $derived(
-		mobile.current && (page.state.selecting || (!!sectionMode && !selected.length))
+		mobile.current && (isPath || page.state.selecting || (!!sectionMode && !selected.length))
 	);
 	let lines = $derived(data.lines.filter((l) => l.mode === mode));
 	let modeTotal = $derived(
@@ -295,23 +296,37 @@
 	</header>
 {/snippet}
 
+{#snippet pathPreview()}
+	<section class={['no-lines', { panel: !mobile.current }]} aria-live="polite">
+		<img
+			class="timetable"
+			src={asset('timetables/path.svg')}
+			alt="PATH train 5584 bound for Newark"
+		/>
+		<h2>Coming soon...</h2>
+	</section>
+{/snippet}
+
 {#snippet lineSelector()}
 	<aside class="panel" aria-labelledby="selector-title">
 		<div class="pick-title">
 			<h2 id="selector-title">Select lines</h2>
-			<button class="clear-all" disabled={!selected.length} onclick={clearAll}>
+			<button class="clear-all" disabled={isPath || !selected.length} onclick={clearAll}>
 				<Icon name="clear" size={16} /><span>Clear all</span>
 			</button>
 			<button class="done" onclick={closeSelector}><span>Done</span></button>
 		</div>
 		<div class="modes" role="group" aria-label="Transit mode">
 			{#each modeKeys as key (key)}
-				<button aria-pressed={mode === key} onclick={() => switchMode(key)}>
+				<button aria-pressed={!isPath && mode === key} onclick={() => switchMode(key)}>
 					<Icon name={key} size={19} /><span>{modes[key]}</span>
 				</button>
 			{/each}
+			<button aria-pressed={isPath} onclick={() => updateView({ nextSection: 'path' })}>
+				<Icon name="path" size={19} /><span>PATH</span>
+			</button>
 		</div>
-		<div class="picker-body">
+		{#if !isPath}
 			<div class="search">
 				<Icon name="search" size={19} />
 				<input
@@ -376,7 +391,9 @@
 					{/each}
 				</div>
 			{/key}
-		</div>
+		{:else if mobile.current}
+			{@render pathPreview()}
+		{/if}
 	</aside>
 {/snippet}
 
@@ -398,7 +415,11 @@
 		{@render lineSelector()}
 	{/if}
 	<div class="content">
-		{#if selected.length}
+		{#if isPath}
+			{#if !mobile.current}
+				{@render pathPreview()}
+			{/if}
+		{:else if selected.length}
 			<div class="above-trend">
 				{#if divisions.length}
 					<div class="division-lists">
