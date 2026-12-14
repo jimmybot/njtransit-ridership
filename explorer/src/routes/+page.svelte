@@ -412,9 +412,8 @@
 			the 8th Street–Hoboken service, but the reports give no separate count for it.
 		</p>
 		<p>
-			The same groups apply in every year. For example, Greenville Bus Garage buses were originally
-			a part of the Central Division but were moved to the Northern Division; regardless of year,
-			Greenville buses will be included in the Northern Division. When selections overlap, the
+			The same groups apply in every year. For example, Greenville buses count toward the Northern
+			Division even in years when the garage belonged to Central. When selections overlap, the
 			headline and the stacked chart count trips once. The table keeps every selection.
 		</p>
 		<h3>Chart views</h3>
