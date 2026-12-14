@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { SvelteURLSearchParams } from 'svelte/reactivity';
+	import { MediaQuery, SvelteURLSearchParams } from 'svelte/reactivity';
 	import { browser } from '$app/env';
 	import { goto } from '$app/navigation';
 	import { asset, resolve } from '$app/paths';
@@ -29,6 +29,8 @@
 
 	let { data }: PageProps = $props();
 	const modeKeys: Mode[] = ['bus', 'rail', 'light_rail'];
+	const mobile = new MediaQuery('(max-width: 860px)');
+	const welcomeMode = modeKeys[Math.floor(Math.random() * modeKeys.length)];
 	const timetableArt = {
 		bus: asset('timetables/bus.svg'),
 		rail: asset('timetables/rail.svg'),
@@ -38,7 +40,8 @@
 	let metric = $state<Metric>('trips');
 	let chart = $state<ChartType>('line');
 	let query = $state('');
-	let expanded = $state(false);
+	let selector: HTMLDialogElement;
+	let menuButton: HTMLButtonElement;
 	let notes: HTMLDialogElement;
 	let search: HTMLInputElement;
 
@@ -127,7 +130,12 @@
 	function switchMode(next: Mode) {
 		mode = next;
 		query = '';
-		expanded = true;
+	}
+
+	function openSelector() {
+		// The welcome button disappears once a line is selected. Return focus to the header.
+		menuButton.focus({ preventScroll: true });
+		selector.showModal();
 	}
 
 	function previousUrl() {
@@ -202,29 +210,44 @@
 	/>
 </svelte:head>
 
-<header class="mast">
-	<div class="wrap mast-inner">
-		<a class="brand" href={resolve('/')}>
-			<svg viewBox="0 0 44 28" aria-hidden="true" width="41" height="28">
-				<path d="M0 27 14 1h9L9 27" fill="#ff863b" />
-				<path d="M11 27 25 1h9L20 27" fill="#d575be" />
-				<path d="M22 27 36 1h8L30 27" fill="#57acff" />
-			</svg>
-			<h1>NJ Transit Ridership Explorer</h1>
-		</a>
-		<button class="about" onclick={() => notes.showModal()}>
-			<Icon name="info" /><span>About the data</span>
-		</button>
-	</div>
-</header>
+{#snippet masthead(selecting: boolean)}
+	<header class="mast">
+		<div class="wrap mast-inner">
+			<button
+				{@attach (element: HTMLButtonElement) => {
+					if (!selecting) menuButton = element;
+				}}
+				class="menu-toggle"
+				aria-label="Select lines"
+				aria-controls="line-selector"
+				aria-expanded={selecting}
+				onclick={selecting ? () => selector.close() : openSelector}
+			>
+				<Icon name={selecting ? 'close' : 'menu'} size={24} />
+			</button>
+			<a class="brand" href={resolve('/')} onclick={selecting ? () => selector.close() : undefined}>
+				<svg viewBox="0 0 44 28" aria-hidden="true" width="41" height="28">
+					<path d="M0 27 14 1h9L9 27" fill="#ff863b" />
+					<path d="M11 27 25 1h9L20 27" fill="#d575be" />
+					<path d="M22 27 36 1h8L30 27" fill="#57acff" />
+				</svg>
+				<h1>NJ TRANSIT Ridership Explorer</h1>
+			</a>
+			<button class="about" onclick={() => notes.showModal()}>
+				<Icon name="info" /><span>About</span>
+			</button>
+		</div>
+	</header>
+{/snippet}
 
-<main class="wrap">
+{#snippet lineSelector()}
 	<aside class="panel" aria-labelledby="selector-title">
 		<div class="pick-title">
 			<h2 id="selector-title">Select lines</h2>
 			<button class="clear-all" disabled={!selected.length} onclick={clearAll}>
 				<Icon name="clear" size={16} /><span>Clear all</span>
 			</button>
+			<button class="done" onclick={() => selector.close()}><span>Done</span></button>
 		</div>
 		<div class="modes" role="group" aria-label="Transit mode">
 			{#each modeKeys as key (key)}
@@ -233,13 +256,7 @@
 				</button>
 			{/each}
 		</div>
-		<button class="picker" aria-expanded={expanded} onclick={() => (expanded = !expanded)}>
-			<span>
-				{expanded ? 'Done' : `Choose ${modes[mode].toLowerCase()} ${label.toLowerCase()}s`}
-			</span>
-			<Icon name="down" />
-		</button>
-		<div class={['picker-body', { expanded }]}>
+		<div class="picker-body">
 			<div class="search">
 				<Icon name="search" size={19} />
 				<input
@@ -306,7 +323,26 @@
 			{/key}
 		</div>
 	</aside>
+{/snippet}
 
+{@render masthead(false)}
+{#if mobile.current}
+	<dialog
+		id="line-selector"
+		aria-labelledby="selector-title"
+		{@attach (element: HTMLDialogElement) => {
+			selector = element;
+		}}
+	>
+		{@render masthead(true)}
+		{@render lineSelector()}
+	</dialog>
+{/if}
+
+<main class="wrap">
+	{#if !mobile.current}
+		{@render lineSelector()}
+	{/if}
 	<div class="content">
 		{#if selected.length}
 			<div class="above-trend">
@@ -327,17 +363,19 @@
 			<AnnualData lines={selected} {metric} />
 		{:else}
 			<section class="panel no-lines" aria-live="polite">
-				<img class="timetable" src={timetableArt[mode]} alt="" />
-				{#if mode === 'light_rail'}
-					<h2>Select a division to start</h2>
-					<p>
-						Compare the three light rail systems. Ridership for individual services within each
-						system is unavailable.
-					</p>
+				{#if mobile.current}
+					<img class="timetable" src={timetableArt[welcomeMode]} alt="" />
+					<button class="start" aria-controls="line-selector" onclick={openSelector}>
+						<span>Select a line to start</span>
+					</button>
 				{:else}
+					<img class="timetable" src={timetableArt[mode]} alt="" />
 					<h2>Select a line to start</h2>
-					<p>Compare totals, divisions, and individual lines across bus, rail, and light rail.</p>
 				{/if}
+				<p>
+					<Icon name="line" size={17} /> Chart and compare ridership across NJ Transit bus, rail, and
+					light rail lines.
+				</p>
 			</section>
 		{/if}
 	</div>
@@ -350,7 +388,7 @@
 	aria-labelledby="notes-title"
 >
 	<div class="section-title">
-		<h2 id="notes-title">About the data</h2>
+		<h2 id="notes-title">About</h2>
 		<button aria-label="Close" onclick={() => notes.close()}>
 			<Icon name="close" size={22} />
 		</button>
@@ -372,9 +410,8 @@
 			the 8th Street–Hoboken service, but the reports give no separate count for it.
 		</p>
 		<p>
-			The same groups apply in every year. For example, Greenville Bus Garage buses were originally
-			a part of the Central Division but were moved to the Northern Division; regardless of year,
-			Greenville buses will be included in the Northern Division. When selections overlap, the
+			The same groups apply in every year. For example, Greenville buses count toward the Northern
+			Division even in years when the garage belonged to Central. When selections overlap, the
 			headline and the stacked chart count trips once. The table keeps every selection.
 		</p>
 		<h3>Chart views</h3>

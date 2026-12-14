@@ -1,6 +1,8 @@
 # NJ Transit Ridership Explorer
 
-Select Bus, Rail, or Light rail. Each list starts with Totals. Bus and Rail also list individual routes and lines. Search by route number, line name, or division. On a phone, open the list and tap Done when you finish selecting. Select an item again to remove it, use the × beside its chart label, or choose Clear all.
+On a phone, tap **Select a line to start** or use the menu button in the upper left to open the full-screen selector. Tap **Done** in the upper right to return to the chart.
+
+Select Bus, Rail, or Light rail. Each list starts with Totals. Bus and Rail also list individual routes and lines. Search by route number, line name, or division. Select an item again to remove it, use the × beside its chart label, or choose Clear all.
 
 The homepage opens with no lines selected. Copy the address bar link to share your selection in order. For example, `?lines=bus-001,rail-NEC,light_rail-HBLR` opens Bus 001, the Northeast Corridor, and Hudson-Bergen Light Rail. Clearing all lines or removing the last one removes the `lines` parameter.
 
@@ -78,7 +80,7 @@ Annual reports supply passenger trips from FY2023 and fare recovery ratios from 
 
 ## Timetable artwork
 
-With no selections, the illustration follows the active tab. Once you make a selection, the chart shows one illustration for each selected mode, in bus, rail, and light rail order. The [local SVGs](static/timetables) use NJ Transit timetable artwork in the explorer’s blue palette.
+On mobile, the welcome screen picks a random illustration when the page loads and keeps it as you switch tabs. On desktop, the illustration follows the active tab. Once you make a selection, the chart shows one illustration for each selected mode, in bus, rail, and light rail order. The [local SVGs](static/timetables) use NJ Transit timetable artwork in the explorer’s blue palette.
 
 - **Bus** — The [April 15, 2000 Route 40 timetable](https://web.archive.org/web/20000829090041id_/http://www.njtransit.state.nj.us/docs/Pdffiles/T0040.pdf) contains the same illustration as the [October 16, 1999 cover](https://i.ebayimg.com/images/g/HzkAAOSwUllk64Qq/s-l1600.jpg). The SVG uses the PDF’s original bus, NJ emblems, and side lettering, with slightly heavier linework for small screens. The destination sign and front “TRANSIT” use regular Helvetica converted to outlines with the PDF’s spacing and angles.
 - **Commuter rail** — Passenger cab car from the [April 27, 2003 Northeast Corridor timetable](https://web.archive.org/web/20030806194501id_/http://www.njtransit.com/pdf/rail/r0070.pdf). The SVG retains the train and a short section of track, with thicker outlines for small screens.

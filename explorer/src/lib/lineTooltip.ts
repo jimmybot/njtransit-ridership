@@ -39,7 +39,7 @@ export function tooltip(text: string): Attachment<HTMLElement | SVGSVGElement> {
 				tip.id = tip.className = 'line-tooltip';
 				tip.role = 'tooltip';
 				tip.textContent = text;
-				document.body.append(tip);
+				(element.closest('dialog') ?? document.body).append(tip);
 				focusTarget?.setAttribute('aria-describedby', tip.id);
 				position();
 				window.addEventListener('scroll', position, { ...options, capture: true });
