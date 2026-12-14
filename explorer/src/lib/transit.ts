@@ -145,10 +145,10 @@ export const format = (n: number, metric: Metric) => (metric === 'trips' ? numbe
 export function change(
 	current: number | null,
 	previous: number | null | undefined,
-	metric: Metric
+	metric: Metric | 'index'
 ) {
-	if (current === null || previous == null || (metric === 'trips' && !previous)) return null;
-	const delta = metric === 'trips' ? (current - previous) / previous : current - previous;
+	if (current === null || previous == null || (metric !== 'ratio' && !previous)) return null;
+	const delta = metric === 'ratio' ? current - previous : (current - previous) / previous;
 	const unit = metric === 'ratio' ? ' pp' : '%';
 	return {
 		delta,
@@ -156,8 +156,8 @@ export function change(
 	};
 }
 
-// Keep every series in the chart and table. In the headline, count each trip
-// once even when modes, divisions, combined rail series, and lines overlap.
+// Count each trip once in the headline and stack, even when modes,
+// divisions, combined rail series, and lines overlap.
 export function distinctTrips(lines: Line[]) {
 	const totals = new Set(lines.filter((l) => l.kind === 'mode').map((l) => l.mode));
 	const divisions = new Set(

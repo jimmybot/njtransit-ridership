@@ -1,27 +1,18 @@
 <script lang="ts">
-	import {
-		change,
-		distinctTrips,
-		format,
-		lineId,
-		shortLabel,
-		tripSummary,
-		type Metric,
-		type Series,
-		type Year
-	} from './transit';
+	import { chartData, chartScale, type ChartType } from './chart';
+	import { change, format, tripSummary, type Metric, type Series, type Year } from './transit';
 	import Icon from './Icon.svelte';
 	import { lineTooltip } from './lineTooltip';
 
 	let {
 		lines,
 		metric = $bindable(),
-		bars = $bindable(),
+		chart = $bindable(),
 		onremove
 	}: {
 		lines: Series[];
 		metric: Metric;
-		bars: boolean;
+		chart: ChartType;
 		onremove: (line: Series) => void;
 	} = $props();
 	let width = $state(790);
@@ -29,100 +20,131 @@
 	let highlight = $state<string | null>(null);
 	const metrics = { trips: 'Ridership', ratio: 'Fare recovery' };
 	const keys: Metric[] = ['trips', 'ratio'];
+	const charts = [
+		{ id: 'line', label: 'Line', name: 'Line chart' },
+		{ id: 'stacked', label: 'Stacked', name: 'Stacked chart' },
+		{ id: 'indexed', label: 'Indexed', name: 'Indexed chart' }
+	] as const;
 	const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 2 });
 	const tickLabel = (n: number) =>
-		metric === 'trips' ? compact.format(n) : +(n * 100).toFixed(2) + '%';
+		indexed || metric === 'trips' ? compact.format(n) : +(n * 100).toFixed(2) + '%';
 
-	// SQLite supplies the same ordered fiscal-year grid for every line, including null years.
+	let { series, counted, view } = $derived(chartData(lines, metric, chart));
+	let indexed = $derived(view === 'indexed');
+	let stacked = $derived(view === 'stacked');
 	let multi = $derived(lines.length > 1);
-	let counted = $derived(distinctTrips(lines));
+	let plotted = $derived(series.filter((item) => item.included));
 	let countLabel = $derived(counted.some((line) => line.kind !== 'line') ? 'series' : 'lines');
-	let hasOverlap = $derived(metric === 'trips' && counted.length < lines.length);
-	let showLineChange = $derived(multi && metric === 'trips');
+	let hasOverlap = $derived(!indexed && metric === 'trips' && counted.length < lines.length);
+	let showLineChange = $derived(multi && (indexed || metric === 'trips'));
+	let commonBase = $derived(
+		series.every((item) => item.baseYear === series[0].baseYear) ? series[0].baseYear : undefined
+	);
+
 	let grid = $derived(lines[0].years);
-	const hasValue = (_: Year, i: number) => lines.some((line) => line.years[i][metric] !== null);
+	const hasValue = (_: Year, i: number) => plotted.some((item) => item.points[i].top !== null);
 	let first = $derived(grid.findIndex(hasValue));
 	let last = $derived(grid.findLastIndex(hasValue));
 	let start = $derived(Math.max(0, Math.min(first, grid.length - 3)));
-	let years = $derived(grid.slice(start).map((y) => y.year));
 	let latest = $derived(grid[last]);
 	let plotHeight = $derived(width < 510 ? 175 : 228);
 	let left = $derived(width < 510 ? 45 : 58);
 	let inner = $derived(Math.max(1, width - left - (width < 510 ? 18 : 32)));
-	let values = $derived(lines.flatMap((line) => line.years.flatMap((y) => y[metric] ?? [])));
-	let scale = $derived.by(() => {
-		const max = Math.max(...values, metric === 'ratio' ? 0.01 : 1);
-		const rough = Math.max(max / 4, metric === 'ratio' ? 0.001 : 1);
-		const magnitude = 10 ** Math.floor(Math.log10(rough));
-		const step = ([1, 2, 2.5, 5, 10].find((n) => n * magnitude >= rough) ?? 10) * magnitude;
-		const count = Math.ceil(max / step - 1e-8);
-		return {
-			range: count * step,
-			ticks: Array.from({ length: count + 1 }, (_, i) => i * step)
-		};
-	});
-	const yPos = (n: number) => plotHeight - (n / scale.range) * plotHeight;
-	let stepWidth = $derived(inner / (years.length - (bars ? 0 : 1)));
-	let groupWidth = $derived(Math.min(stepWidth * (multi ? 0.8 : 0.56), 72 * lines.length));
-	let slot = $derived(groupWidth / lines.length);
-	let barWidth = $derived(slot - Math.min(3, slot * 0.12));
+	let values = $derived(plotted.flatMap((item) => item.points.flatMap((p) => p.top ?? [])));
+	let scale = $derived(chartScale(values, indexed ? 'index' : metric));
+	const yPos = (n: number) => plotHeight - ((n - scale.min) / scale.range) * plotHeight;
+	let stepWidth = $derived(inner / (grid.length - start - 1));
 	let columns = $derived(
-		years.map((year, i) => ({
-			year,
-			x: left + stepWidth * (i + (bars ? 0.5 : 0))
+		grid.slice(start).map((record, i) => ({
+			year: record.year,
+			x: left + stepWidth * i,
+			index: start + i,
+			available: hasValue(record, start + i)
 		}))
 	);
-	let series = $derived(
-		lines.map((line, index) => ({
-			line,
-			id: lineId(line),
-			label: shortLabel(line),
-			// Reserve space for the widest value so scrubbing years never moves the plot.
-			valueWidth: Math.max(
-				...line.years.map((y) => (y[metric] === null ? 0 : format(y[metric]!, metric).length))
-			),
-			points: columns.map(({ year, x }, i) => {
-				const indexInGrid = start + i;
-				const record = line.years[indexInGrid];
-				const value = record[metric];
-				return {
-					year,
-					x: bars ? x - groupWidth / 2 + slot * (index + 0.5) : x,
-					y: value === null ? null : yPos(value),
-					value,
-					comparison: showLineChange
-						? change(record.trips, line.years[indexInGrid - 1]?.trips, 'trips')
-						: null,
-					estimate: metric === 'trips' && record.status === 'estimated'
-				};
-			})
-		}))
+	let paths = $derived(
+		plotted.map((item) => {
+			const points = columns.map(({ year, x, index }) => {
+				const { top, bottom } = item.points[index];
+				return { year, x, y: top === null ? null : yPos(top), bottom: yPos(bottom) };
+			});
+			return { ...item, points, area: stacked ? areaPath(points) : '' };
+		})
 	);
+
+	// At a missing value, taper the fill to the band below without drawing a zero
+	// marker or connecting the line. Leave a gap when the whole year is missing.
+	function areaPath(points: { x: number; y: number | null; bottom: number }[]) {
+		let path = '';
+		let first = 0;
+		for (const [i, point] of points.entries()) {
+			if (!columns[i].available) {
+				first = i + 1;
+				continue;
+			}
+			path += (i === first ? 'M' : 'L') + point.x + ',' + (point.y ?? point.bottom);
+			if (!columns[i + 1]?.available) {
+				for (let j = i; j >= first; j--) path += 'L' + points[j].x + ',' + points[j].bottom;
+				path += 'Z';
+			}
+		}
+		return path;
+	}
+
 	let hovered = $derived(columns.findIndex((c) => c.year === active));
-	let readIndex = $derived(hovered >= 0 ? hovered : last - start);
-	let contributors = $derived(!multi ? grid[start + readIndex]?.contributors : null);
-	let readEstimate = $derived(series.some((item) => item.points[readIndex]?.estimate));
+	let readIndex = $derived(columns[hovered]?.index ?? last);
+	let current = $derived(grid[readIndex]);
+	let contributors = $derived(!multi ? current?.contributors : null);
+	let readEstimate = $derived(plotted.some((item) => item.points[readIndex]?.estimate));
 	let summary = $derived.by(() => {
 		if (!latest) return null;
-		const index = start + readIndex;
-		if (metric === 'trips') return tripSummary(counted, index);
+		if (indexed) {
+			if (multi) return null;
+			const point = series[0].points[readIndex];
+			return { value: point.top, count: 1, comparison: point.comparison };
+		}
+		if (metric === 'trips') return tripSummary(counted, readIndex);
 		// Combining fare recovery ratios would require operating costs for each line.
 		if (multi) return null;
-		const value = grid[index].ratio;
-		return { value, count: 1, comparison: change(value, grid[index - 1]?.ratio, 'ratio') };
+		const value = current.ratio;
+		return { value, count: 1, comparison: change(value, grid[readIndex - 1]?.ratio, 'ratio') };
 	});
 
-	function pointText(point: (typeof series)[number]['points'][number]) {
-		if (point.value === null) return 'unavailable';
-		return (point.estimate ? 'estimated ' : '') + format(point.value, metric);
+	type Item = (typeof series)[number];
+	type Point = Item['points'][number];
+	function chipValue(point: Point) {
+		if (indexed && multi) return point.top?.toFixed(1);
+		if (point.value !== null) return format(point.value, metric);
 	}
-	function columnLabel(i: number) {
-		return (
-			'FY ' +
-			years[i] +
-			' ' +
-			series.map((s) => (multi ? s.label + ' ' : '') + pointText(s.points[i])).join(', ')
+	// Reserve space for the widest value so scrubbing years never moves the plot.
+	let chips = $derived(
+		series.map((item) => ({
+			...item,
+			valueWidth: Math.max(...item.points.map((p) => chipValue(p)?.length ?? 0))
+		}))
+	);
+
+	function pointText(point: Point, baseYear?: number) {
+		if (point.value === null) return 'unavailable';
+		const raw = (point.estimate ? 'estimated ' : '') + format(point.value, metric);
+		if (!indexed) return raw;
+		return point.top === null
+			? raw + ', index unavailable'
+			: `${raw}, index ${point.top.toFixed(1)}, ${point.comparison?.label} vs FY ${baseYear}`;
+	}
+	function columnLabel(index: number) {
+		const labels = plotted.map(
+			(s) => (multi ? s.label + ' ' : '') + pointText(s.points[index], s.baseYear)
 		);
+		return 'FY ' + grid[index].year + ' ' + labels.join(', ');
+	}
+	function chipLabel(item: Item, point?: Point) {
+		const name = 'Remove ' + item.label;
+		if (!point) return name;
+		if (indexed) return `${name}, FY ${point.year} ${pointText(point, item.baseYear)}`;
+		if (!item.included) return name + ', included in a selected total';
+		if (!point.comparison) return name;
+		return `${name}, FY ${point.year} ${pointText(point)} trips, ${point.comparison.label} vs FY ${point.year - 1}`;
 	}
 </script>
 
@@ -149,36 +171,41 @@
 			{/each}
 		</div>
 		<div class="types" role="group" aria-label="Chart type">
-			<button
-				title="Line chart"
-				aria-label="Line chart"
-				aria-pressed={!bars}
-				onclick={() => (bars = false)}
-			>
-				<Icon name="line" size={17} />
-			</button>
-			<button
-				title="Bar chart"
-				aria-label="Bar chart"
-				aria-pressed={bars}
-				onclick={() => (bars = true)}
-			>
-				<Icon name="bar" size={17} />
-			</button>
+			{#each charts as { id, name, label } (id)}
+				{@const disabled = id === 'stacked' && metric === 'ratio'}
+				<button
+					title={disabled ? 'Fare recovery ratios cannot be added together' : name}
+					aria-label={name}
+					aria-pressed={view === id}
+					{disabled}
+					onclick={() => {
+						chart = id;
+						active = null;
+					}}
+				>
+					<Icon name={id} size={17} />
+					<span>{label}</span>
+				</button>
+			{/each}
 		</div>
 	</div>
 
 	{#if latest}
 		<div class="summary" aria-live="polite">
-			<p>
-				{#if metric === 'ratio'}
-					Fare recovery ratio in FY {years[readIndex]}
+			<p class={{ indexed }}>
+				{#if indexed}
+					{metrics[metric]} index in FY {current.year}
+					{#if commonBase}
+						<span class="base">FY {commonBase} = 100</span>
+					{/if}
+				{:else if metric === 'ratio'}
+					Fare recovery ratio in FY {current.year}
 				{:else if summary && counted.length > 1 && summary.count < counted.length}
-					FY {years[readIndex]}
+					FY {current.year}
 					{readEstimate ? 'estimate' : 'trips'} ({summary.count} of {counted.length}
 					{countLabel})
 				{:else}
-					{readEstimate ? 'Estimated trips' : 'Passenger trips'} in FY {years[readIndex]}
+					{readEstimate ? 'Estimated trips' : 'Passenger trips'} in FY {current.year}
 					{#if contributors}
 						· {contributors}
 						{lines[0].mode === 'bus' ? 'routes' : contributors === 1 ? 'line' : 'lines'}
@@ -187,44 +214,59 @@
 			</p>
 			{#if summary}
 				<div class="reading">
-					<strong>{summary.value === null ? '—' : format(summary.value, metric)}</strong>
+					<strong>
+						{summary.value === null
+							? '—'
+							: indexed
+								? summary.value.toFixed(1)
+								: format(summary.value, metric)}
+					</strong>
 					<div class="comparison">
 						{@render changeBadge(summary.comparison)}
-						<span class="vs">vs FY {years[readIndex] - 1}</span>
+						<span class="vs">vs FY {commonBase ?? current.year - 1}</span>
 					</div>
 				</div>
 				{#if hasOverlap}
-					<p class="overlap">Trips included in a selected total count only once.</p>
+					<p class="overlap">
+						{stacked
+							? 'Hollow dots mark selections already counted in a total.'
+							: 'Trips included in a selected total count only once.'}
+					</p>
 				{/if}
 			{/if}
 		</div>
 	{/if}
 	<div class={['chips', { solo: !latest }]} role="group" aria-label="Selected lines">
-		{#each series as item (item.id)}
+		{#each chips as item (item.id)}
 			{@const point = item.points[readIndex]}
 			<button
 				class="chip"
 				{@attach lineTooltip(item.line, item.label)}
-				aria-label={point?.comparison
-					? `Remove ${item.label}, FY ${point.year} ${pointText(point)} trips, ${point.comparison.label} vs FY ${point.year - 1}`
-					: 'Remove ' + item.label}
+				aria-label={chipLabel(item, point)}
 				style:--color={item.line.color}
-				onmouseenter={() => (highlight = item.id)}
+				onmouseenter={() => (highlight = item.included ? item.id : null)}
 				onmouseleave={() => (highlight = null)}
-				onfocus={() => (highlight = item.id)}
+				onfocus={() => (highlight = item.included ? item.id : null)}
 				onblur={() => (highlight = null)}
 				onclick={() => {
 					highlight = null;
 					onremove(item.line);
 				}}
 			>
-				<span class="dot"></span>
+				<span class={['dot', { hollow: !item.included }]}></span>
 				<span class="chip-content">
-					<span class="chip-name">{item.label}</span>
-					{#if item.valueWidth}
+					<span class="chip-title">
+						<span class="chip-name">{item.label}</span>
+						{#if item.baseYear && !commonBase}
+							<span class="base">FY {item.baseYear} = 100</span>
+						{/if}
+					</span>
+					{#if indexed && !item.baseYear && item.points.some((p) => p.value !== null)}
+						<span class="unavailable">No positive base</span>
+					{:else if item.valueWidth}
 						<span class="chip-values">
 							<b style:min-width={item.valueWidth + 'ch'}>
-								{point?.value == null ? '—' : format(point.value, metric)}
+								{chipValue(point) ?? '—'}
 							</b>
 							{#if showLineChange}
 								{@render changeBadge(point.comparison)}
@@ -243,19 +285,23 @@
 			<svg
 				viewBox={`0 -14 ${width} ${plotHeight + 48}`}
 				role="img"
-				aria-label={metrics[metric] +
+				aria-label={(stacked ? 'Stacked ridership' : metrics[metric] + (indexed ? ' index' : '')) +
 					' by fiscal year. ' +
-					columns.map((_, i) => columnLabel(i)).join(', ')}
+					columns.map((col) => columnLabel(col.index)).join(', ')}
 			>
-				{#each scale.ticks as tick, i (i)}
+				{#each scale.ticks as tick (tick)}
+					{@const reference = indexed && tick === 100}
 					<line
 						x1={left}
 						x2={width - 8}
 						y1={yPos(tick)}
 						y2={yPos(tick)}
-						stroke={i === 0 ? '#d6d6d6' : 'var(--divider)'}
+						stroke={reference ? 'var(--muted)' : tick === 0 ? '#d6d6d6' : 'var(--divider)'}
+						stroke-dasharray={reference ? '5 4' : undefined}
 					/>
-					<text x={left - 12} y={yPos(tick)} dy="0.5cap" text-anchor="end">{tickLabel(tick)}</text>
+					<text class={{ reference }} x={left - 12} y={yPos(tick)} dy="0.5cap" text-anchor="end">
+						{tickLabel(tick)}
+					</text>
 				{/each}
 				{#each columns as col (col.year)}
 					<text
@@ -277,57 +323,47 @@
 						/>
 					{/if}
 				{/each}
-				{#each series as item (item.id)}
+				{#each paths as item (item.id)}
 					<g data-line={item.id} opacity={highlight && highlight !== item.id ? 0.16 : 1}>
+						{#if item.area}
+							<path d={item.area} fill={item.line.color} fill-opacity=".28" />
+						{/if}
 						{#each item.points as point, i (point.year)}
 							{@const prev = item.points[i - 1]}
-							{#if point.y !== null}
-								{#if bars}
-									<rect
-										x={point.x - barWidth / 2}
-										y={point.y}
-										width={barWidth}
-										height={plotHeight - point.y}
-										rx={Math.min(3, barWidth / 5)}
-										fill={item.line.color}
-									/>
-								{:else if prev && prev.y !== null}
-									<line
-										x1={prev.x}
-										y1={prev.y}
-										x2={point.x}
-										y2={point.y}
-										stroke={item.line.color}
-										stroke-width="3"
-										stroke-linecap="round"
-									/>
-								{/if}
+							{#if point.y !== null && prev && prev.y !== null}
+								<line
+									x1={prev.x}
+									y1={prev.y}
+									x2={point.x}
+									y2={point.y}
+									stroke={item.line.color}
+									stroke-width="3"
+									stroke-linecap="round"
+								/>
 							{/if}
 						{/each}
-						{#if !bars}
-							{#each item.points as point (point.year)}
-								{#if point.y !== null}
-									{#if active === point.year || (!active && point.year === latest.year)}
-										<circle cx={point.x} cy={point.y} r="10" fill={item.line.color} opacity=".15" />
-									{/if}
-									<circle
-										cx={point.x}
-										cy={point.y}
-										r="5"
-										fill={item.line.color}
-										stroke="white"
-										stroke-width="2.4"
-									/>
+						{#each item.points as point (point.year)}
+							{#if point.y !== null}
+								{#if active === point.year || (!active && point.year === latest.year)}
+									<circle cx={point.x} cy={point.y} r="10" fill={item.line.color} opacity=".15" />
 								{/if}
-							{/each}
-						{/if}
+								<circle
+									cx={point.x}
+									cy={point.y}
+									r="5"
+									fill={item.line.color}
+									stroke="white"
+									stroke-width="2.4"
+								/>
+							{/if}
+						{/each}
 					</g>
 				{/each}
 			</svg>
-			{#each columns as point, i (point.year)}
+			{#each columns as point (point.year)}
 				<button
 					class="hit"
-					aria-label={columnLabel(i)}
+					aria-label={columnLabel(point.index)}
 					style:left={Math.max(0, point.x - stepWidth / 2) + 'px'}
 					style:right={Math.max(0, width - point.x - stepWidth / 2) + 'px'}
 					onmouseenter={() => (active = point.year)}
@@ -341,7 +377,8 @@
 				></button>
 			{/each}
 			{#if !multi && hovered >= 0}
-				{@const point = series[0].points[hovered]}
+				{@const point = paths[0].points[hovered]}
+				{@const reading = series[0].points[readIndex]}
 				<div
 					class="tooltip"
 					style:left={Math.max(90, Math.min(width - 90, point.x)) + 'px'}
@@ -350,14 +387,23 @@
 						: (point.y ?? 0) + 34) + 'px'}
 				>
 					FY {point.year}
-					{point.estimate ? '(estimated)' : ''}
+					{reading.estimate ? '(estimated)' : ''}
 					<b>
-						{point.value === null
-							? 'Unavailable'
-							: format(point.value, metric) + (metric === 'trips' ? ' trips' : ' recovery')}
+						{#if point.y === null}
+							Unavailable
+						{:else if indexed}
+							{reading.top?.toFixed(1)} · {reading.comparison?.label}
+						{:else}
+							{format(reading.value!, metric) + (metric === 'trips' ? ' trips' : ' recovery')}
+						{/if}
 					</b>
 				</div>
 			{/if}
+		</div>
+	{:else if indexed && series.some((s) => s.points.some((p) => p.value !== null))}
+		<div class="empty">
+			<strong>No positive base year</strong>
+			<p>The index needs a value above zero. Choose Line to see the reported values.</p>
 		</div>
 	{:else}
 		<div class="empty">
@@ -374,6 +420,9 @@
 </section>
 
 <style>
+	.panel {
+		container-type: inline-size;
+	}
 	.controls,
 	.metrics,
 	.types {
@@ -412,10 +461,14 @@
 		gap: 2px;
 	}
 	.types button {
-		width: 34px;
-		height: 27px;
-		display: grid;
-		place-items: center;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 5px;
+		padding: 0 10px;
+		height: 32px;
+		font-size: 13px;
+		font-weight: 550;
 		color: var(--muted);
 		border-radius: 5px;
 	}
@@ -424,8 +477,44 @@
 		color: var(--blue);
 		box-shadow: 0 1px 4px #0000001f;
 	}
-	.types button:hover {
+	.types button:enabled:hover {
 		color: var(--blue);
+	}
+	.types button:disabled {
+		opacity: 0.55;
+		cursor: not-allowed;
+	}
+	@container (455px < width <= 590px) {
+		.types button :global(svg) {
+			display: none;
+		}
+	}
+	@container (max-width: 590px) {
+		.types button {
+			padding: 0 7px;
+		}
+		.metrics {
+			gap: 16px;
+		}
+	}
+	@container (max-width: 455px) {
+		.controls {
+			display: block;
+			border-bottom: none;
+		}
+		.metrics {
+			border-bottom: 1px solid var(--border);
+		}
+		.metrics button {
+			flex: 1;
+		}
+		.types {
+			margin-top: 12px;
+		}
+		.types button {
+			flex: 1;
+			height: 35px;
+		}
 	}
 	.summary {
 		padding: 24px 28px 12px;
@@ -439,6 +528,24 @@
 	.summary .overlap {
 		margin-top: 8px;
 		font-size: 12px;
+	}
+	.base {
+		display: inline-block;
+		white-space: nowrap;
+		font-size: 12px;
+		color: var(--muted);
+		font-weight: 450;
+		padding-block: var(--half-leading);
+	}
+	.summary .indexed {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 5px 12px;
+	}
+	.chip-title {
+		display: grid;
+		gap: 3px;
 	}
 	.reading {
 		margin-top: 6px;
@@ -545,6 +652,10 @@
 		border-radius: 50%;
 		flex-shrink: 0;
 	}
+	.hollow {
+		background: white;
+		border: 2px solid var(--color);
+	}
 	.chip b {
 		font-weight: 600;
 		white-space: nowrap;
@@ -582,7 +693,8 @@
 		font-weight: 450;
 		font-variant-numeric: tabular-nums;
 	}
-	.over {
+	.over,
+	.reference {
 		fill: var(--blue);
 		font-weight: 650;
 	}
@@ -665,9 +777,6 @@
 		}
 		.metrics button {
 			font-size: 13px;
-		}
-		.types button {
-			width: 26px;
 		}
 		.summary p {
 			font-size: 12px;
