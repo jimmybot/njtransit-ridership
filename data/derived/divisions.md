@@ -30,10 +30,10 @@ Each share is the division’s passenger trips divided by all trips on the same 
 | Division | Routes with full-year data | Historical records only | All codes |
 | --- | ---: | ---: | ---: |
 | [Northern](#northern) | 96 | 8 | 104 |
-| [Central](#central) | 99 | 18 | 117 |
-| [Southern](#southern) | 71 | 37 | 108 |
+| [Central](#central) | 102 | 15 | 117 |
+| [Southern](#southern) | 73 | 35 | 108 |
 | [Unidentified](#unidentified-codes) | 0 | 4 | 4 |
-| **Total** | **266** | **67** | **333** |
+| **Total** | **271** | **62** | **333** |
 
 The [December 2026 garage report, p. 15](https://content.njtransit.com/sites/default/files/board/edreport/edreport-December-20261.pdf#page=15) sets the division for each listed garage. The [public garage roster](https://en.wikipedia.org/wiki/NJ_Transit_Bus_Operations#Divisions_and_facilities) supplies route numbers. Where the two disagree on Greenville, this lookup uses NJ Transit’s classification. The tables list a representative garage or service area for each route. The CSV uses [the explorer’s route names](../../explorer/src/lib/bus-names.json) where available. The [All Schedules update](README.md#bus-route-names) changed 19 bus names without affecting division assignments or ridership shares.
 
@@ -123,7 +123,7 @@ The [Commuter Rail Fleet Strategy, p. 51](https://content.njtransit.com/sites/de
 | Newark | Newark | `15000` | Raritan Valley Line |
 | Atlantic City | Newark | `18000` | Atlantic City Line |
 
-In FY2019–22, the [budget responses](README.md#rail-and-light-rail) give a single Morris & Essex count for Morristown and Gladstone and one Montclair-Boonton count for both terminals. Neither group is split across lines. Port Jervis has no separate figure in those years. From FY2023, the detailed reports give all five individual counts. The [combined graphs](README.md#combined-rail-series) continue through FY2026 by summing each pair. The Hoboken total uses only one breakdown per year.
+In FY2018–22, the [budget responses](README.md#rail-and-light-rail) give a single Morris & Essex count for Morristown and Gladstone and one Montclair-Boonton count for both terminals. Neither group is split across lines. Port Jervis has no separate figure in those years. From FY2023, the detailed reports give all five individual counts. The [combined graphs](README.md#combined-rail-series) continue through FY2026 by summing each pair. The Hoboken total uses only one breakdown per year. NJ Transit also published fare recovery for both groups in FY2018–25. Neither group has a reported FY2026 ratio.
 
 Each slash-separated code is one database key. The Princeton Branch appears with the Northeast Corridor in the [FY2023–24 comparison](../raw/rail-lightrail-bus-ridership-fare-recovery-ratio-FY23-FY24.pdf). Its substitute bus, 346, belongs to Southern.
 
@@ -141,7 +141,7 @@ Use `division_code` in the [summary CSV](ridership_summaries.csv) or the `divisi
 
 ## Historical codes
 
-All 67 bus codes without a full year of ridership remain in the lookup. A division applies to the code throughout the dataset. It does not establish that the service operated in a particular year.
+All 62 bus codes without a full year of ridership remain in the lookup. A division applies to the code throughout the dataset. It does not establish that the service operated in a particular year.
 
 **Contract routes** (`area`, 35 codes) follow their service area in [NJ Transit’s contract list](https://www.njtransit.com/private-carriers). This lookup groups Bergen and Passaic with Northern, Middlesex and Warren with Central, and Salem with Southern. The [Salem County transportation plan, p. 9](https://www.sjtpo.org/wp-content/uploads/2022/11/2007-salem-county-human-services-transportation-plan.pdf#page=9) places 423 and 468 under the same contract.
 

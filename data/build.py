@@ -14,6 +14,8 @@ RAW = BASE / "raw"
 OUTPUT = BASE / "derived" / "njtransit.sqlite"
 DIVISIONS = OUTPUT.with_name("divisions.csv")
 SUMMARIES = OUTPUT.with_name("ridership_summaries.csv")
+RECOVERY = OUTPUT.with_name("fare_recovery_comparison.csv")
+MODE_RECOVERY = BASE / "review" / "mode-fare-recovery" / "comparison.csv"
 YEARS = range(2018, 2027)
 
 # Stable display names across reports. The original labels are in annual_reports.
@@ -144,7 +146,7 @@ def build_line_divisions(db, annual):
 
 
 def select_annual_reports(reports):
-    """Keep the eight-group and eleven-line rail reports mutually exclusive by year."""
+    """Keep the two rail ridership breakdowns separate. Select ratios independently."""
     detailed_rail = {
         r["fiscal_year"] for r in reports
         if r["mode"] == "rail" and r["metric"] == "ridership" and r["code"] != "TOTAL"
@@ -152,20 +154,23 @@ def select_annual_reports(reports):
     }
     candidates = []
     for row in reports:
-        if (row["mode"] == "rail" and row["fiscal_year"] in detailed_rail
+        if (row["mode"] == "rail" and row["metric"] == "ridership"
+                and row["fiscal_year"] in detailed_rail
                 and row["source"].startswith("NJT_response_")):
             row["selected"] = 0
             row["note"] = "Detailed rail report used for this year."
         else:
             candidates.append(row)
 
-    # Prefer the broader bus coverage in the appendices. Retain the June
-    # sources for matching light rail totals and the newer rail breakdown.
-    return dict(select_one(
-        candidates, ("mode", "code", "fiscal_year", "metric"),
-        lambda r: (r["value"] is not None, r["mode"] == "bus" and r["source"].startswith("NJT_response_"),
-                   r["source"].startswith("FY26"), r["source"].startswith("FY25"), r["source"])
-    ))
+    def priority(row):
+        # Only bus trips favor the broader coverage of the budget responses.
+        # For every ratio, fill gaps after the June and comparison reports.
+        source = row["source"]
+        prefer_budget = row["mode"] == "bus" and row["metric"] == "ridership"
+        return (row["value"] is not None, source.startswith("NJT_response_") == prefer_budget,
+                source.startswith("FY26"), source.startswith("FY25"), source)
+
+    return dict(select_one(candidates, ("mode", "code", "fiscal_year", "metric"), priority))
 
 
 def build(db):
@@ -215,17 +220,7 @@ def build(db):
             total = summarize(mode, "TOTAL", fy, chosen, periods[mode, "TOTAL", fy])
             # Include contract routes in bus totals for years the appendices
             # cover. Never add a route to a published total or combine ratios.
-            if mode == "light_rail" and fy == 2018:
-                parts = [r for r in light_rail if r["fiscal_year"] == fy]
-                if len(parts) != 3 or {r["months_covered"] for r in parts} != {6} or any(
-                    r["missing_months"] != parts[0]["missing_months"] for r in parts
-                ):
-                    raise ValueError("Check the shared FY18 light rail coverage")
-                total.update(ridership_status="partial", months_covered=6,
-                             partial_ridership=sum(r["partial_ridership"] for r in parts),
-                             missing_months=parts[0]["missing_months"],
-                             ridership_source="Sum of partial light rail estimates")
-            elif (mode == "bus" and fy in bus_years) or total["ridership"] is None:
+            if (mode == "bus" and fy in bus_years) or total["ridership"] is None:
                 rows = [r for r in observations if r["mode"] == mode and r["fiscal_year"] == fy
                         and r["ridership"] is not None]
                 if rows:
@@ -237,6 +232,14 @@ def build(db):
                                  else "Sum of available line values")
             totals.append(total)
     insert(db, "mode_totals", totals)
+    for record in annual_reports.board_actuals(RAW, MODE_RECOVERY.with_name("board_actuals.csv")):
+        updated = db.execute("""
+            UPDATE mode_totals
+            SET board_ratio_excluding_overhead=:ratio, board_pdf=:board_pdf, pdf_page=:pdf_page
+            WHERE mode=:mode AND fiscal_year=:fiscal_year AND board_pdf IS NULL
+        """, record)
+        if updated.rowcount != 1:
+            raise ValueError(f"Duplicate or unexpected board observation: {record}")
     db.commit()
 
 
@@ -251,16 +254,24 @@ def main():
             target = sqlite3.connect(temp)
             db.backup(target)
             target.close()
-            export = Path(folder) / SUMMARIES.name
-            with export.open("w", encoding="utf-8", newline="") as dest:
-                writer = csv.writer(dest, lineterminator="\n")
-                rows = db.execute("SELECT * FROM ridership_summaries ORDER BY mode, division, fiscal_year")
-                writer.writerow([col[0] for col in rows.description])
-                writer.writerows(rows)
+            exports = {
+                SUMMARIES: "SELECT * FROM ridership_summaries ORDER BY mode, division, fiscal_year",
+                RECOVERY: "SELECT * FROM fare_recovery_comparison ORDER BY comparison, fiscal_year, mode, code",
+                MODE_RECOVERY: "SELECT * FROM mode_fare_recovery ORDER BY fiscal_year, mode",
+            }
+            for path, query in exports.items():
+                with (Path(folder) / path.name).open("w", encoding="utf-8", newline="") as dest:
+                    writer = csv.writer(dest, lineterminator="\n")
+                    rows = db.execute(query)
+                    writer.writerow([col[0] for col in rows.description])
+                    writer.writerows(rows)
             temp.replace(OUTPUT)
-            export.replace(SUMMARIES)
+            for path in exports:
+                (Path(folder) / path.name).replace(path)
         print(OUTPUT)
         print(SUMMARIES)
+        print(RECOVERY)
+        print(MODE_RECOVERY)
         print("mode, fiscal year, full years, reported, estimated, partial, missing, ratios")
         for row in db.execute("SELECT * FROM coverage ORDER BY mode, fiscal_year"):
             print(*row)

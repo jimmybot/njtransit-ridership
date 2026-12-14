@@ -4,6 +4,7 @@ Return each published observation, including repeated years and mode totals.
 No annual fare recovery percentage is calculated from line percentages.
 """
 
+import csv
 import re
 from decimal import Decimal
 from pathlib import Path
@@ -43,7 +44,10 @@ def _text(row, left=0, right=2000):
 
 def _observation(mode, code, name, year, metric, cell):
     note = None
-    if cell in ("-", ""):
+    if cell == "(contracted)":
+        value = None
+        note = "Contracted service. No ratio reported."
+    elif cell in ("-", "- - -", ""):
         value = None
         note = "Dash in report." if cell else "Blank in report."
     elif metric == "ridership":
@@ -54,6 +58,27 @@ def _observation(mode, code, name, year, metric, cell):
         value = float(Decimal(cell.removesuffix("%")) / 100)
     return dict(mode=mode, code=code, name=name, fiscal_year=year, metric=metric,
                 value=value, note=note)
+
+
+def board_actuals(raw, transcription):
+    """Read the reviewed KPI cells separately from the June TOTAL observations."""
+    checked = set()
+    with transcription.open(encoding="utf-8", newline="") as source:
+        for row in csv.DictReader(source):
+            name, page = row["board_pdf"], int(row["pdf_page"])
+            if (name, page) not in checked:
+                # Two of the four tables are scans. Require a readable source page
+                # even when the percentages cannot be extracted from its text.
+                with pdfplumber.open(raw / "board-fare-recovery" / name, pages=[page]) as pdf:
+                    if not pdf.pages or not (pdf.pages[0].images or pdf.pages[0].chars):
+                        raise ValueError(f"Missing board KPI table in {name} p. {page}")
+                checked.add((name, page))
+            for mode in ("bus", "rail", "light_rail"):
+                cell = row[mode]
+                if not re.fullmatch(r"\d+\.\d%", cell):
+                    raise ValueError(f"Invalid {mode} percentage in {name} p. {page}: {cell}")
+                yield dict(mode=mode, fiscal_year=int(row["fiscal_year"]),
+                           ratio=float(Decimal(cell[:-1]) / 100), board_pdf=name, pdf_page=page)
 
 
 def _comparison(rows):
@@ -123,20 +148,22 @@ APPENDIX_RAIL = {
     "Atlantic City": "18000",
 }
 
-# Budget year, inclusive PDF pages, and left edges (points) of the service,
-# description, three actual trip counts, and the excluded projection column.
+# Each page range has two sets of column edges in PDF points. The first
+# spans service, description, and trips. The second spans recovery ratios.
+# Both stop at the left edge of the projection, skipping the change columns.
 # The FY2023 table has an empty FY18 heading before its three actuals.
 BUDGET_APPENDICES = {
-    2023: (15, 18, (63, 130, 280, 315, 355, 395)),
-    2025: (32, 34, (37, 90, 218, 244, 275, 305)),
-    2026: (35, 37, (68, 119, 202, 227, 255, 284)),
-    2027: (33, 34, (68, 114, 218, 242, 269, 296)),
+    2022: (19, 23, (80, 155, 316, 354, 395, 435), (599, 635, 669, 702)),
+    2023: (15, 18, (63, 130, 280, 315, 355, 395), (592, 632, 671, 711)),
+    2025: (32, 34, (37, 90, 218, 244, 275, 305), (457, 487, 517, 547)),
+    2026: (35, 37, (68, 119, 202, 227, 255, 284), (428, 457, 485, 514)),
+    2027: (33, 34, (68, 114, 218, 242, 269, 296), (431, 458, 485, 512)),
 }
 
 
 def _budget_actuals(raw):
-    """Read three actual ridership columns for rail, light rail, and bus."""
-    for budget, (first, last, edges) in BUDGET_APPENDICES.items():
+    """Read actual trips and recovery ratios for the three completed years."""
+    for budget, (first, last, edges, ratios) in BUDGET_APPENDICES.items():
         path = raw / f"NJT_response_{budget}.pdf"
         with pdfplumber.open(path) as pdf:
             for page in pdf.pages[first - 1:last]:
@@ -162,9 +189,13 @@ def _budget_actuals(raw):
                     name = description if mode == "bus" else service
                     if not name or not all(re.fullmatch(r"[\d,]+", v) for v in cells):
                         raise ValueError(f"Check {path.name} p. {page.page_number}: {_text(row)}")
-                    for year, cell in enumerate(cells, budget - 4):
-                        record = _observation(mode, code, name, year, "ridership", cell)
-                        yield dict(record, source=path.name, location=f"p. {page.page_number}")
+                    # A spaced dash occupies one cell. Reading by position also
+                    # keeps empty ratio cells from shifting the remaining years.
+                    recovery = [_text(row, a, b) for a, b in zip(ratios, ratios[1:])]
+                    for metric, values in (("ridership", cells), ("fare_recovery_ratio", recovery)):
+                        for year, cell in enumerate(values, budget - 4):
+                            record = _observation(mode, code, name, year, metric, cell)
+                            yield dict(record, source=path.name, location=f"p. {page.page_number}")
 
 
 def annual(raw: Path):

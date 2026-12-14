@@ -1,0 +1,1769 @@
+mode,code,name,fiscal_year,comparison,fare_recovery_ratio,budget_ratio,budget_source,budget_page,detailed_ratio,detailed_source,detailed_page
+rail,11000,Northeast Corridor,2024,conflict,0.569,0.473,NJT_response_2027.pdf,p. 33,0.569,rail-lightrail-bus-ridership-fare-recovery-ratio-FY23-FY24.pdf,p. 1
+rail,13000,North Jersey Coast Line,2024,conflict,0.395,0.334,NJT_response_2027.pdf,p. 33,0.395,rail-lightrail-bus-ridership-fare-recovery-ratio-FY23-FY24.pdf,p. 1
+rail,15000,Raritan Valley,2024,conflict,0.238,0.209,NJT_response_2027.pdf,p. 33,0.238,rail-lightrail-bus-ridership-fare-recovery-ratio-FY23-FY24.pdf,p. 1
+rail,17500,Pascack Valley,2024,conflict,0.233,0.304,NJT_response_2027.pdf,p. 33,0.233,rail-lightrail-bus-ridership-fare-recovery-ratio-FY23-FY24.pdf,p. 1
+rail,17510/20,Main / Bergen County,2024,conflict,0.315,0.43,NJT_response_2027.pdf,p. 33,0.315,rail-lightrail-bus-ridership-fare-recovery-ratio-FY23-FY24.pdf,p. 1
+rail,18000,Atlantic City,2024,conflict,0.119,0.094,NJT_response_2027.pdf,p. 33,0.119,rail-lightrail-bus-ridership-fare-recovery-ratio-FY23-FY24.pdf,p. 1
+rail,17510/20,Main / Bergen County,2025,conflict,0.299,0.428,NJT_response_2027.pdf,p. 33,0.299,FY26  FY25 RECOVERY RATIO - RAIL.pdf,p. 1
+bus,001,NEWARK,2018,filled,0.426,0.426,NJT_response_2022.pdf,p. 19,,,
+bus,005,KINNEY,2018,filled,0.201,0.201,NJT_response_2022.pdf,p. 19,,,
+bus,006,OCEAN AVE-JOURNA,2018,filled,0.204,0.204,NJT_response_2022.pdf,p. 19,,,
+bus,011,NEWARK-WILLOWBRO,2018,filled,0.293,0.293,NJT_response_2022.pdf,p. 19,,,
+bus,013,BROAD STREET-CLI,2018,filled,0.377,0.377,NJT_response_2022.pdf,p. 19,,,
+bus,021,MAIN STREET,2018,filled,0.474,0.474,NJT_response_2022.pdf,p. 19,,,
+bus,025,SPRINGFIELD AVEN,2018,filled,0.399,0.399,NJT_response_2022.pdf,p. 19,,,
+bus,026,IRVINGTON-ELIZAB,2018,filled,0.294,0.294,NJT_response_2022.pdf,p. 19,,,
+bus,027,MOUNT PROSPECT,2018,filled,0.333,0.333,NJT_response_2022.pdf,p. 19,,,
+bus,028,NEWARK- MONTCLAI,2018,filled,0.274,0.274,NJT_response_2022.pdf,p. 19,,,
+bus,029,BLOOMFIELD AVENU,2018,filled,0.33,0.33,NJT_response_2022.pdf,p. 19,,,
+bus,030,N. ARLINGTON-KEA,2018,filled,0.211,0.211,NJT_response_2022.pdf,p. 19,,,
+bus,034,(372) MARKET STR,2018,filled,0.346,0.346,NJT_response_2022.pdf,p. 19,,,
+bus,037,LYONS AVENUE,2018,filled,0.322,0.322,NJT_response_2022.pdf,p. 19,,,
+bus,039,IRVINGTON-NEWARK,2018,filled,0.378,0.378,NJT_response_2022.pdf,p. 19,,,
+bus,040,KEARNY-JERSEY GA,2018,filled,0.227,0.227,NJT_response_2022.pdf,p. 19,,,
+bus,041,PARK AVENUE,2018,filled,0.389,0.389,NJT_response_2022.pdf,p. 19,,,
+bus,048,ELIZABETH-WOODBR,2018,filled,0.245,0.245,NJT_response_2022.pdf,p. 19,,,
+bus,052,MORRIS AVENUE,2018,filled,0.18,0.18,NJT_response_2022.pdf,p. 19,,,
+bus,056,ELIZABETH-WNFIEL,2018,filled,0.12,0.12,NJT_response_2022.pdf,p. 19,,,
+bus,057,TREMLEY,2018,filled,0.263,0.263,NJT_response_2022.pdf,p. 19,,,
+bus,058,ELIZABETH-KENILW,2018,filled,0.285,0.285,NJT_response_2022.pdf,p. 19,,,
+bus,059,PLAINFIELD-NEWAR,2018,filled,0.363,0.363,NJT_response_2022.pdf,p. 19,,,
+bus,062,NEWARK-NEWARK AI,2018,filled,0.329,0.329,NJT_response_2022.pdf,p. 19,,,
+bus,063,LAKEWOOD-JERSEY,2018,filled,0.724,0.724,NJT_response_2022.pdf,p. 19,,,
+bus,064,LAKEWOOD-JERSEY,2018,filled,0.575,0.575,NJT_response_2022.pdf,p. 19,,,
+bus,065,NEWARK-SOMERVILL,2018,filled,0.172,0.172,NJT_response_2022.pdf,p. 19,,,
+bus,066,NEWARK-MOUNTAINS,2018,filled,0.195,0.195,NJT_response_2022.pdf,p. 19,,,
+bus,067,TOMS RIVER-LAKEW,2018,filled,0.208,0.208,NJT_response_2022.pdf,p. 19,,,
+bus,068,OLD BRIDGE-E. BR,2018,filled,0.748,0.748,NJT_response_2022.pdf,p. 19,,,
+bus,070,NEWARK-LIVINGSTO,2018,filled,0.304,0.304,NJT_response_2022.pdf,p. 19,,,
+bus,071,NEWARK-WEST CALD,2018,filled,0.275,0.275,NJT_response_2022.pdf,p. 19,,,
+bus,072,PATERSON-BLOOMFI,2018,filled,0.417,0.417,NJT_response_2022.pdf,p. 19,,,
+bus,073,NEWARK-ORANGE-LI,2018,filled,0.335,0.335,NJT_response_2022.pdf,p. 19,,,
+bus,074,PATERSON-NUTLEY-,2018,filled,0.337,0.337,NJT_response_2022.pdf,p. 19,,,
+bus,076,NEWARK-HACKENSAC,2018,filled,0.314,0.314,NJT_response_2022.pdf,p. 19,,,
+bus,078,NEWARK-SECAUCUS,2018,filled,0.234,0.234,NJT_response_2022.pdf,p. 19,,,
+bus,079,NEWARK-PARSIPPAN,2018,filled,0.254,0.254,NJT_response_2022.pdf,p. 19,,,
+bus,080,GREENVILLE-JSQ-E,2018,filled,0.301,0.301,NJT_response_2022.pdf,p. 19,,,
+bus,081,BAYONNE-JERSEY C,2018,filled,0.299,0.299,NJT_response_2022.pdf,p. 19,,,
+bus,082,UNION CITY-JERSE,2018,filled,0.17,0.17,NJT_response_2022.pdf,p. 19,,,
+bus,083,HACKENSACK-JERSE,2018,filled,0.282,0.282,NJT_response_2022.pdf,p. 19,,,
+bus,084,N. BERGEN-JERSEY,2018,filled,0.212,0.212,NJT_response_2022.pdf,p. 19,,,
+bus,085,MILL CREEK-HARMO,2018,filled,0.293,0.293,NJT_response_2022.pdf,p. 19,,,
+bus,086,UNION CITY-JERSE,2018,filled,0.153,0.153,NJT_response_2022.pdf,p. 20,,,
+bus,087,JERSEY CITY-HOBO,2018,filled,0.343,0.343,NJT_response_2022.pdf,p. 20,,,
+bus,089,NORTH BERGEN-HOB,2018,filled,0.267,0.267,NJT_response_2022.pdf,p. 20,,,
+bus,090,GROVE STREET CRO,2018,filled,0.313,0.313,NJT_response_2022.pdf,p. 20,,,
+bus,092,ORANGE CROSSTOWN,2018,filled,0.322,0.322,NJT_response_2022.pdf,p. 20,,,
+bus,094,STUYVESANT CROSS,2018,filled,0.418,0.418,NJT_response_2022.pdf,p. 20,,,
+bus,095,Wachtung - Newark,2018,filled,0.098,0.098,NJT_response_2022.pdf,p. 20,,,
+bus,096,18TH STREET CROS,2018,filled,0.197,0.197,NJT_response_2022.pdf,p. 20,,,
+bus,097,EAST ORANGE-MONT,2018,filled,0.119,0.119,NJT_response_2022.pdf,p. 20,,,
+bus,099,CLIFTON AVENUE C,2018,filled,0.269,0.269,NJT_response_2022.pdf,p. 20,,,
+bus,107,IRVINGTON-NEW YO,2018,filled,0.533,0.533,NJT_response_2022.pdf,p. 20,,,
+bus,108,NEWARK-NEW YORK,2018,filled,0.437,0.437,NJT_response_2022.pdf,p. 20,,,
+bus,111,NEW YORK-IKEA-JE,2018,filled,1.145,1.145,NJT_response_2022.pdf,p. 20,,,
+bus,112,CLARK-NEW YORK,2018,filled,0.544,0.544,NJT_response_2022.pdf,p. 20,,,
+bus,113,DUNELLEN-NEW YOR,2018,filled,0.546,0.546,NJT_response_2022.pdf,p. 20,,,
+bus,114,BRIDGEWATER-NEW,2018,filled,0.586,0.586,NJT_response_2022.pdf,p. 20,,,
+bus,115,RAHWAY-NEW YORK,2018,filled,0.584,0.584,NJT_response_2022.pdf,p. 20,,,
+bus,116,PERTH AMBOY-NEW,2018,filled,0.539,0.539,NJT_response_2022.pdf,p. 20,,,
+bus,117,SOMERVILLE-NEW Y,2018,filled,0.535,0.535,NJT_response_2022.pdf,p. 20,,,
+bus,120,BAYONNE-NEW YORK,2018,filled,0.264,0.264,NJT_response_2022.pdf,p. 20,,,
+bus,121,NORTH BERGEN-NEW,2018,filled,0.17,0.17,NJT_response_2022.pdf,p. 20,,,
+bus,122,SECAUCUS-NEW YOR,2018,filled,0.415,0.415,NJT_response_2022.pdf,p. 20,,,
+bus,123,JERSEY CITY-UNIO,2018,filled,0.592,0.592,NJT_response_2022.pdf,p. 20,,,
+bus,124,SECAUCUS-NEW YOR,2018,filled,0.298,0.298,NJT_response_2022.pdf,p. 20,,,
+bus,125,JERSEY CITY-JSQ-,2018,filled,0.329,0.329,NJT_response_2022.pdf,p. 20,,,
+bus,126,HOBOKEN-NEW YORK,2018,filled,0.626,0.626,NJT_response_2022.pdf,p. 20,,,
+bus,127,RIDGEFIELD-UNION,2018,filled,0.48,0.48,NJT_response_2022.pdf,p. 20,,,
+bus,128,N. BERGEN-BLVD E,2018,filled,0.714,0.714,NJT_response_2022.pdf,p. 20,,,
+bus,129,SECAUCUS-UNION C,2018,filled,0.41,0.41,NJT_response_2022.pdf,p. 20,,,
+bus,130,LAKEWOOD-NY-UNIO,2018,filled,0.8,0.8,NJT_response_2022.pdf,p. 20,,,
+bus,131,FREEHOLD-SAYREVI,2018,filled,0.868,0.868,NJT_response_2022.pdf,p. 20,,,
+bus,132,LAKEWOOD-NY-GORD,2018,filled,0.979,0.979,NJT_response_2022.pdf,p. 20,,,
+bus,133,OLD BRIDGE-ABERD,2018,filled,0.767,0.767,NJT_response_2022.pdf,p. 20,,,
+bus,135,FREEHOLD-MATAWAN,2018,filled,0.84,0.84,NJT_response_2022.pdf,p. 20,,,
+bus,136,LAKEWOOD-NY FREE,2018,filled,0.756,0.756,NJT_response_2022.pdf,p. 20,,,
+bus,137,TOMS RIVER-NEW Y,2018,filled,0.928,0.928,NJT_response_2022.pdf,p. 20,,,
+bus,138,OLD BRIDGE-EAST,2018,filled,0.748,0.748,NJT_response_2022.pdf,p. 20,,,
+bus,139,LAKEWOOD-OLD BRI,2018,filled,0.979,0.979,NJT_response_2022.pdf,p. 20,,,
+bus,144,ELMWOOD PARK-HAC,2018,filled,0.52,0.52,NJT_response_2022.pdf,p. 20,,,
+bus,145,FAIR LAWN-NEW YO,2018,filled,0.573,0.573,NJT_response_2022.pdf,p. 20,,,
+bus,148,MIDLAND PARK-YOR,2018,filled,0.605,0.605,NJT_response_2022.pdf,p. 20,,,
+bus,151,PATERSON-NEW YOR,2018,filled,0.647,0.647,NJT_response_2022.pdf,p. 20,,,
+bus,153,FAIRVIEW-FORT LE,2018,filled,0.638,0.638,NJT_response_2022.pdf,p. 20,,,
+bus,154,FORT LEE-PALISAD,2018,filled,0.561,0.561,NJT_response_2022.pdf,p. 20,,,
+bus,155,BOGOTA-RIDGEFILE,2018,filled,0.586,0.586,NJT_response_2022.pdf,p. 20,,,
+bus,156,ENGELWOOD CLIFFS,2018,filled,0.523,0.523,NJT_response_2022.pdf,p. 20,,,
+bus,157,TEANECK-RIDGEFIE,2018,filled,0.493,0.493,NJT_response_2022.pdf,p. 20,,,
+bus,158,FORT LEE-EDGEWAT,2018,filled,0.693,0.693,NJT_response_2022.pdf,p. 20,,,
+bus,159,FORT LEE-NEW YOR,2018,filled,0.552,0.552,NJT_response_2022.pdf,p. 20,,,
+bus,160,ELMWOOD PARK-WAL,2018,filled,0.511,0.511,NJT_response_2022.pdf,p. 20,,,
+bus,161,PATERSON-PASSAIC,2018,filled,0.607,0.607,NJT_response_2022.pdf,p. 20,,,
+bus,162,MAYWOOD-NEW YORK,2018,filled,0.515,0.515,NJT_response_2022.pdf,p. 20,,,
+bus,163,(364) RIDGEWOOD-,2018,filled,0.54,0.54,NJT_response_2022.pdf,p. 20,,,
+bus,164,MIDLAND PARK-FAI,2018,filled,0.487,0.487,NJT_response_2022.pdf,p. 20,,,
+bus,165,WESTWOOD-NEW YOR,2018,filled,0.562,0.562,NJT_response_2022.pdf,p. 20,,,
+bus,166,CRESSKILL-BERGEN,2018,filled,0.602,0.602,NJT_response_2022.pdf,p. 20,,,
+bus,167,HARRINGTON PARK-,2018,filled,0.656,0.656,NJT_response_2022.pdf,p. 20,,,
+bus,168,PARAMUS-NEW YORK,2018,filled,0.403,0.403,NJT_response_2022.pdf,p. 21,,,
+bus,171,PATERSON-NEW YOR,2018,filled,0.353,0.353,NJT_response_2022.pdf,p. 21,,,
+bus,175,RIDGEWOOD-NEW YO,2018,filled,0.28,0.28,NJT_response_2022.pdf,p. 21,,,
+bus,177,HARRINGTON PARK-,2018,filled,0.69,0.69,NJT_response_2022.pdf,p. 21,,,
+bus,178,HACKENSACK-ENGLE,2018,filled,0.349,0.349,NJT_response_2022.pdf,p. 21,,,
+bus,181,HOBOKEN-NEW YORK,2018,filled,0.324,0.324,NJT_response_2022.pdf,p. 21,,,
+bus,182,HACKENSACK-NEW Y,2018,filled,0.409,0.409,NJT_response_2022.pdf,p. 21,,,
+bus,186,DUMONT-NEW YORK,2018,filled,0.446,0.446,NJT_response_2022.pdf,p. 21,,,
+bus,188,RIVER ROAD-NEW Y,2018,filled,0.336,0.336,NJT_response_2022.pdf,p. 21,,,
+bus,190,PATERSON-SECAUCU,2018,filled,0.533,0.533,NJT_response_2022.pdf,p. 21,,,
+bus,191,WILLOWBROOK-MONT,2018,filled,0.62,0.62,NJT_response_2022.pdf,p. 21,,,
+bus,192,CLIFTON-NEW YORK,2018,filled,0.684,0.684,NJT_response_2022.pdf,p. 21,,,
+bus,193,WILLOWBROOK-NEW,2018,filled,1.296,1.296,NJT_response_2022.pdf,p. 21,,,
+bus,194,STOCKHOLM-WEST M,2018,filled,0.693,0.693,NJT_response_2022.pdf,p. 21,,,
+bus,195,WILLOWBBROOK-CED,2018,filled,0.545,0.545,NJT_response_2022.pdf,p. 21,,,
+bus,196,WARWICK-RINGWOOD,2018,filled,0.791,0.791,NJT_response_2022.pdf,p. 21,,,
+bus,197,WARWICK-WAYNE-NE,2018,filled,0.608,0.608,NJT_response_2022.pdf,p. 21,,,
+bus,198,WAYNE-WILLIAM PA,2018,filled,0.731,0.731,NJT_response_2022.pdf,p. 21,,,
+bus,199,CLIFTON-LYNDHURS,2018,filled,0.649,0.649,NJT_response_2022.pdf,p. 21,,,
+bus,250,GO25 (250) IRVINGTON,2018,filled,0.236,0.236,NJT_response_2022.pdf,p. 21,,,
+bus,258,GO28 (258) NEWARK AI,2018,filled,0.263,0.263,NJT_response_2022.pdf,p. 21,,,
+bus,308,(SEASONAL) GREAT,2018,filled,0.979,0.979,NJT_response_2022.pdf,p. 21,,,
+bus,313,CAPE MAY- WILDWO,2018,filled,0.15,0.15,NJT_response_2022.pdf,p. 21,,,
+bus,315,CAPE MAY- WILDWO,2018,filled,0.247,0.247,NJT_response_2022.pdf,p. 21,,,
+bus,316,(SEASONAL) CAPE,2018,filled,0.439,0.439,NJT_response_2022.pdf,p. 21,,,
+bus,317,ASBURY PARK-FORT,2018,filled,0.191,0.191,NJT_response_2022.pdf,p. 21,,,
+bus,319,NEW YORK-ATLANTI,2018,filled,0.933,0.933,NJT_response_2022.pdf,p. 21,,,
+bus,320,MILL CREEK-N. BE,2018,filled,0.845,0.845,NJT_response_2022.pdf,p. 21,,,
+bus,321,VINCE LOMBARDI P,2018,filled,0.585,0.585,NJT_response_2022.pdf,p. 21,,,
+bus,324,WAYNE RT.23 TRAN,2018,filled,0.873,0.873,NJT_response_2022.pdf,p. 21,,,
+bus,329,HARMON COVE-SECA,2018,filled,0.074,0.074,NJT_response_2022.pdf,p. 21,,,
+bus,346,PRINCETON DINKY,2018,filled,0.002,0.002,NJT_response_2022.pdf,p. 21,,,
+bus,353,(SEASONAL) MEADO,2018,filled,0.195,0.195,NJT_response_2022.pdf,p. 21,,,
+bus,361,NEWARK EXPRESS,2018,filled,0.301,0.301,NJT_response_2022.pdf,p. 21,,,
+bus,375,SPRINGFIELD AVE,2018,filled,0.244,0.244,NJT_response_2022.pdf,p. 21,,,
+bus,378,NEWARK-SECAUCUS,2018,filled,0.333,0.333,NJT_response_2022.pdf,p. 21,,,
+bus,400,SICKLERVILLE-PHI,2018,filled,0.222,0.222,NJT_response_2022.pdf,p. 21,,,
+bus,401,SALEM-PHILADELPI,2018,filled,0.178,0.178,NJT_response_2022.pdf,p. 21,,,
+bus,402,PENNSVILLE-PHILA,2018,filled,0.222,0.222,NJT_response_2022.pdf,p. 21,,,
+bus,403,CAMDEN--LINDENWO,2018,filled,0.218,0.218,NJT_response_2022.pdf,p. 21,,,
+bus,404,CHERRY HILL MALL,2018,filled,0.202,0.202,NJT_response_2022.pdf,p. 21,,,
+bus,405,CAMDEN-MARCANTVI,2018,filled,0.211,0.211,NJT_response_2022.pdf,p. 21,,,
+bus,406,BERLIN-MARLTON-P,2018,filled,0.205,0.205,NJT_response_2022.pdf,p. 21,,,
+bus,407,CAMDEN-MARCANTVI,2018,filled,0.167,0.167,NJT_response_2022.pdf,p. 21,,,
+bus,408,MILLVILLE-PHILAD,2018,filled,0.204,0.204,NJT_response_2022.pdf,p. 21,,,
+bus,409,TRENTON-WILLINGB,2018,filled,0.159,0.159,NJT_response_2022.pdf,p. 21,,,
+bus,410,BRIDGETON-PHILAD,2018,filled,0.208,0.208,NJT_response_2022.pdf,p. 21,,,
+bus,412,SEWELL-GLASSBORO,2018,filled,0.183,0.183,NJT_response_2022.pdf,p. 21,,,
+bus,413,CAMDEN-MOUNT HOL,2018,filled,0.223,0.223,NJT_response_2022.pdf,p. 21,,,
+bus,414,PHILADELPHI-MOOR,2018,filled,0.12,0.12,NJT_response_2022.pdf,p. 21,,,
+bus,417,MT. HOLLY-WILLIN,2018,filled,0.1,0.1,NJT_response_2022.pdf,p. 21,,,
+bus,418,TRENTON EXPRESS,2018,filled,0.081,0.081,NJT_response_2022.pdf,p. 21,,,
+bus,419,CAMDEN-RT.73/PEN,2018,filled,0.088,0.088,NJT_response_2022.pdf,p. 21,,,
+bus,450,CHERRY HILL MALL,2018,filled,0.162,0.162,NJT_response_2022.pdf,p. 21,,,
+bus,451,CAMDEN-VOORHEES,2018,filled,0.084,0.084,NJT_response_2022.pdf,p. 21,,,
+bus,452,CAMDEN-36TH ST.,2018,filled,0.133,0.133,NJT_response_2022.pdf,p. 22,,,
+bus,453,FERRY AVENUE PAT,2018,filled,0.116,0.116,NJT_response_2022.pdf,p. 22,,,
+bus,455,CHERRY HILL MALL,2018,filled,0.116,0.116,NJT_response_2022.pdf,p. 22,,,
+bus,457,MOORESTOWN MALL-,2018,filled,0.112,0.112,NJT_response_2022.pdf,p. 22,,,
+bus,459,VOORHEES TOWN CE,2018,filled,0.122,0.122,NJT_response_2022.pdf,p. 22,,,
+bus,463,WOODBURY-AVANDAL,2018,filled,0.082,0.082,NJT_response_2022.pdf,p. 22,,,
+bus,501,ATLANTIC CITY-BR,2018,filled,0.128,0.128,NJT_response_2022.pdf,p. 22,,,
+bus,502,ATLANTIC CITY-HA,2018,filled,0.313,0.313,NJT_response_2022.pdf,p. 22,,,
+bus,504,ATLANTIC CITY-VE,2018,filled,0.103,0.103,NJT_response_2022.pdf,p. 22,,,
+bus,505,ATLANTIC CITY-MA,2018,filled,0.168,0.168,NJT_response_2022.pdf,p. 22,,,
+bus,507,ATLANTIC CITY-OC,2018,filled,0.314,0.314,NJT_response_2022.pdf,p. 22,,,
+bus,508,ATLANTIC CITY-RI,2018,filled,0.283,0.283,NJT_response_2022.pdf,p. 22,,,
+bus,509,ATLANTIC CITY-SO,2018,filled,0.335,0.335,NJT_response_2022.pdf,p. 22,,,
+bus,510,CAPE MAY-WILDWOO,2018,filled,0.446,0.446,NJT_response_2022.pdf,p. 22,,,
+bus,551,PHILADELPHIA-ATL,2018,filled,0.42,0.42,NJT_response_2022.pdf,p. 22,,,
+bus,552,CAPE MAY-ATLANTI,2018,filled,0.189,0.189,NJT_response_2022.pdf,p. 22,,,
+bus,553,UPPER DEERFIELD-,2018,filled,0.27,0.27,NJT_response_2022.pdf,p. 22,,,
+bus,554,LINDENWOLD-PATCO,2018,filled,0.26,0.26,NJT_response_2022.pdf,p. 22,,,
+bus,555,AVANDALE-30TH ST,2018,filled,0.314,0.314,NJT_response_2022.pdf,p. 22,,,
+bus,559,LAKEWOOD-ATLANTI,2018,filled,0.254,0.254,NJT_response_2022.pdf,p. 22,,,
+bus,600,TRENTON-PLAINSBO,2018,filled,0.146,0.146,NJT_response_2022.pdf,p. 22,,,
+bus,601,COLLEGE OF NJ-TR,2018,filled,0.221,0.221,NJT_response_2022.pdf,p. 22,,,
+bus,603,MERCER MALL-HAMI,2018,filled,0.238,0.238,NJT_response_2022.pdf,p. 22,,,
+bus,605,MONTGOMERY-PRINC,2018,filled,0.121,0.121,NJT_response_2022.pdf,p. 22,,,
+bus,606,PRINCETON-MERCER,2018,filled,0.247,0.247,NJT_response_2022.pdf,p. 22,,,
+bus,607,EWING-TRENTON-IN,2018,filled,0.151,0.151,NJT_response_2022.pdf,p. 22,,,
+bus,608,HAMILTON-WEST TR,2018,filled,0.238,0.238,NJT_response_2022.pdf,p. 22,,,
+bus,609,EWING-QUAKER BRI,2018,filled,0.236,0.236,NJT_response_2022.pdf,p. 22,,,
+bus,610,TRENTON SEASONAL,2018,filled,0.163,0.163,NJT_response_2022.pdf,p. 22,,,
+bus,611,TRENTON-RIVER VI,2018,filled,0.828,0.828,NJT_response_2022.pdf,p. 22,,,
+bus,612,LAWRENCE-W. WIND,2018,filled,0.046,0.046,NJT_response_2022.pdf,p. 22,,,
+bus,613,MERCER MALL-YARD,2018,filled,0.26,0.26,NJT_response_2022.pdf,p. 22,,,
+bus,619,EWING-MERCER COU,2018,filled,0.196,0.196,NJT_response_2022.pdf,p. 22,,,
+bus,624,PENNINGTON-EAST,2018,filled,0.142,0.142,NJT_response_2022.pdf,p. 22,,,
+bus,703,HALEDON-PATERSON,2018,filled,0.295,0.295,NJT_response_2022.pdf,p. 22,,,
+bus,704,(365&397)PATERSO,2018,filled,0.354,0.354,NJT_response_2022.pdf,p. 22,,,
+bus,712,(366) HACKENSACK,2018,filled,0.408,0.408,NJT_response_2022.pdf,p. 22,,,
+bus,770,PATERSON-HACKENS,2018,filled,0.24,0.24,NJT_response_2022.pdf,p. 22,,,
+bus,871,MORRISTOWN-BOONT,2018,filled,0.105,0.105,NJT_response_2022.pdf,p. 23,,,
+bus,872,MORRISTOWN-RT. 1,2018,filled,0.085,0.085,NJT_response_2022.pdf,p. 23,,,
+bus,873,GREYSTONE-MORRIS,2018,filled,0.09,0.09,NJT_response_2022.pdf,p. 23,,,
+bus,874,MORRISTOWN-WILLO,2018,filled,0.136,0.136,NJT_response_2022.pdf,p. 23,,,
+bus,875,ROCKAWAY-DOVER-R,2018,filled,0.11,0.11,NJT_response_2022.pdf,p. 23,,,
+bus,880,MORROS-DOVER-ROC,2018,filled,0.191,0.191,NJT_response_2022.pdf,p. 23,,,
+light_rail,HBLR,Hudson-Bergen Light Rail,2018,filled,0.335,0.335,NJT_response_2022.pdf,p. 19,,,
+light_rail,NLR,Newark Light Rail,2018,filled,0.341,0.341,NJT_response_2022.pdf,p. 19,,,
+light_rail,RIVER,Southern Light Rail (River LINE),2018,filled,0.102,0.102,NJT_response_2022.pdf,p. 19,,,
+rail,11000,Northeast Corridor,2018,filled,0.835,0.835,NJT_response_2022.pdf,p. 19,,,
+rail,13000,North Jersey Coast Line,2018,filled,0.521,0.521,NJT_response_2022.pdf,p. 19,,,
+rail,15000,Raritan Valley,2018,filled,0.501,0.501,NJT_response_2022.pdf,p. 19,,,
+rail,17500,Pascack Valley,2018,filled,0.482,0.482,NJT_response_2022.pdf,p. 19,,,
+rail,17510/20,Main / Bergen County,2018,filled,0.539,0.539,NJT_response_2022.pdf,p. 19,,,
+rail,18000,Atlantic City,2018,filled,0.131,0.131,NJT_response_2022.pdf,p. 19,,,
+rail,MNE-ALL,Morris & Essex with Gladstone,2018,filled,0.536,0.536,NJT_response_2022.pdf,p. 19,,,
+rail,MOBO-ALL,Montclair-Boonton (both terminals),2018,filled,0.508,0.508,NJT_response_2022.pdf,p. 19,,,
+bus,001,NEWARK,2019,filled,0.387,0.387,NJT_response_2023.pdf,p. 15,,,
+bus,005,KINNEY,2019,filled,0.174,0.174,NJT_response_2023.pdf,p. 15,,,
+bus,006,OCEAN AVE-JOURNA,2019,filled,0.2,0.2,NJT_response_2023.pdf,p. 15,,,
+bus,011,NEWARK-WILLOWBRO,2019,filled,0.262,0.262,NJT_response_2023.pdf,p. 15,,,
+bus,013,BROAD STREET-CLI,2019,filled,0.341,0.341,NJT_response_2023.pdf,p. 15,,,
+bus,021,MAIN STREET,2019,filled,0.406,0.406,NJT_response_2023.pdf,p. 15,,,
+bus,025,SPRINGFIELD AVEN,2019,filled,0.364,0.364,NJT_response_2023.pdf,p. 15,,,
+bus,026,IRVINGTON-ELIZAB,2019,filled,0.264,0.264,NJT_response_2023.pdf,p. 15,,,
+bus,027,MOUNT PROSPECT,2019,filled,0.299,0.299,NJT_response_2023.pdf,p. 15,,,
+bus,028,NEWARK- MONTCLAI,2019,filled,0.237,0.237,NJT_response_2023.pdf,p. 15,,,
+bus,029,BLOOMFIELD AVENU,2019,filled,0.28,0.28,NJT_response_2023.pdf,p. 15,,,
+bus,030,N. ARLINGTON-KEA,2019,filled,0.194,0.194,NJT_response_2023.pdf,p. 15,,,
+bus,034,(372) MARKET STR,2019,filled,0.317,0.317,NJT_response_2023.pdf,p. 15,,,
+bus,037,LYONS AVENUE,2019,filled,0.294,0.294,NJT_response_2023.pdf,p. 15,,,
+bus,039,IRVINGTON-NEWARK,2019,filled,0.34,0.34,NJT_response_2023.pdf,p. 15,,,
+bus,040,KEARNY-JERSEY GA,2019,filled,0.201,0.201,NJT_response_2023.pdf,p. 15,,,
+bus,041,PARK AVENUE,2019,filled,0.339,0.339,NJT_response_2023.pdf,p. 15,,,
+bus,048,ELIZABETH-WOODBR,2019,filled,0.209,0.209,NJT_response_2023.pdf,p. 15,,,
+bus,052,MORRIS AVENUE,2019,filled,0.176,0.176,NJT_response_2023.pdf,p. 15,,,
+bus,056,ELIZABETH-WNFIEL,2019,filled,0.108,0.108,NJT_response_2023.pdf,p. 15,,,
+bus,057,TREMLEY,2019,filled,0.225,0.225,NJT_response_2023.pdf,p. 15,,,
+bus,058,ELIZABETH-KENILW,2019,filled,0.248,0.248,NJT_response_2023.pdf,p. 15,,,
+bus,059,PLAINFIELD-NEWAR,2019,filled,0.323,0.323,NJT_response_2023.pdf,p. 15,,,
+bus,062,NEWARK-NEWARK AI,2019,filled,0.292,0.292,NJT_response_2023.pdf,p. 15,,,
+bus,063,LAKEWOOD-JERSEY,2019,filled,0.605,0.605,NJT_response_2023.pdf,p. 15,,,
+bus,064,LAKEWOOD-JERSEY,2019,filled,0.522,0.522,NJT_response_2023.pdf,p. 15,,,
+bus,065,NEWARK-SOMERVILL,2019,filled,0.168,0.168,NJT_response_2023.pdf,p. 15,,,
+bus,066,NEWARK-MOUNTAINS,2019,filled,0.173,0.173,NJT_response_2023.pdf,p. 15,,,
+bus,067,TOMS RIVER-LAKEW,2019,filled,0.202,0.202,NJT_response_2023.pdf,p. 15,,,
+bus,068,OLD BRIDGE-E. BR,2019,filled,0.616,0.616,NJT_response_2023.pdf,p. 15,,,
+bus,070,NEWARK-LIVINGSTO,2019,filled,0.283,0.283,NJT_response_2023.pdf,p. 15,,,
+bus,071,NEWARK-WEST CALD,2019,filled,0.241,0.241,NJT_response_2023.pdf,p. 15,,,
+bus,072,PATERSON-BLOOMFI,2019,filled,0.368,0.368,NJT_response_2023.pdf,p. 15,,,
+bus,073,NEWARK-ORANGE-LI,2019,filled,0.301,0.301,NJT_response_2023.pdf,p. 15,,,
+bus,074,PATERSON-NUTLEY-,2019,filled,0.307,0.307,NJT_response_2023.pdf,p. 15,,,
+bus,076,NEWARK-HACKENSAC,2019,filled,0.272,0.272,NJT_response_2023.pdf,p. 15,,,
+bus,078,NEWARK-SECAUCUS,2019,filled,0.228,0.228,NJT_response_2023.pdf,p. 15,,,
+bus,079,NEWARK-PARSIPPAN,2019,filled,0.221,0.221,NJT_response_2023.pdf,p. 15,,,
+bus,080,GREENVILLE-JSQ-E,2019,filled,0.269,0.269,NJT_response_2023.pdf,p. 15,,,
+bus,081,BAYONNE-JERSEY C,2019,filled,0.288,0.288,NJT_response_2023.pdf,p. 15,,,
+bus,082,UNION CITY-JERSE,2019,filled,0.124,0.124,NJT_response_2023.pdf,p. 15,,,
+bus,083,HACKENSACK-JERSE,2019,filled,0.249,0.249,NJT_response_2023.pdf,p. 15,,,
+bus,084,N. BERGEN-JERSEY,2019,filled,0.187,0.187,NJT_response_2023.pdf,p. 15,,,
+bus,085,MILL CREEK-HARMO,2019,filled,0.252,0.252,NJT_response_2023.pdf,p. 15,,,
+bus,086,UNION CITY-JERSE,2019,filled,0.13,0.13,NJT_response_2023.pdf,p. 15,,,
+bus,087,JERSEY CITY-HOBO,2019,filled,0.304,0.304,NJT_response_2023.pdf,p. 15,,,
+bus,089,NORTH BERGEN-HOB,2019,filled,0.249,0.249,NJT_response_2023.pdf,p. 15,,,
+bus,090,GROVE STREET CRO,2019,filled,0.291,0.291,NJT_response_2023.pdf,p. 15,,,
+bus,092,ORANGE CROSSTOWN,2019,filled,0.293,0.293,NJT_response_2023.pdf,p. 15,,,
+bus,094,STUYVESANT CROSS,2019,filled,0.369,0.369,NJT_response_2023.pdf,p. 15,,,
+bus,096,18TH STREET CROS,2019,filled,0.191,0.191,NJT_response_2023.pdf,p. 15,,,
+bus,097,EAST ORANGE-MONT,2019,filled,0.094,0.094,NJT_response_2023.pdf,p. 15,,,
+bus,099,CLIFTON AVENUE C,2019,filled,0.235,0.235,NJT_response_2023.pdf,p. 16,,,
+bus,107,IRVINGTON-NEW YO,2019,filled,0.529,0.529,NJT_response_2023.pdf,p. 16,,,
+bus,108,NEWARK-NEW YORK,2019,filled,0.405,0.405,NJT_response_2023.pdf,p. 16,,,
+bus,111,NEW YORK-IKEA-JE,2019,filled,1.006,1.006,NJT_response_2023.pdf,p. 16,,,
+bus,112,CLARK-NEW YORK,2019,filled,0.487,0.487,NJT_response_2023.pdf,p. 16,,,
+bus,113,DUNELLEN-NEW YOR,2019,filled,0.479,0.479,NJT_response_2023.pdf,p. 16,,,
+bus,114,BRIDGEWATER-NEW,2019,filled,0.553,0.553,NJT_response_2023.pdf,p. 16,,,
+bus,115,RAHWAY-NEW YORK,2019,filled,0.549,0.549,NJT_response_2023.pdf,p. 16,,,
+bus,116,PERTH AMBOY-NEW,2019,filled,0.479,0.479,NJT_response_2023.pdf,p. 16,,,
+bus,117,SOMERVILLE-NEW Y,2019,filled,0.501,0.501,NJT_response_2023.pdf,p. 16,,,
+bus,120,BAYONNE-NEW YORK,2019,filled,0.248,0.248,NJT_response_2023.pdf,p. 16,,,
+bus,121,NORTH BERGEN-NEW,2019,filled,0.199,0.199,NJT_response_2023.pdf,p. 16,,,
+bus,122,SECAUCUS-NEW YOR,2019,filled,0.384,0.384,NJT_response_2023.pdf,p. 16,,,
+bus,123,JERSEY CITY-UNIO,2019,filled,0.542,0.542,NJT_response_2023.pdf,p. 16,,,
+bus,124,SECAUCUS-NEW YOR,2019,filled,0.311,0.311,NJT_response_2023.pdf,p. 16,,,
+bus,125,JERSEY CITY-JSQ-,2019,filled,0.313,0.313,NJT_response_2023.pdf,p. 16,,,
+bus,126,HOBOKEN-NEW YORK,2019,filled,0.579,0.579,NJT_response_2023.pdf,p. 16,,,
+bus,127,RIDGEFIELD-UNION,2019,filled,0.442,0.442,NJT_response_2023.pdf,p. 16,,,
+bus,128,N. BERGEN-BLVD E,2019,filled,0.659,0.659,NJT_response_2023.pdf,p. 16,,,
+bus,129,SECAUCUS-UNION C,2019,filled,0.365,0.365,NJT_response_2023.pdf,p. 16,,,
+bus,130,LAKEWOOD-NY-UNIO,2019,filled,0.751,0.751,NJT_response_2023.pdf,p. 16,,,
+bus,131,FREEHOLD-SAYREVI,2019,filled,0.777,0.777,NJT_response_2023.pdf,p. 16,,,
+bus,132,LAKEWOOD-NY-GORD,2019,filled,0.925,0.925,NJT_response_2023.pdf,p. 16,,,
+bus,133,OLD BRIDGE-ABERD,2019,filled,0.657,0.657,NJT_response_2023.pdf,p. 16,,,
+bus,135,FREEHOLD-MATAWAN,2019,filled,0.757,0.757,NJT_response_2023.pdf,p. 16,,,
+bus,136,LAKEWOOD-NY FREE,2019,filled,0.669,0.669,NJT_response_2023.pdf,p. 16,,,
+bus,137,TOMS RIVER-NEW Y,2019,filled,0.886,0.886,NJT_response_2023.pdf,p. 16,,,
+bus,138,OLD BRIDGE-EAST,2019,filled,0.661,0.661,NJT_response_2023.pdf,p. 16,,,
+bus,139,LAKEWOOD-OLD BRI,2019,filled,0.896,0.896,NJT_response_2023.pdf,p. 16,,,
+bus,144,ELMWOOD PARK-HAC,2019,filled,0.469,0.469,NJT_response_2023.pdf,p. 16,,,
+bus,145,FAIR LAWN-NEW YO,2019,filled,0.472,0.472,NJT_response_2023.pdf,p. 16,,,
+bus,148,MIDLAND PARK-YOR,2019,filled,0.548,0.548,NJT_response_2023.pdf,p. 16,,,
+bus,151,PATERSON-NEW YOR,2019,filled,0.725,0.725,NJT_response_2023.pdf,p. 16,,,
+bus,153,FAIRVIEW-FORT LE,2019,filled,0.499,0.499,NJT_response_2023.pdf,p. 16,,,
+bus,154,FORT LEE-PALISAD,2019,filled,0.493,0.493,NJT_response_2023.pdf,p. 16,,,
+bus,155,BOGOTA-RIDGEFILE,2019,filled,0.487,0.487,NJT_response_2023.pdf,p. 16,,,
+bus,156,ENGELWOOD CLIFFS,2019,filled,0.485,0.485,NJT_response_2023.pdf,p. 16,,,
+bus,157,TEANECK-RIDGEFIE,2019,filled,0.413,0.413,NJT_response_2023.pdf,p. 16,,,
+bus,158,FORT LEE-EDGEWAT,2019,filled,0.625,0.625,NJT_response_2023.pdf,p. 16,,,
+bus,159,FORT LEE-NEW YOR,2019,filled,0.515,0.515,NJT_response_2023.pdf,p. 16,,,
+bus,160,ELMWOOD PARK-WAL,2019,filled,0.475,0.475,NJT_response_2023.pdf,p. 16,,,
+bus,161,PATERSON-PASSAIC,2019,filled,0.542,0.542,NJT_response_2023.pdf,p. 16,,,
+bus,162,MAYWOOD-NEW YORK,2019,filled,0.427,0.427,NJT_response_2023.pdf,p. 16,,,
+bus,163,(364) RIDGEWOOD-,2019,filled,0.483,0.483,NJT_response_2023.pdf,p. 16,,,
+bus,164,MIDLAND PARK-FAI,2019,filled,0.433,0.433,NJT_response_2023.pdf,p. 16,,,
+bus,165,WESTWOOD-NEW YOR,2019,filled,0.5,0.5,NJT_response_2023.pdf,p. 16,,,
+bus,166,CRESSKILL-BERGEN,2019,filled,0.557,0.557,NJT_response_2023.pdf,p. 16,,,
+bus,167,HARRINGTON PARK-,2019,filled,0.577,0.577,NJT_response_2023.pdf,p. 16,,,
+bus,168,PARAMUS-NEW YORK,2019,filled,0.365,0.365,NJT_response_2023.pdf,p. 16,,,
+bus,171,PATERSON-NEW YOR,2019,filled,0.369,0.369,NJT_response_2023.pdf,p. 16,,,
+bus,175,RIDGEWOOD-NEW YO,2019,filled,0.28,0.28,NJT_response_2023.pdf,p. 16,,,
+bus,177,HARRINGTON PARK-,2019,filled,0.63,0.63,NJT_response_2023.pdf,p. 16,,,
+bus,178,HACKENSACK-ENGLE,2019,filled,0.349,0.349,NJT_response_2023.pdf,p. 16,,,
+bus,181,HOBOKEN-NEW YORK,2019,filled,0.369,0.369,NJT_response_2023.pdf,p. 16,,,
+bus,182,HACKENSACK-NEW Y,2019,filled,0.433,0.433,NJT_response_2023.pdf,p. 16,,,
+bus,186,DUMONT-NEW YORK,2019,filled,0.429,0.429,NJT_response_2023.pdf,p. 16,,,
+bus,188,RIVER ROAD-NEW Y,2019,filled,0.328,0.328,NJT_response_2023.pdf,p. 16,,,
+bus,190,PATERSON-SECAUCU,2019,filled,0.494,0.494,NJT_response_2023.pdf,p. 16,,,
+bus,191,WILLOWBROOK-MONT,2019,filled,0.574,0.574,NJT_response_2023.pdf,p. 16,,,
+bus,192,CLIFTON-NEW YORK,2019,filled,0.636,0.636,NJT_response_2023.pdf,p. 16,,,
+bus,193,WILLOWBROOK-NEW,2019,filled,1.044,1.044,NJT_response_2023.pdf,p. 16,,,
+bus,194,STOCKHOLM-WEST M,2019,filled,0.64,0.64,NJT_response_2023.pdf,p. 16,,,
+bus,195,WILLOWBBROOK-CED,2019,filled,0.484,0.484,NJT_response_2023.pdf,p. 16,,,
+bus,196,WARWICK-RINGWOOD,2019,filled,0.788,0.788,NJT_response_2023.pdf,p. 16,,,
+bus,197,WARWICK-WAYNE-NE,2019,filled,0.565,0.565,NJT_response_2023.pdf,p. 16,,,
+bus,198,WAYNE-WILLIAM PA,2019,filled,0.711,0.711,NJT_response_2023.pdf,p. 16,,,
+bus,199,CLIFTON-LYNDHURS,2019,filled,0.567,0.567,NJT_response_2023.pdf,p. 17,,,
+bus,250,GO25 (250) IRVINGTON,2019,filled,0.214,0.214,NJT_response_2023.pdf,p. 17,,,
+bus,258,GO28 (258) NEWARK AI,2019,filled,0.247,0.247,NJT_response_2023.pdf,p. 17,,,
+bus,308,(SEASONAL) GREAT,2019,filled,0.911,0.911,NJT_response_2023.pdf,p. 17,,,
+bus,313,CAPE MAY- WILDWO,2019,filled,0.15,0.15,NJT_response_2023.pdf,p. 17,,,
+bus,315,CAPE MAY- WILDWO,2019,filled,0.249,0.249,NJT_response_2023.pdf,p. 17,,,
+bus,316,(SEASONAL) CAPE,2019,filled,0.434,0.434,NJT_response_2023.pdf,p. 17,,,
+bus,317,ASBURY PARK-FORT,2019,filled,0.184,0.184,NJT_response_2023.pdf,p. 17,,,
+bus,319,NEW YORK-ATLANTI,2019,filled,1.136,1.136,NJT_response_2023.pdf,p. 17,,,
+bus,320,MILL CREEK-N. BE,2019,filled,0.864,0.864,NJT_response_2023.pdf,p. 17,,,
+bus,321,VINCE LOMBARDI P,2019,filled,0.591,0.591,NJT_response_2023.pdf,p. 17,,,
+bus,324,WAYNE RT.23 TRAN,2019,filled,0.742,0.742,NJT_response_2023.pdf,p. 17,,,
+bus,329,HARMON COVE-SECA,2019,filled,0.101,0.101,NJT_response_2023.pdf,p. 17,,,
+bus,346,PRINCETON DINKY,2019,filled,0.033,0.033,NJT_response_2023.pdf,p. 17,,,
+bus,353,(SEASONAL) MEADO,2019,filled,0.186,0.186,NJT_response_2023.pdf,p. 17,,,
+bus,361,NEWARK EXPRESS,2019,filled,0.267,0.267,NJT_response_2023.pdf,p. 17,,,
+bus,375,SPRINGFIELD AVE,2019,filled,0.233,0.233,NJT_response_2023.pdf,p. 17,,,
+bus,378,NEWARK-SECAUCUS,2019,filled,0.294,0.294,NJT_response_2023.pdf,p. 17,,,
+bus,400,SICKLERVILLE-PHI,2019,filled,0.183,0.183,NJT_response_2023.pdf,p. 17,,,
+bus,401,SALEM-PHILADELPI,2019,filled,0.173,0.173,NJT_response_2023.pdf,p. 17,,,
+bus,402,PENNSVILLE-PHILA,2019,filled,0.209,0.209,NJT_response_2023.pdf,p. 17,,,
+bus,403,CAMDEN--LINDENWO,2019,filled,0.19,0.19,NJT_response_2023.pdf,p. 17,,,
+bus,404,CHERRY HILL MALL,2019,filled,0.186,0.186,NJT_response_2023.pdf,p. 17,,,
+bus,405,CAMDEN-MARCANTVI,2019,filled,0.183,0.183,NJT_response_2023.pdf,p. 17,,,
+bus,406,BERLIN-MARLTON-P,2019,filled,0.179,0.179,NJT_response_2023.pdf,p. 17,,,
+bus,407,CAMDEN-MARCANTVI,2019,filled,0.147,0.147,NJT_response_2023.pdf,p. 17,,,
+bus,408,MILLVILLE-PHILAD,2019,filled,0.19,0.19,NJT_response_2023.pdf,p. 17,,,
+bus,409,TRENTON-WILLINGB,2019,filled,0.136,0.136,NJT_response_2023.pdf,p. 17,,,
+bus,410,BRIDGETON-PHILAD,2019,filled,0.182,0.182,NJT_response_2023.pdf,p. 17,,,
+bus,412,SEWELL-GLASSBORO,2019,filled,0.165,0.165,NJT_response_2023.pdf,p. 17,,,
+bus,413,CAMDEN-MOUNT HOL,2019,filled,0.211,0.211,NJT_response_2023.pdf,p. 17,,,
+bus,414,PHILADELPHI-MOOR,2019,filled,0.111,0.111,NJT_response_2023.pdf,p. 17,,,
+bus,417,MT. HOLLY-WILLIN,2019,filled,0.097,0.097,NJT_response_2023.pdf,p. 17,,,
+bus,418,TRENTON EXPRESS,2019,filled,0.088,0.088,NJT_response_2023.pdf,p. 17,,,
+bus,419,CAMDEN-RT.73/PEN,2019,filled,0.074,0.074,NJT_response_2023.pdf,p. 17,,,
+bus,450,CHERRY HILL MALL,2019,filled,0.152,0.152,NJT_response_2023.pdf,p. 17,,,
+bus,451,CAMDEN-VOORHEES,2019,filled,0.071,0.071,NJT_response_2023.pdf,p. 17,,,
+bus,452,CAMDEN-36TH ST.,2019,filled,0.12,0.12,NJT_response_2023.pdf,p. 17,,,
+bus,453,FERRY AVENUE PAT,2019,filled,0.107,0.107,NJT_response_2023.pdf,p. 17,,,
+bus,455,CHERRY HILL MALL,2019,filled,0.103,0.103,NJT_response_2023.pdf,p. 17,,,
+bus,457,MOORESTOWN MALL-,2019,filled,0.105,0.105,NJT_response_2023.pdf,p. 17,,,
+bus,459,VOORHEES TOWN CE,2019,filled,0.111,0.111,NJT_response_2023.pdf,p. 17,,,
+bus,463,WOODBURY-AVANDAL,2019,filled,0.08,0.08,NJT_response_2022.pdf,p. 22,,,
+bus,501,ATLANTIC CITY-BR,2019,filled,0.117,0.117,NJT_response_2023.pdf,p. 17,,,
+bus,502,ATLANTIC CITY-HA,2019,filled,0.269,0.269,NJT_response_2023.pdf,p. 17,,,
+bus,504,ATLANTIC CITY-VE,2019,filled,0.097,0.097,NJT_response_2023.pdf,p. 17,,,
+bus,505,ATLANTIC CITY-MA,2019,filled,0.155,0.155,NJT_response_2023.pdf,p. 17,,,
+bus,507,ATLANTIC CITY-OC,2019,filled,0.291,0.291,NJT_response_2023.pdf,p. 17,,,
+bus,508,ATLANTIC CITY-RI,2019,filled,0.25,0.25,NJT_response_2023.pdf,p. 17,,,
+bus,509,ATLANTIC CITY-SO,2019,filled,0.278,0.278,NJT_response_2023.pdf,p. 17,,,
+bus,510,CAPE MAY-WILDWOO,2019,filled,0.314,0.314,NJT_response_2023.pdf,p. 17,,,
+bus,551,PHILADELPHIA-ATL,2019,filled,0.517,0.517,NJT_response_2023.pdf,p. 17,,,
+bus,552,CAPE MAY-ATLANTI,2019,filled,0.179,0.179,NJT_response_2023.pdf,p. 17,,,
+bus,553,UPPER DEERFIELD-,2019,filled,0.239,0.239,NJT_response_2023.pdf,p. 17,,,
+bus,554,LINDENWOLD-PATCO,2019,filled,0.283,0.283,NJT_response_2023.pdf,p. 17,,,
+bus,555,AVANDALE-30TH ST,2019,filled,0.359,0.359,NJT_response_2023.pdf,p. 17,,,
+bus,559,LAKEWOOD-ATLANTI,2019,filled,0.242,0.242,NJT_response_2023.pdf,p. 17,,,
+bus,600,TRENTON-PLAINSBO,2019,filled,0.126,0.126,NJT_response_2023.pdf,p. 17,,,
+bus,601,COLLEGE OF NJ-TR,2019,filled,0.178,0.178,NJT_response_2023.pdf,p. 17,,,
+bus,603,MERCER MALL-HAMI,2019,filled,0.222,0.222,NJT_response_2023.pdf,p. 17,,,
+bus,605,MONTGOMERY-PRINC,2019,filled,0.108,0.108,NJT_response_2023.pdf,p. 17,,,
+bus,606,PRINCETON-MERCER,2019,filled,0.21,0.21,NJT_response_2023.pdf,p. 17,,,
+bus,607,EWING-TRENTON-IN,2019,filled,0.148,0.148,NJT_response_2023.pdf,p. 17,,,
+bus,608,HAMILTON-WEST TR,2019,filled,0.218,0.218,NJT_response_2023.pdf,p. 17,,,
+bus,609,EWING-QUAKER BRI,2019,filled,0.209,0.209,NJT_response_2023.pdf,p. 17,,,
+bus,610,TRENTON SEASONAL,2019,filled,0.124,0.124,NJT_response_2023.pdf,p. 18,,,
+bus,611,TRENTON-RIVER VI,2019,filled,0.864,0.864,NJT_response_2023.pdf,p. 18,,,
+bus,612,LAWRENCE-W. WIND,2019,filled,0.053,0.053,NJT_response_2023.pdf,p. 18,,,
+bus,613,MERCER MALL-YARD,2019,filled,0.233,0.233,NJT_response_2023.pdf,p. 18,,,
+bus,619,EWING-MERCER COU,2019,filled,0.164,0.164,NJT_response_2023.pdf,p. 18,,,
+bus,624,PENNINGTON-EAST,2019,filled,0.134,0.134,NJT_response_2023.pdf,p. 18,,,
+bus,703,HALEDON-PATERSON,2019,filled,0.267,0.267,NJT_response_2023.pdf,p. 18,,,
+bus,704,(365&397)PATERSO,2019,filled,0.311,0.311,NJT_response_2023.pdf,p. 18,,,
+bus,712,(366) HACKENSACK,2019,filled,0.349,0.349,NJT_response_2023.pdf,p. 18,,,
+bus,770,PATERSON-HACKENS,2019,filled,0.243,0.243,NJT_response_2023.pdf,p. 18,,,
+bus,871,MORRISTOWN-BOONT,2019,filled,0.075,0.075,NJT_response_2023.pdf,p. 18,,,
+bus,872,MORRISTOWN-RT. 1,2019,filled,0.057,0.057,NJT_response_2023.pdf,p. 18,,,
+bus,873,GREYSTONE-MORRIS,2019,filled,0.072,0.072,NJT_response_2023.pdf,p. 18,,,
+bus,874,MORRISTOWN-WILLO,2019,filled,0.107,0.107,NJT_response_2023.pdf,p. 18,,,
+bus,875,ROCKAWAY-DOVER-R,2019,filled,0.083,0.083,NJT_response_2023.pdf,p. 18,,,
+bus,880,MORROS-DOVER-ROC,2019,filled,0.162,0.162,NJT_response_2023.pdf,p. 18,,,
+light_rail,HBLR,Hudson-Bergen Light Rail,2019,filled,0.332,0.332,NJT_response_2023.pdf,p. 15,,,
+light_rail,NLR,Newark Light Rail,2019,filled,0.292,0.292,NJT_response_2023.pdf,p. 15,,,
+light_rail,RIVER,Southern Light Rail (River LINE),2019,filled,0.089,0.089,NJT_response_2023.pdf,p. 15,,,
+rail,11000,Northeast Corridor,2019,filled,0.848,0.848,NJT_response_2023.pdf,p. 15,,,
+rail,13000,North Jersey Coast Line,2019,filled,0.541,0.541,NJT_response_2023.pdf,p. 15,,,
+rail,15000,Raritan Valley,2019,filled,0.388,0.388,NJT_response_2023.pdf,p. 15,,,
+rail,17500,Pascack Valley,2019,filled,0.479,0.479,NJT_response_2023.pdf,p. 15,,,
+rail,17510/20,Main / Bergen County,2019,filled,0.504,0.504,NJT_response_2023.pdf,p. 15,,,
+rail,18000,Atlantic City,2019,filled,0.163,0.163,NJT_response_2023.pdf,p. 15,,,
+rail,MNE-ALL,Morris & Essex with Gladstone,2019,filled,0.529,0.529,NJT_response_2023.pdf,p. 15,,,
+rail,MOBO-ALL,Montclair-Boonton (both terminals),2019,filled,0.465,0.465,NJT_response_2023.pdf,p. 15,,,
+bus,001,NEWARK,2020,filled,0.303,0.303,NJT_response_2023.pdf,p. 15,,,
+bus,005,KINNEY,2020,filled,0.129,0.129,NJT_response_2023.pdf,p. 15,,,
+bus,006,OCEAN AVE-JOURNA,2020,filled,0.128,0.128,NJT_response_2023.pdf,p. 15,,,
+bus,011,NEWARK-WILLOWBRO,2020,filled,0.176,0.176,NJT_response_2023.pdf,p. 15,,,
+bus,013,BROAD STREET-CLI,2020,filled,0.266,0.266,NJT_response_2023.pdf,p. 15,,,
+bus,021,MAIN STREET,2020,filled,0.316,0.316,NJT_response_2023.pdf,p. 15,,,
+bus,025,SPRINGFIELD AVEN,2020,filled,0.289,0.289,NJT_response_2023.pdf,p. 15,,,
+bus,026,IRVINGTON-ELIZAB,2020,filled,0.188,0.188,NJT_response_2023.pdf,p. 15,,,
+bus,027,MOUNT PROSPECT,2020,filled,0.226,0.226,NJT_response_2023.pdf,p. 15,,,
+bus,028,NEWARK- MONTCLAI,2020,filled,0.173,0.173,NJT_response_2023.pdf,p. 15,,,
+bus,029,BLOOMFIELD AVENU,2020,filled,0.206,0.206,NJT_response_2023.pdf,p. 15,,,
+bus,030,N. ARLINGTON-KEA,2020,filled,0.142,0.142,NJT_response_2023.pdf,p. 15,,,
+bus,034,(372) MARKET STR,2020,filled,0.23,0.23,NJT_response_2023.pdf,p. 15,,,
+bus,037,LYONS AVENUE,2020,filled,0.201,0.201,NJT_response_2023.pdf,p. 15,,,
+bus,039,IRVINGTON-NEWARK,2020,filled,0.279,0.279,NJT_response_2023.pdf,p. 15,,,
+bus,040,KEARNY-JERSEY GA,2020,filled,0.151,0.151,NJT_response_2023.pdf,p. 15,,,
+bus,041,PARK AVENUE,2020,filled,0.253,0.253,NJT_response_2023.pdf,p. 15,,,
+bus,048,ELIZABETH-WOODBR,2020,filled,0.144,0.144,NJT_response_2023.pdf,p. 15,,,
+bus,052,MORRIS AVENUE,2020,filled,0.144,0.144,NJT_response_2023.pdf,p. 15,,,
+bus,056,ELIZABETH-WNFIEL,2020,filled,0.076,0.076,NJT_response_2023.pdf,p. 15,,,
+bus,057,TREMLEY,2020,filled,0.171,0.171,NJT_response_2023.pdf,p. 15,,,
+bus,058,ELIZABETH-KENILW,2020,filled,0.174,0.174,NJT_response_2023.pdf,p. 15,,,
+bus,059,PLAINFIELD-NEWAR,2020,filled,0.239,0.239,NJT_response_2023.pdf,p. 15,,,
+bus,062,NEWARK-NEWARK AI,2020,filled,0.22,0.22,NJT_response_2023.pdf,p. 15,,,
+bus,063,LAKEWOOD-JERSEY,2020,filled,0.63,0.63,NJT_response_2023.pdf,p. 15,,,
+bus,064,LAKEWOOD-JERSEY,2020,filled,0.49,0.49,NJT_response_2023.pdf,p. 15,,,
+bus,065,NEWARK-SOMERVILL,2020,filled,0.127,0.127,NJT_response_2023.pdf,p. 15,,,
+bus,066,NEWARK-MOUNTAINS,2020,filled,0.125,0.125,NJT_response_2023.pdf,p. 15,,,
+bus,067,TOMS RIVER-LAKEW,2020,filled,0.143,0.143,NJT_response_2023.pdf,p. 15,,,
+bus,068,OLD BRIDGE-E. BR,2020,filled,0.585,0.585,NJT_response_2023.pdf,p. 15,,,
+bus,070,NEWARK-LIVINGSTO,2020,filled,0.21,0.21,NJT_response_2023.pdf,p. 15,,,
+bus,071,NEWARK-WEST CALD,2020,filled,0.173,0.173,NJT_response_2023.pdf,p. 15,,,
+bus,072,PATERSON-BLOOMFI,2020,filled,0.284,0.284,NJT_response_2023.pdf,p. 15,,,
+bus,073,NEWARK-ORANGE-LI,2020,filled,0.21,0.21,NJT_response_2023.pdf,p. 15,,,
+bus,074,PATERSON-NUTLEY-,2020,filled,0.239,0.239,NJT_response_2023.pdf,p. 15,,,
+bus,076,NEWARK-HACKENSAC,2020,filled,0.195,0.195,NJT_response_2023.pdf,p. 15,,,
+bus,078,NEWARK-SECAUCUS,2020,filled,0.191,0.191,NJT_response_2023.pdf,p. 15,,,
+bus,079,NEWARK-PARSIPPAN,2020,filled,0.12,0.12,NJT_response_2023.pdf,p. 15,,,
+bus,080,GREENVILLE-JSQ-E,2020,filled,0.208,0.208,NJT_response_2023.pdf,p. 15,,,
+bus,081,BAYONNE-JERSEY C,2020,filled,0.23,0.23,NJT_response_2023.pdf,p. 15,,,
+bus,082,UNION CITY-JERSE,2020,filled,0.147,0.147,NJT_response_2023.pdf,p. 15,,,
+bus,083,HACKENSACK-JERSE,2020,filled,0.187,0.187,NJT_response_2023.pdf,p. 15,,,
+bus,084,N. BERGEN-JERSEY,2020,filled,0.156,0.156,NJT_response_2023.pdf,p. 15,,,
+bus,085,MILL CREEK-HARMO,2020,filled,0.158,0.158,NJT_response_2023.pdf,p. 15,,,
+bus,086,UNION CITY-JERSE,2020,filled,0.086,0.086,NJT_response_2023.pdf,p. 15,,,
+bus,087,JERSEY CITY-HOBO,2020,filled,0.24,0.24,NJT_response_2023.pdf,p. 15,,,
+bus,089,NORTH BERGEN-HOB,2020,filled,0.175,0.175,NJT_response_2023.pdf,p. 15,,,
+bus,090,GROVE STREET CRO,2020,filled,0.216,0.216,NJT_response_2023.pdf,p. 15,,,
+bus,092,ORANGE CROSSTOWN,2020,filled,0.221,0.221,NJT_response_2023.pdf,p. 15,,,
+bus,094,STUYVESANT CROSS,2020,filled,0.276,0.276,NJT_response_2023.pdf,p. 15,,,
+bus,096,18TH STREET CROS,2020,filled,0.128,0.128,NJT_response_2023.pdf,p. 15,,,
+bus,097,EAST ORANGE-MONT,2020,filled,0.063,0.063,NJT_response_2023.pdf,p. 15,,,
+bus,099,CLIFTON AVENUE C,2020,filled,0.193,0.193,NJT_response_2023.pdf,p. 16,,,
+bus,107,IRVINGTON-NEW YO,2020,filled,0.397,0.397,NJT_response_2023.pdf,p. 16,,,
+bus,108,NEWARK-NEW YORK,2020,filled,0.295,0.295,NJT_response_2023.pdf,p. 16,,,
+bus,111,NEW YORK-IKEA-JE,2020,filled,0.817,0.817,NJT_response_2023.pdf,p. 16,,,
+bus,112,CLARK-NEW YORK,2020,filled,0.368,0.368,NJT_response_2023.pdf,p. 16,,,
+bus,113,DUNELLEN-NEW YOR,2020,filled,0.354,0.354,NJT_response_2023.pdf,p. 16,,,
+bus,114,BRIDGEWATER-NEW,2020,filled,0.419,0.419,NJT_response_2023.pdf,p. 16,,,
+bus,115,RAHWAY-NEW YORK,2020,filled,0.426,0.426,NJT_response_2023.pdf,p. 16,,,
+bus,116,PERTH AMBOY-NEW,2020,filled,0.374,0.374,NJT_response_2023.pdf,p. 16,,,
+bus,117,SOMERVILLE-NEW Y,2020,filled,0.46,0.46,NJT_response_2023.pdf,p. 16,,,
+bus,120,BAYONNE-NEW YORK,2020,filled,0.23,0.23,NJT_response_2023.pdf,p. 16,,,
+bus,121,NORTH BERGEN-NEW,2020,filled,0.259,0.259,NJT_response_2023.pdf,p. 16,,,
+bus,122,SECAUCUS-NEW YOR,2020,filled,0.31,0.31,NJT_response_2023.pdf,p. 16,,,
+bus,123,JERSEY CITY-UNIO,2020,filled,0.438,0.438,NJT_response_2023.pdf,p. 16,,,
+bus,124,SECAUCUS-NEW YOR,2020,filled,0.247,0.247,NJT_response_2023.pdf,p. 16,,,
+bus,125,JERSEY CITY-JSQ-,2020,filled,0.29,0.29,NJT_response_2023.pdf,p. 16,,,
+bus,126,HOBOKEN-NEW YORK,2020,filled,0.45,0.45,NJT_response_2023.pdf,p. 16,,,
+bus,127,RIDGEFIELD-UNION,2020,filled,0.368,0.368,NJT_response_2023.pdf,p. 16,,,
+bus,128,N. BERGEN-BLVD E,2020,filled,0.556,0.556,NJT_response_2023.pdf,p. 16,,,
+bus,129,SECAUCUS-UNION C,2020,filled,0.278,0.278,NJT_response_2023.pdf,p. 16,,,
+bus,130,LAKEWOOD-NY-UNIO,2020,filled,0.648,0.648,NJT_response_2023.pdf,p. 16,,,
+bus,131,FREEHOLD-SAYREVI,2020,filled,0.733,0.733,NJT_response_2023.pdf,p. 16,,,
+bus,132,LAKEWOOD-NY-GORD,2020,filled,0.846,0.846,NJT_response_2023.pdf,p. 16,,,
+bus,133,OLD BRIDGE-ABERD,2020,filled,0.636,0.636,NJT_response_2023.pdf,p. 16,,,
+bus,135,FREEHOLD-MATAWAN,2020,filled,0.694,0.694,NJT_response_2023.pdf,p. 16,,,
+bus,136,LAKEWOOD-NY FREE,2020,filled,0.719,0.719,NJT_response_2023.pdf,p. 16,,,
+bus,137,TOMS RIVER-NEW Y,2020,filled,0.665,0.665,NJT_response_2023.pdf,p. 16,,,
+bus,138,OLD BRIDGE-EAST,2020,filled,0.63,0.63,NJT_response_2023.pdf,p. 16,,,
+bus,139,LAKEWOOD-OLD BRI,2020,filled,0.634,0.634,NJT_response_2023.pdf,p. 16,,,
+bus,144,ELMWOOD PARK-HAC,2020,filled,0.351,0.351,NJT_response_2023.pdf,p. 16,,,
+bus,145,FAIR LAWN-NEW YO,2020,filled,0.356,0.356,NJT_response_2023.pdf,p. 16,,,
+bus,148,MIDLAND PARK-YOR,2020,filled,0.378,0.378,NJT_response_2023.pdf,p. 16,,,
+bus,151,PATERSON-NEW YOR,2020,filled,0.597,0.597,NJT_response_2023.pdf,p. 16,,,
+bus,153,FAIRVIEW-FORT LE,2020,filled,0.35,0.35,NJT_response_2023.pdf,p. 16,,,
+bus,154,FORT LEE-PALISAD,2020,filled,0.38,0.38,NJT_response_2023.pdf,p. 16,,,
+bus,155,BOGOTA-RIDGEFILE,2020,filled,0.396,0.396,NJT_response_2023.pdf,p. 16,,,
+bus,156,ENGELWOOD CLIFFS,2020,filled,0.382,0.382,NJT_response_2023.pdf,p. 16,,,
+bus,157,TEANECK-RIDGEFIE,2020,filled,0.309,0.309,NJT_response_2023.pdf,p. 16,,,
+bus,158,FORT LEE-EDGEWAT,2020,filled,0.435,0.435,NJT_response_2023.pdf,p. 16,,,
+bus,159,FORT LEE-NEW YOR,2020,filled,0.401,0.401,NJT_response_2023.pdf,p. 16,,,
+bus,160,ELMWOOD PARK-WAL,2020,filled,0.347,0.347,NJT_response_2023.pdf,p. 16,,,
+bus,161,PATERSON-PASSAIC,2020,filled,0.432,0.432,NJT_response_2023.pdf,p. 16,,,
+bus,162,MAYWOOD-NEW YORK,2020,filled,0.325,0.325,NJT_response_2023.pdf,p. 16,,,
+bus,163,(364) RIDGEWOOD-,2020,filled,0.342,0.342,NJT_response_2023.pdf,p. 16,,,
+bus,164,MIDLAND PARK-FAI,2020,filled,0.318,0.318,NJT_response_2023.pdf,p. 16,,,
+bus,165,WESTWOOD-NEW YOR,2020,filled,0.373,0.373,NJT_response_2023.pdf,p. 16,,,
+bus,166,CRESSKILL-BERGEN,2020,filled,0.391,0.391,NJT_response_2023.pdf,p. 16,,,
+bus,167,HARRINGTON PARK-,2020,filled,0.399,0.399,NJT_response_2023.pdf,p. 16,,,
+bus,168,PARAMUS-NEW YORK,2020,filled,0.281,0.281,NJT_response_2023.pdf,p. 16,,,
+bus,171,PATERSON-NEW YOR,2020,filled,0.34,0.34,NJT_response_2023.pdf,p. 16,,,
+bus,175,RIDGEWOOD-NEW YO,2020,filled,0.221,0.221,NJT_response_2023.pdf,p. 16,,,
+bus,177,HARRINGTON PARK-,2020,filled,0.493,0.493,NJT_response_2023.pdf,p. 16,,,
+bus,178,HACKENSACK-ENGLE,2020,filled,0.273,0.273,NJT_response_2023.pdf,p. 16,,,
+bus,181,HOBOKEN-NEW YORK,2020,filled,0.308,0.308,NJT_response_2023.pdf,p. 16,,,
+bus,182,HACKENSACK-NEW Y,2020,filled,0.325,0.325,NJT_response_2023.pdf,p. 16,,,
+bus,186,DUMONT-NEW YORK,2020,filled,0.353,0.353,NJT_response_2023.pdf,p. 16,,,
+bus,188,RIVER ROAD-NEW Y,2020,filled,0.297,0.297,NJT_response_2023.pdf,p. 16,,,
+bus,190,PATERSON-SECAUCU,2020,filled,0.389,0.389,NJT_response_2023.pdf,p. 16,,,
+bus,191,WILLOWBROOK-MONT,2020,filled,0.461,0.461,NJT_response_2023.pdf,p. 16,,,
+bus,192,CLIFTON-NEW YORK,2020,filled,0.479,0.479,NJT_response_2023.pdf,p. 16,,,
+bus,193,WILLOWBROOK-NEW,2020,filled,0.919,0.919,NJT_response_2023.pdf,p. 16,,,
+bus,194,STOCKHOLM-WEST M,2020,filled,0.491,0.491,NJT_response_2023.pdf,p. 16,,,
+bus,195,WILLOWBBROOK-CED,2020,filled,0.356,0.356,NJT_response_2023.pdf,p. 16,,,
+bus,196,WARWICK-RINGWOOD,2020,filled,0.743,0.743,NJT_response_2023.pdf,p. 16,,,
+bus,197,WARWICK-WAYNE-NE,2020,filled,0.428,0.428,NJT_response_2023.pdf,p. 16,,,
+bus,198,WAYNE-WILLIAM PA,2020,filled,0.522,0.522,NJT_response_2023.pdf,p. 16,,,
+bus,199,CLIFTON-LYNDHURS,2020,filled,0.463,0.463,NJT_response_2023.pdf,p. 17,,,
+bus,250,GO25 (250) IRVINGTON,2020,filled,0.211,0.211,NJT_response_2023.pdf,p. 17,,,
+bus,258,GO28 (258) NEWARK AI,2020,filled,0.173,0.173,NJT_response_2023.pdf,p. 17,,,
+bus,308,(SEASONAL) GREAT,2020,filled,1.194,1.194,NJT_response_2023.pdf,p. 17,,,
+bus,313,CAPE MAY- WILDWO,2020,filled,0.104,0.104,NJT_response_2023.pdf,p. 17,,,
+bus,315,CAPE MAY- WILDWO,2020,filled,0.186,0.186,NJT_response_2023.pdf,p. 17,,,
+bus,316,(SEASONAL) CAPE,2020,filled,0.44,0.44,NJT_response_2023.pdf,p. 17,,,
+bus,317,ASBURY PARK-FORT,2020,filled,0.137,0.137,NJT_response_2023.pdf,p. 17,,,
+bus,319,NEW YORK-ATLANTI,2020,filled,0.85,0.85,NJT_response_2023.pdf,p. 17,,,
+bus,320,MILL CREEK-N. BE,2020,filled,0.679,0.679,NJT_response_2023.pdf,p. 17,,,
+bus,321,VINCE LOMBARDI P,2020,filled,0.586,0.586,NJT_response_2023.pdf,p. 17,,,
+bus,324,WAYNE RT.23 TRAN,2020,filled,0.616,0.616,NJT_response_2023.pdf,p. 17,,,
+bus,329,HARMON COVE-SECA,2020,filled,0.08,0.08,NJT_response_2023.pdf,p. 17,,,
+bus,346,PRINCETON DINKY,2020,filled,0.111,0.111,NJT_response_2023.pdf,p. 17,,,
+bus,353,(SEASONAL) MEADO,2020,filled,0.172,0.172,NJT_response_2023.pdf,p. 17,,,
+bus,355,AMERICAN DREAM-N,2020,filled,0.154,0.154,NJT_response_2023.pdf,p. 17,,,
+bus,356,American Dream Seca,2020,filled,0.009,0.009,NJT_response_2022.pdf,p. 21,,,
+bus,361,NEWARK EXPRESS,2020,filled,0.187,0.187,NJT_response_2023.pdf,p. 17,,,
+bus,375,SPRINGFIELD AVE,2020,filled,0.172,0.172,NJT_response_2023.pdf,p. 17,,,
+bus,378,NEWARK-SECAUCUS,2020,filled,0.126,0.126,NJT_response_2023.pdf,p. 17,,,
+bus,400,SICKLERVILLE-PHI,2020,filled,0.154,0.154,NJT_response_2023.pdf,p. 17,,,
+bus,401,SALEM-PHILADELPI,2020,filled,0.138,0.138,NJT_response_2023.pdf,p. 17,,,
+bus,402,PENNSVILLE-PHILA,2020,filled,0.172,0.172,NJT_response_2023.pdf,p. 17,,,
+bus,403,CAMDEN--LINDENWO,2020,filled,0.145,0.145,NJT_response_2023.pdf,p. 17,,,
+bus,404,CHERRY HILL MALL,2020,filled,0.164,0.164,NJT_response_2023.pdf,p. 17,,,
+bus,405,CAMDEN-MARCANTVI,2020,filled,0.151,0.151,NJT_response_2023.pdf,p. 17,,,
+bus,406,BERLIN-MARLTON-P,2020,filled,0.132,0.132,NJT_response_2023.pdf,p. 17,,,
+bus,407,CAMDEN-MARCANTVI,2020,filled,0.116,0.116,NJT_response_2023.pdf,p. 17,,,
+bus,408,MILLVILLE-PHILAD,2020,filled,0.147,0.147,NJT_response_2023.pdf,p. 17,,,
+bus,409,TRENTON-WILLINGB,2020,filled,0.102,0.102,NJT_response_2023.pdf,p. 17,,,
+bus,410,BRIDGETON-PHILAD,2020,filled,0.147,0.147,NJT_response_2023.pdf,p. 17,,,
+bus,412,SEWELL-GLASSBORO,2020,filled,0.122,0.122,NJT_response_2023.pdf,p. 17,,,
+bus,413,CAMDEN-MOUNT HOL,2020,filled,0.154,0.154,NJT_response_2023.pdf,p. 17,,,
+bus,414,PHILADELPHI-MOOR,2020,filled,0.105,0.105,NJT_response_2023.pdf,p. 17,,,
+bus,417,MT. HOLLY-WILLIN,2020,filled,0.078,0.078,NJT_response_2023.pdf,p. 17,,,
+bus,418,TRENTON EXPRESS,2020,filled,0.121,0.121,NJT_response_2023.pdf,p. 17,,,
+bus,419,CAMDEN-RT.73/PEN,2020,filled,0.055,0.055,NJT_response_2023.pdf,p. 17,,,
+bus,450,CHERRY HILL MALL,2020,filled,0.121,0.121,NJT_response_2023.pdf,p. 17,,,
+bus,451,CAMDEN-VOORHEES,2020,filled,0.051,0.051,NJT_response_2023.pdf,p. 17,,,
+bus,452,CAMDEN-36TH ST.,2020,filled,0.1,0.1,NJT_response_2023.pdf,p. 17,,,
+bus,453,FERRY AVENUE PAT,2020,filled,0.114,0.114,NJT_response_2023.pdf,p. 17,,,
+bus,455,CHERRY HILL MALL,2020,filled,0.073,0.073,NJT_response_2023.pdf,p. 17,,,
+bus,457,MOORESTOWN MALL-,2020,filled,0.088,0.088,NJT_response_2023.pdf,p. 17,,,
+bus,459,VOORHEES TOWN CE,2020,filled,0.086,0.086,NJT_response_2023.pdf,p. 17,,,
+bus,463,WOODBURY-AVANDAL,2020,filled,0.056,0.056,NJT_response_2022.pdf,p. 22,,,
+bus,501,ATLANTIC CITY-BR,2020,filled,0.097,0.097,NJT_response_2023.pdf,p. 17,,,
+bus,502,ATLANTIC CITY-HA,2020,filled,0.22,0.22,NJT_response_2023.pdf,p. 17,,,
+bus,504,ATLANTIC CITY-VE,2020,filled,0.094,0.094,NJT_response_2023.pdf,p. 17,,,
+bus,505,ATLANTIC CITY-MA,2020,filled,0.133,0.133,NJT_response_2023.pdf,p. 17,,,
+bus,507,ATLANTIC CITY-OC,2020,filled,0.221,0.221,NJT_response_2023.pdf,p. 17,,,
+bus,508,ATLANTIC CITY-RI,2020,filled,0.187,0.187,NJT_response_2023.pdf,p. 17,,,
+bus,509,ATLANTIC CITY-SO,2020,filled,0.212,0.212,NJT_response_2023.pdf,p. 17,,,
+bus,510,CAPE MAY-WILDWOO,2020,filled,0.38,0.38,NJT_response_2023.pdf,p. 17,,,
+bus,551,PHILADELPHIA-ATL,2020,filled,0.364,0.364,NJT_response_2023.pdf,p. 17,,,
+bus,552,CAPE MAY-ATLANTI,2020,filled,0.136,0.136,NJT_response_2023.pdf,p. 17,,,
+bus,553,UPPER DEERFIELD-,2020,filled,0.179,0.179,NJT_response_2023.pdf,p. 17,,,
+bus,554,LINDENWOLD-PATCO,2020,filled,0.168,0.168,NJT_response_2023.pdf,p. 17,,,
+bus,555,AVANDALE-30TH ST,2020,filled,0.327,0.327,NJT_response_2023.pdf,p. 17,,,
+bus,559,LAKEWOOD-ATLANTI,2020,filled,0.177,0.177,NJT_response_2023.pdf,p. 17,,,
+bus,600,TRENTON-PLAINSBO,2020,filled,0.091,0.091,NJT_response_2023.pdf,p. 17,,,
+bus,601,COLLEGE OF NJ-TR,2020,filled,0.126,0.126,NJT_response_2023.pdf,p. 17,,,
+bus,603,MERCER MALL-HAMI,2020,filled,0.185,0.185,NJT_response_2023.pdf,p. 17,,,
+bus,605,MONTGOMERY-PRINC,2020,filled,0.079,0.079,NJT_response_2023.pdf,p. 17,,,
+bus,606,PRINCETON-MERCER,2020,filled,0.162,0.162,NJT_response_2023.pdf,p. 17,,,
+bus,607,EWING-TRENTON-IN,2020,filled,0.108,0.108,NJT_response_2023.pdf,p. 17,,,
+bus,608,HAMILTON-WEST TR,2020,filled,0.181,0.181,NJT_response_2023.pdf,p. 17,,,
+bus,609,EWING-QUAKER BRI,2020,filled,0.17,0.17,NJT_response_2023.pdf,p. 17,,,
+bus,610,TRENTON SEASONAL,2020,filled,0.147,0.147,NJT_response_2023.pdf,p. 18,,,
+bus,611,TRENTON-RIVER VI,2020,filled,0.757,0.757,NJT_response_2023.pdf,p. 18,,,
+bus,612,LAWRENCE-W. WIND,2020,filled,0.054,0.054,NJT_response_2023.pdf,p. 18,,,
+bus,613,MERCER MALL-YARD,2020,filled,0.21,0.21,NJT_response_2023.pdf,p. 18,,,
+bus,619,EWING-MERCER COU,2020,filled,0.195,0.195,NJT_response_2023.pdf,p. 18,,,
+bus,624,PENNINGTON-EAST,2020,filled,0.102,0.102,NJT_response_2023.pdf,p. 18,,,
+bus,703,HALEDON-PATERSON,2020,filled,0.18,0.18,NJT_response_2023.pdf,p. 18,,,
+bus,704,(365&397)PATERSO,2020,filled,0.236,0.236,NJT_response_2023.pdf,p. 18,,,
+bus,712,(366) HACKENSACK,2020,filled,0.26,0.26,NJT_response_2023.pdf,p. 18,,,
+bus,770,PATERSON-HACKENS,2020,filled,0.183,0.183,NJT_response_2023.pdf,p. 18,,,
+bus,871,MORRISTOWN-BOONT,2020,filled,0.069,0.069,NJT_response_2023.pdf,p. 18,,,
+bus,872,MORRISTOWN-RT. 1,2020,filled,0.056,0.056,NJT_response_2023.pdf,p. 18,,,
+bus,873,GREYSTONE-MORRIS,2020,filled,0.062,0.062,NJT_response_2023.pdf,p. 18,,,
+bus,874,MORRISTOWN-WILLO,2020,filled,0.098,0.098,NJT_response_2023.pdf,p. 18,,,
+bus,875,ROCKAWAY-DOVER-R,2020,filled,0.067,0.067,NJT_response_2023.pdf,p. 18,,,
+bus,880,MORROS-DOVER-ROC,2020,filled,0.16,0.16,NJT_response_2023.pdf,p. 18,,,
+light_rail,HBLR,Hudson-Bergen Light Rail,2020,filled,0.199,0.199,NJT_response_2023.pdf,p. 15,,,
+light_rail,NLR,Newark Light Rail,2020,filled,0.241,0.241,NJT_response_2023.pdf,p. 15,,,
+light_rail,RIVER,Southern Light Rail (River LINE),2020,filled,0.093,0.093,NJT_response_2023.pdf,p. 15,,,
+rail,11000,Northeast Corridor,2020,filled,0.75,0.75,NJT_response_2023.pdf,p. 15,,,
+rail,13000,North Jersey Coast Line,2020,filled,0.496,0.496,NJT_response_2023.pdf,p. 15,,,
+rail,15000,Raritan Valley,2020,filled,0.357,0.357,NJT_response_2023.pdf,p. 15,,,
+rail,17500,Pascack Valley,2020,filled,0.456,0.456,NJT_response_2023.pdf,p. 15,,,
+rail,17510/20,Main / Bergen County,2020,filled,0.526,0.526,NJT_response_2023.pdf,p. 15,,,
+rail,18000,Atlantic City,2020,filled,0.123,0.123,NJT_response_2023.pdf,p. 15,,,
+rail,MNE-ALL,Morris & Essex with Gladstone,2020,filled,0.497,0.497,NJT_response_2023.pdf,p. 15,,,
+rail,MOBO-ALL,Montclair-Boonton (both terminals),2020,filled,0.499,0.499,NJT_response_2023.pdf,p. 15,,,
+bus,001,NEWARK,2021,filled,0.182,0.182,NJT_response_2025.pdf,p. 32,,,
+bus,005,KINNEY,2021,filled,0.07,0.07,NJT_response_2025.pdf,p. 32,,,
+bus,006,OCEAN AVE-JOURNA,2021,filled,0.083,0.083,NJT_response_2025.pdf,p. 32,,,
+bus,008,BERGEN AVENUE,2021,filled,0.0,0,NJT_response_2025.pdf,p. 32,,,
+bus,009,MONTGOMERY ST -,2021,filled,0.0,0,NJT_response_2025.pdf,p. 32,,,
+bus,011,NEWARK-WILLOWBRO,2021,filled,0.125,0.125,NJT_response_2025.pdf,p. 32,,,
+bus,013,BROAD STREET-CLI,2021,filled,0.164,0.164,NJT_response_2025.pdf,p. 32,,,
+bus,014,DUNCAN - MALLORY,2021,filled,0.0,0,NJT_response_2025.pdf,p. 32,,,
+bus,021,MAIN STREET,2021,filled,0.188,0.188,NJT_response_2025.pdf,p. 32,,,
+bus,024,ELIZABETH PORT-D,2021,filled,0.0,0,NJT_response_2025.pdf,p. 32,,,
+bus,025,SPRINGFIELD AVEN,2021,filled,0.195,0.195,NJT_response_2025.pdf,p. 32,,,
+bus,026,IRVINGTON-ELIZAB,2021,filled,0.127,0.127,NJT_response_2025.pdf,p. 32,,,
+bus,027,MOUNT PROSPECT,2021,filled,0.152,0.152,NJT_response_2025.pdf,p. 32,,,
+bus,028,NEWARK- MONTCLAI,2021,filled,0.1,0.1,NJT_response_2025.pdf,p. 32,,,
+bus,029,BLOOMFIELD AVENU,2021,filled,0.144,0.144,NJT_response_2025.pdf,p. 32,,,
+bus,030,N. ARLINGTON-KEA,2021,filled,0.104,0.104,NJT_response_2025.pdf,p. 32,,,
+bus,031,SOUTH ORANGE AVE,2021,filled,0.0,0,NJT_response_2025.pdf,p. 32,,,
+bus,034,(372) MARKET STR,2021,filled,0.133,0.133,NJT_response_2025.pdf,p. 32,,,
+bus,037,LYONS AVENUE,2021,filled,0.121,0.121,NJT_response_2025.pdf,p. 32,,,
+bus,039,IRVINGTON-NEWARK,2021,filled,0.179,0.179,NJT_response_2025.pdf,p. 32,,,
+bus,040,KEARNY-JERSEY GA,2021,filled,0.119,0.119,NJT_response_2025.pdf,p. 32,,,
+bus,041,PARK AVENUE,2021,filled,0.163,0.163,NJT_response_2025.pdf,p. 32,,,
+bus,044,TREMONT AVE-CENT,2021,filled,0.0,0,NJT_response_2025.pdf,p. 32,,,
+bus,048,ELIZABETH-WOODBR,2021,filled,0.117,0.117,NJT_response_2025.pdf,p. 32,,,
+bus,052,MORRIS AVENUE,2021,filled,0.091,0.091,NJT_response_2025.pdf,p. 32,,,
+bus,056,ELIZABETH-WNFIEL,2021,filled,0.068,0.068,NJT_response_2025.pdf,p. 32,,,
+bus,057,TREMLEY,2021,filled,0.127,0.127,NJT_response_2025.pdf,p. 32,,,
+bus,058,ELIZABETH-KENILW,2021,filled,0.113,0.113,NJT_response_2025.pdf,p. 32,,,
+bus,059,PLAINFIELD-NEWAR,2021,filled,0.172,0.172,NJT_response_2025.pdf,p. 32,,,
+bus,062,NEWARK-NEWARK AI,2021,filled,0.146,0.146,NJT_response_2025.pdf,p. 32,,,
+bus,063,LAKEWOOD-JERSEY,2021,filled,0.02,0.02,NJT_response_2025.pdf,p. 32,,,
+bus,064,LAKEWOOD-JERSEY,2021,filled,0.041,0.041,NJT_response_2025.pdf,p. 32,,,
+bus,065,NEWARK-SOMERVILL,2021,filled,0.066,0.066,NJT_response_2025.pdf,p. 32,,,
+bus,066,NEWARK-MOUNTAINS,2021,filled,0.073,0.073,NJT_response_2025.pdf,p. 32,,,
+bus,067,TOMS RIVER-LAKEW,2021,filled,0.091,0.091,NJT_response_2025.pdf,p. 32,,,
+bus,068,OLD BRIDGE-E. BR,2021,filled,0.017,0.017,NJT_response_2025.pdf,p. 32,,,
+bus,070,NEWARK-LIVINGSTO,2021,filled,0.152,0.152,NJT_response_2025.pdf,p. 32,,,
+bus,071,NEWARK-WEST CALD,2021,filled,0.104,0.104,NJT_response_2025.pdf,p. 32,,,
+bus,072,PATERSON-BLOOMFI,2021,filled,0.189,0.189,NJT_response_2025.pdf,p. 32,,,
+bus,073,NEWARK-ORANGE-LI,2021,filled,0.131,0.131,NJT_response_2025.pdf,p. 32,,,
+bus,074,PATERSON-NUTLEY-,2021,filled,0.179,0.179,NJT_response_2025.pdf,p. 32,,,
+bus,076,NEWARK-HACKENSAC,2021,filled,0.13,0.13,NJT_response_2025.pdf,p. 32,,,
+bus,078,NEWARK-SECAUCUS,2021,filled,0.077,0.077,NJT_response_2025.pdf,p. 32,,,
+bus,079,NEWARK-PARSIPPAN,2021,filled,0.067,0.067,NJT_response_2025.pdf,p. 32,,,
+bus,080,GREENVILLE-JSQ-E,2021,filled,0.123,0.123,NJT_response_2025.pdf,p. 32,,,
+bus,081,BAYONNE-JERSEY C,2021,filled,0.13,0.13,NJT_response_2025.pdf,p. 32,,,
+bus,082,UNION CITY-JERSE,2021,filled,0.026,0.026,NJT_response_2025.pdf,p. 32,,,
+bus,083,HACKENSACK-JERSE,2021,filled,0.146,0.146,NJT_response_2025.pdf,p. 32,,,
+bus,084,N. BERGEN-JERSEY,2021,filled,0.138,0.138,NJT_response_2025.pdf,p. 32,,,
+bus,085,MILL CREEK-HARMO,2021,filled,0.143,0.143,NJT_response_2025.pdf,p. 32,,,
+bus,086,UNION CITY-JERSE,2021,filled,0.074,0.074,NJT_response_2025.pdf,p. 32,,,
+bus,087,JERSEY CITY-HOBO,2021,filled,0.136,0.136,NJT_response_2025.pdf,p. 32,,,
+bus,089,NORTH BERGEN-HOB,2021,filled,0.124,0.124,NJT_response_2025.pdf,p. 32,,,
+bus,090,GROVE STREET CRO,2021,filled,0.141,0.141,NJT_response_2025.pdf,p. 32,,,
+bus,092,ORANGE CROSSTOWN,2021,filled,0.14,0.14,NJT_response_2025.pdf,p. 32,,,
+bus,094,STUYVESANT CROSS,2021,filled,0.185,0.185,NJT_response_2025.pdf,p. 32,,,
+bus,096,18TH STREET CROS,2021,filled,0.053,0.053,NJT_response_2025.pdf,p. 32,,,
+bus,097,EAST ORANGE-MONT,2021,filled,0.036,0.036,NJT_response_2025.pdf,p. 32,,,
+bus,099,CLIFTON AVENUE C,2021,filled,0.107,0.107,NJT_response_2025.pdf,p. 32,,,
+bus,101,WEST ORANGE-NEW,2021,filled,0.0,0,NJT_response_2025.pdf,p. 32,,,
+bus,102,BLOOMFIELD-NEW Y,2021,filled,0.0,0,NJT_response_2025.pdf,p. 32,,,
+bus,105,WEST CALDWELL-NE,2021,filled,0.0,0,NJT_response_2025.pdf,p. 32,,,
+bus,107,IRVINGTON-NEW YO,2021,filled,0.292,0.292,NJT_response_2025.pdf,p. 32,,,
+bus,108,NEWARK-NEW YORK,2021,filled,0.208,0.208,NJT_response_2025.pdf,p. 32,,,
+bus,109,NORTH NEWARK-KEA,2021,filled,0.0,0,NJT_response_2025.pdf,p. 32,,,
+bus,111,NEW YORK-IKEA-JE,2021,filled,0.217,0.217,NJT_response_2025.pdf,p. 32,,,
+bus,112,CLARK-NEW YORK,2021,filled,0.219,0.219,NJT_response_2025.pdf,p. 32,,,
+bus,113,DUNELLEN-NEW YOR,2021,filled,0.123,0.123,NJT_response_2025.pdf,p. 32,,,
+bus,114,BRIDGEWATER-NEW,2021,filled,0.178,0.178,NJT_response_2025.pdf,p. 32,,,
+bus,115,RAHWAY-NEW YORK,2021,filled,0.199,0.199,NJT_response_2025.pdf,p. 32,,,
+bus,116,PERTH AMBOY-NEW,2021,filled,0.219,0.219,NJT_response_2025.pdf,p. 32,,,
+bus,117,SOMERVILLE-NEW Y,2021,filled,0.097,0.097,NJT_response_2025.pdf,p. 32,,,
+bus,120,BAYONNE-NEW YORK,2021,filled,0.044,0.044,NJT_response_2025.pdf,p. 32,,,
+bus,121,NORTH BERGEN-NEW,2021,filled,0.136,0.136,NJT_response_2025.pdf,p. 32,,,
+bus,122,SECAUCUS-NEW YOR,2021,filled,0.104,0.104,NJT_response_2025.pdf,p. 32,,,
+bus,123,JERSEY CITY-UNIO,2021,filled,0.213,0.213,NJT_response_2025.pdf,p. 32,,,
+bus,124,SECAUCUS-NEW YOR,2021,filled,0.167,0.167,NJT_response_2025.pdf,p. 32,,,
+bus,125,JERSEY CITY-JSQ-,2021,filled,0.253,0.253,NJT_response_2025.pdf,p. 32,,,
+bus,126,HOBOKEN-NEW YORK,2021,filled,0.123,0.123,NJT_response_2025.pdf,p. 32,,,
+bus,127,RIDGEFIELD-UNION,2021,filled,0.202,0.202,NJT_response_2025.pdf,p. 32,,,
+bus,128,N. BERGEN-BLVD E,2021,filled,0.213,0.213,NJT_response_2025.pdf,p. 32,,,
+bus,129,SECAUCUS-UNION C,2021,filled,0.138,0.138,NJT_response_2025.pdf,p. 32,,,
+bus,130,LAKEWOOD-NY-UNIO,2021,filled,0.222,0.222,NJT_response_2025.pdf,p. 32,,,
+bus,131,FREEHOLD-SAYREVI,2021,filled,0.177,0.177,NJT_response_2025.pdf,p. 32,,,
+bus,132,LAKEWOOD-NY-GORD,2021,filled,0.234,0.234,NJT_response_2025.pdf,p. 32,,,
+bus,133,OLD BRIDGE-ABERD,2021,filled,0.121,0.121,NJT_response_2025.pdf,p. 32,,,
+bus,135,FREEHOLD-MATAWAN,2021,filled,0.113,0.113,NJT_response_2025.pdf,p. 32,,,
+bus,136,LAKEWOOD-NY FREE,2021,filled,0.195,0.195,NJT_response_2025.pdf,p. 32,,,
+bus,137,TOMS RIVER-NEW Y,2021,filled,0.271,0.271,NJT_response_2025.pdf,p. 32,,,
+bus,138,OLD BRIDGE-EAST,2021,filled,0.142,0.142,NJT_response_2025.pdf,p. 32,,,
+bus,139,LAKEWOOD-OLD BRI,2021,filled,0.322,0.322,NJT_response_2025.pdf,p. 32,,,
+bus,144,ELMWOOD PARK-HAC,2021,filled,0.158,0.158,NJT_response_2025.pdf,p. 32,,,
+bus,145,FAIR LAWN-NEW YO,2021,filled,0.101,0.101,NJT_response_2025.pdf,p. 32,,,
+bus,148,MIDLAND PARK-YOR,2021,filled,0.059,0.059,NJT_response_2025.pdf,p. 32,,,
+bus,151,PATERSON-NEW YOR,2021,filled,0.231,0.231,NJT_response_2025.pdf,p. 32,,,
+bus,153,FAIRVIEW-FORT LE,2021,filled,0.032,0.032,NJT_response_2025.pdf,p. 32,,,
+bus,154,FORT LEE-PALISAD,2021,filled,0.176,0.176,NJT_response_2025.pdf,p. 32,,,
+bus,155,BOGOTA-RIDGEFILE,2021,filled,0.128,0.128,NJT_response_2025.pdf,p. 32,,,
+bus,156,ENGELWOOD CLIFFS,2021,filled,0.19,0.19,NJT_response_2025.pdf,p. 32,,,
+bus,157,TEANECK-RIDGEFIE,2021,filled,0.101,0.101,NJT_response_2025.pdf,p. 32,,,
+bus,158,FORT LEE-EDGEWAT,2021,filled,0.148,0.148,NJT_response_2025.pdf,p. 32,,,
+bus,159,FORT LEE-NEW YOR,2021,filled,0.214,0.214,NJT_response_2025.pdf,p. 32,,,
+bus,160,ELMWOOD PARK-WAL,2021,filled,0.193,0.193,NJT_response_2025.pdf,p. 32,,,
+bus,161,PATERSON-PASSAIC,2021,filled,0.281,0.281,NJT_response_2025.pdf,p. 32,,,
+bus,162,MAYWOOD-NEW YORK,2021,filled,0.109,0.109,NJT_response_2025.pdf,p. 32,,,
+bus,163,(364) RIDGEWOOD-,2021,filled,0.134,0.134,NJT_response_2025.pdf,p. 33,,,
+bus,164,MIDLAND PARK-FAI,2021,filled,0.127,0.127,NJT_response_2025.pdf,p. 33,,,
+bus,165,WESTWOOD-NEW YOR,2021,filled,0.183,0.183,NJT_response_2025.pdf,p. 33,,,
+bus,166,CRESSKILL-BERGEN,2021,filled,0.193,0.193,NJT_response_2025.pdf,p. 33,,,
+bus,167,HARRINGTON PARK-,2021,filled,0.169,0.169,NJT_response_2025.pdf,p. 33,,,
+bus,168,PARAMUS-NEW YORK,2021,filled,0.141,0.141,NJT_response_2025.pdf,p. 33,,,
+bus,171,PATERSON-NEW YOR,2021,filled,0.258,0.258,NJT_response_2025.pdf,p. 33,,,
+bus,175,RIDGEWOOD-NEW YO,2021,filled,0.153,0.153,NJT_response_2025.pdf,p. 33,,,
+bus,177,HARRINGTON PARK-,2021,filled,0.173,0.173,NJT_response_2025.pdf,p. 33,,,
+bus,178,HACKENSACK-ENGLE,2021,filled,0.195,0.195,NJT_response_2025.pdf,p. 33,,,
+bus,181,HOBOKEN-NEW YORK,2021,filled,0.317,0.317,NJT_response_2025.pdf,p. 33,,,
+bus,182,HACKENSACK-NEW Y,2021,filled,0.223,0.223,NJT_response_2025.pdf,p. 33,,,
+bus,186,DUMONT-NEW YORK,2021,filled,0.242,0.242,NJT_response_2025.pdf,p. 33,,,
+bus,188,RIVER ROAD-NEW Y,2021,filled,0.27,0.27,NJT_response_2025.pdf,p. 33,,,
+bus,190,PATERSON-SECAUCU,2021,filled,0.226,0.226,NJT_response_2025.pdf,p. 33,,,
+bus,191,WILLOWBROOK-MONT,2021,filled,0.174,0.174,NJT_response_2025.pdf,p. 33,,,
+bus,192,CLIFTON-NEW YORK,2021,filled,0.19,0.19,NJT_response_2025.pdf,p. 33,,,
+bus,193,WILLOWBROOK-NEW,2021,filled,0.209,0.209,NJT_response_2025.pdf,p. 33,,,
+bus,194,STOCKHOLM-WEST M,2021,filled,0.162,0.162,NJT_response_2025.pdf,p. 33,,,
+bus,195,WILLOWBBROOK-CED,2021,filled,0.123,0.123,NJT_response_2025.pdf,p. 33,,,
+bus,196,WARWICK-RINGWOOD,2021,filled,0.413,0.413,NJT_response_2025.pdf,p. 33,,,
+bus,197,WARWICK-WAYNE-NE,2021,filled,0.171,0.171,NJT_response_2025.pdf,p. 33,,,
+bus,198,WAYNE-WILLIAM PA,2021,filled,0.188,0.188,NJT_response_2025.pdf,p. 33,,,
+bus,199,CLIFTON-LYNDHURS,2021,filled,0.167,0.167,NJT_response_2025.pdf,p. 33,,,
+bus,250,GO25 (250) IRVINGTON,2021,filled,0.054,0.054,NJT_response_2025.pdf,p. 33,,,
+bus,258,GO28 (258) NEWARK AI,2021,filled,0.097,0.097,NJT_response_2025.pdf,p. 33,,,
+bus,308,(SEASONAL) GREAT,2021,filled,1.626,1.626,NJT_response_2025.pdf,p. 33,,,
+bus,313,CAPE MAY- WILDWO,2021,filled,0.099,0.099,NJT_response_2025.pdf,p. 33,,,
+bus,315,CAPE MAY- WILDWO,2021,filled,0.154,0.154,NJT_response_2025.pdf,p. 33,,,
+bus,316,(SEASONAL) CAPE,2021,filled,0.29,0.29,NJT_response_2025.pdf,p. 33,,,
+bus,317,ASBURY PARK-FORT,2021,filled,0.106,0.106,NJT_response_2025.pdf,p. 33,,,
+bus,319,NEW YORK-ATLANTI,2021,filled,1.076,1.076,NJT_response_2025.pdf,p. 33,,,
+bus,320,MILL CREEK-N. BE,2021,filled,0.257,0.257,NJT_response_2025.pdf,p. 33,,,
+bus,321,VINCE LOMBARDI P,2021,filled,0.106,0.106,NJT_response_2025.pdf,p. 33,,,
+bus,324,WAYNE RT.23 TRAN,2021,filled,0.12,0.12,NJT_response_2025.pdf,p. 33,,,
+bus,329,HARMON COVE-SECA,2021,filled,0.014,0.014,NJT_response_2025.pdf,p. 33,,,
+bus,346,PRINCETON DINKY,2021,filled,0.044,0.044,NJT_response_2025.pdf,p. 33,,,
+bus,353,(SEASONAL) MEADO,2021,filled,0.0,0,NJT_response_2025.pdf,p. 33,,,
+bus,355,AMERICAN DREAM-N,2021,filled,0.015,0.015,NJT_response_2025.pdf,p. 33,,,
+bus,361,NEWARK EXPRESS,2021,filled,0.049,0.049,NJT_response_2025.pdf,p. 33,,,
+bus,375,SPRINGFIELD AVE,2021,filled,0.05,0.05,NJT_response_2025.pdf,p. 33,,,
+bus,378,NEWARK-SECAUCUS,2021,filled,0.159,0.159,NJT_response_2025.pdf,p. 33,,,
+bus,400,SICKLERVILLE-PHI,2021,filled,0.114,0.114,NJT_response_2025.pdf,p. 33,,,
+bus,401,SALEM-PHILADELPI,2021,filled,0.102,0.102,NJT_response_2025.pdf,p. 33,,,
+bus,402,PENNSVILLE-PHILA,2021,filled,0.109,0.109,NJT_response_2025.pdf,p. 33,,,
+bus,403,CAMDEN--LINDENWO,2021,filled,0.098,0.098,NJT_response_2025.pdf,p. 33,,,
+bus,404,CHERRY HILL MALL,2021,filled,0.099,0.099,NJT_response_2025.pdf,p. 33,,,
+bus,405,CAMDEN-MARCANTVI,2021,filled,0.091,0.091,NJT_response_2025.pdf,p. 33,,,
+bus,406,BERLIN-MARLTON-P,2021,filled,0.085,0.085,NJT_response_2025.pdf,p. 33,,,
+bus,407,CAMDEN-MARCANTVI,2021,filled,0.077,0.077,NJT_response_2025.pdf,p. 33,,,
+bus,408,MILLVILLE-PHILAD,2021,filled,0.088,0.088,NJT_response_2025.pdf,p. 33,,,
+bus,409,TRENTON-WILLINGB,2021,filled,0.075,0.075,NJT_response_2025.pdf,p. 33,,,
+bus,410,BRIDGETON-PHILAD,2021,filled,0.096,0.096,NJT_response_2025.pdf,p. 33,,,
+bus,412,SEWELL-GLASSBORO,2021,filled,0.081,0.081,NJT_response_2025.pdf,p. 33,,,
+bus,413,CAMDEN-MOUNT HOL,2021,filled,0.104,0.104,NJT_response_2025.pdf,p. 33,,,
+bus,414,PHILADELPHI-MOOR,2021,filled,0.016,0.016,NJT_response_2025.pdf,p. 33,,,
+bus,417,MT. HOLLY-WILLIN,2021,filled,0.009,0.009,NJT_response_2025.pdf,p. 33,,,
+bus,418,TRENTON EXPRESS,2021,filled,0.008,0.008,NJT_response_2025.pdf,p. 33,,,
+bus,419,CAMDEN-RT.73/PEN,2021,filled,0.041,0.041,NJT_response_2025.pdf,p. 33,,,
+bus,450,CHERRY HILL MALL,2021,filled,0.083,0.083,NJT_response_2025.pdf,p. 33,,,
+bus,451,CAMDEN-VOORHEES,2021,filled,0.035,0.035,NJT_response_2025.pdf,p. 33,,,
+bus,452,CAMDEN-36TH ST.,2021,filled,0.053,0.053,NJT_response_2025.pdf,p. 33,,,
+bus,453,FERRY AVENUE PAT,2021,filled,0.041,0.041,NJT_response_2025.pdf,p. 33,,,
+bus,455,CHERRY HILL MALL,2021,filled,0.058,0.058,NJT_response_2025.pdf,p. 33,,,
+bus,457,MOORESTOWN MALL-,2021,filled,0.054,0.054,NJT_response_2025.pdf,p. 33,,,
+bus,459,VOORHEES TOWN CE,2021,filled,0.05,0.05,NJT_response_2025.pdf,p. 33,,,
+bus,501,ATLANTIC CITY-BR,2021,filled,0.075,0.075,NJT_response_2025.pdf,p. 33,,,
+bus,502,ATLANTIC CITY-HA,2021,filled,0.166,0.166,NJT_response_2025.pdf,p. 33,,,
+bus,504,ATLANTIC CITY-VE,2021,filled,0.059,0.059,NJT_response_2025.pdf,p. 33,,,
+bus,505,ATLANTIC CITY-MA,2021,filled,0.103,0.103,NJT_response_2025.pdf,p. 33,,,
+bus,507,ATLANTIC CITY-OC,2021,filled,0.185,0.185,NJT_response_2025.pdf,p. 33,,,
+bus,508,ATLANTIC CITY-RI,2021,filled,0.137,0.137,NJT_response_2025.pdf,p. 33,,,
+bus,509,ATLANTIC CITY-SO,2021,filled,0.178,0.178,NJT_response_2025.pdf,p. 33,,,
+bus,510,CAPE MAY-WILDWOO,2021,filled,0.127,0.127,NJT_response_2025.pdf,p. 33,,,
+bus,551,PHILADELPHIA-ATL,2021,filled,0.386,0.386,NJT_response_2025.pdf,p. 33,,,
+bus,552,CAPE MAY-ATLANTI,2021,filled,0.122,0.122,NJT_response_2025.pdf,p. 33,,,
+bus,553,UPPER DEERFIELD-,2021,filled,0.129,0.129,NJT_response_2025.pdf,p. 33,,,
+bus,554,LINDENWOLD-PATCO,2021,filled,0.15,0.15,NJT_response_2025.pdf,p. 33,,,
+bus,555,AVANDALE-30TH ST,2021,filled,0.057,0.057,NJT_response_2025.pdf,p. 33,,,
+bus,559,LAKEWOOD-ATLANTI,2021,filled,0.156,0.156,NJT_response_2025.pdf,p. 33,,,
+bus,600,TRENTON-PLAINSBO,2021,filled,0.039,0.039,NJT_response_2025.pdf,p. 33,,,
+bus,601,COLLEGE OF NJ-TR,2021,filled,0.104,0.104,NJT_response_2025.pdf,p. 33,,,
+bus,603,MERCER MALL-HAMI,2021,filled,0.085,0.085,NJT_response_2025.pdf,p. 33,,,
+bus,605,MONTGOMERY-PRINC,2021,filled,0.033,0.033,NJT_response_2025.pdf,p. 33,,,
+bus,606,PRINCETON-MERCER,2021,filled,0.093,0.093,NJT_response_2025.pdf,p. 33,,,
+bus,607,EWING-TRENTON-IN,2021,filled,0.058,0.058,NJT_response_2025.pdf,p. 33,,,
+bus,608,HAMILTON-WEST TR,2021,filled,0.076,0.076,NJT_response_2025.pdf,p. 33,,,
+bus,609,EWING-QUAKER BRI,2021,filled,0.093,0.093,NJT_response_2025.pdf,p. 33,,,
+bus,610,TRENTON SEASONAL,2021,filled,0.021,0.021,NJT_response_2025.pdf,p. 33,,,
+bus,611,TRENTON-RIVER VI,2021,filled,0.0,0,NJT_response_2025.pdf,p. 33,,,
+bus,612,LAWRENCE-W. WIND,2021,filled,0.004,0.004,NJT_response_2025.pdf,p. 33,,,
+bus,613,MERCER MALL-YARD,2021,filled,0.125,0.125,NJT_response_2025.pdf,p. 33,,,
+bus,619,EWING-MERCER COU,2021,filled,0.059,0.059,NJT_response_2025.pdf,p. 33,,,
+bus,624,PENNINGTON-EAST,2021,filled,0.037,0.037,NJT_response_2025.pdf,p. 33,,,
+bus,703,HALEDON-PATERSON,2021,filled,0.142,0.142,NJT_response_2025.pdf,p. 33,,,
+bus,704,(365&397)PATERSO,2021,filled,0.143,0.143,NJT_response_2025.pdf,p. 33,,,
+bus,712,(366) HACKENSACK,2021,filled,0.173,0.173,NJT_response_2025.pdf,p. 33,,,
+bus,770,PATERSON-HACKENS,2021,filled,0.153,0.153,NJT_response_2025.pdf,p. 33,,,
+bus,871,MORRISTOWN-BOONT,2021,filled,0.048,0.048,NJT_response_2025.pdf,p. 34,,,
+bus,872,MORRISTOWN-RT. 1,2021,filled,0.028,0.028,NJT_response_2025.pdf,p. 34,,,
+bus,873,GREYSTONE-MORRIS,2021,filled,0.042,0.042,NJT_response_2025.pdf,p. 34,,,
+bus,874,MORRISTOWN-WILLO,2021,filled,0.067,0.067,NJT_response_2025.pdf,p. 34,,,
+bus,875,ROCKAWAY-DOVER-R,2021,filled,0.033,0.033,NJT_response_2025.pdf,p. 34,,,
+bus,878,MORRIS-FLORPARK-,2021,filled,0.033,0.033,NJT_response_2025.pdf,p. 34,,,
+bus,880,MORROS-DOVER-ROC,2021,filled,0.103,0.103,NJT_response_2025.pdf,p. 34,,,
+light_rail,HBLR,Hudson-Bergen Light Rail,2021,filled,0.09,0.09,NJT_response_2025.pdf,p. 32,,,
+light_rail,NLR,Newark Light Rail,2021,filled,0.127,0.127,NJT_response_2025.pdf,p. 32,,,
+light_rail,RIVER,Southern Light Rail (River LINE),2021,filled,0.03,0.03,NJT_response_2025.pdf,p. 32,,,
+rail,11000,Northeast Corridor,2021,filled,0.376,0.376,NJT_response_2025.pdf,p. 32,,,
+rail,13000,North Jersey Coast Line,2021,filled,0.337,0.337,NJT_response_2025.pdf,p. 32,,,
+rail,15000,Raritan Valley,2021,filled,0.167,0.167,NJT_response_2025.pdf,p. 32,,,
+rail,17500,Pascack Valley,2021,filled,0.253,0.253,NJT_response_2025.pdf,p. 32,,,
+rail,17510/20,Main / Bergen County,2021,filled,0.398,0.398,NJT_response_2025.pdf,p. 32,,,
+rail,18000,Atlantic City,2021,filled,0.166,0.166,NJT_response_2025.pdf,p. 32,,,
+rail,MNE-ALL,Morris & Essex with Gladstone,2021,filled,0.229,0.229,NJT_response_2025.pdf,p. 32,,,
+rail,MOBO-ALL,Montclair-Boonton (both terminals),2021,filled,0.202,0.202,NJT_response_2025.pdf,p. 32,,,
+bus,001,NEWARK,2022,filled,0.216,0.216,NJT_response_2026.pdf,p. 35,,,
+bus,005,KINNEY,2022,filled,0.108,0.108,NJT_response_2026.pdf,p. 35,,,
+bus,006,OCEAN AVE-JOURNA,2022,filled,0.096,0.096,NJT_response_2026.pdf,p. 35,,,
+bus,008,BERGEN AVENUE,2022,filled,0.0,0,NJT_response_2026.pdf,p. 35,,,
+bus,009,MONTGOMERY ST -,2022,filled,0.0,0,NJT_response_2026.pdf,p. 35,,,
+bus,011,NEWARK-WILLOWBRO,2022,filled,0.16,0.16,NJT_response_2026.pdf,p. 35,,,
+bus,013,BROAD STREET-CLI,2022,filled,0.212,0.212,NJT_response_2026.pdf,p. 35,,,
+bus,014,DUNCAN - MALLORY,2022,filled,0.0,0,NJT_response_2026.pdf,p. 35,,,
+bus,021,MAIN STREET,2022,filled,0.225,0.225,NJT_response_2026.pdf,p. 35,,,
+bus,024,ELIZABETH PORT-D,2022,filled,0.0,0,NJT_response_2026.pdf,p. 35,,,
+bus,025,SPRINGFIELD AVEN,2022,filled,0.228,0.228,NJT_response_2026.pdf,p. 35,,,
+bus,026,IRVINGTON-ELIZAB,2022,filled,0.164,0.164,NJT_response_2026.pdf,p. 35,,,
+bus,027,MOUNT PROSPECT,2022,filled,0.181,0.181,NJT_response_2026.pdf,p. 35,,,
+bus,028,NEWARK- MONTCLAI,2022,filled,0.138,0.138,NJT_response_2026.pdf,p. 35,,,
+bus,029,BLOOMFIELD AVENU,2022,filled,0.199,0.199,NJT_response_2026.pdf,p. 35,,,
+bus,030,N. ARLINGTON-KEA,2022,filled,0.13,0.13,NJT_response_2026.pdf,p. 35,,,
+bus,031,SOUTH ORANGE AVE,2022,filled,0.0,0,NJT_response_2026.pdf,p. 35,,,
+bus,034,(372) MARKET STR,2022,filled,0.186,0.186,NJT_response_2026.pdf,p. 35,,,
+bus,037,LYONS AVENUE,2022,filled,0.173,0.173,NJT_response_2026.pdf,p. 35,,,
+bus,039,IRVINGTON-NEWARK,2022,filled,0.234,0.234,NJT_response_2026.pdf,p. 35,,,
+bus,040,KEARNY-JERSEY GA,2022,filled,0.145,0.145,NJT_response_2026.pdf,p. 35,,,
+bus,041,PARK AVENUE,2022,filled,0.236,0.236,NJT_response_2026.pdf,p. 35,,,
+bus,044,TREMONT AVE-CENT,2022,filled,0.0,0,NJT_response_2026.pdf,p. 35,,,
+bus,048,ELIZABETH-WOODBR,2022,filled,0.132,0.132,NJT_response_2026.pdf,p. 35,,,
+bus,052,MORRIS AVENUE,2022,filled,0.129,0.129,NJT_response_2026.pdf,p. 35,,,
+bus,056,ELIZABETH-WNFIEL,2022,filled,0.081,0.081,NJT_response_2026.pdf,p. 35,,,
+bus,057,TREMLEY,2022,filled,0.135,0.135,NJT_response_2026.pdf,p. 35,,,
+bus,058,ELIZABETH-KENILW,2022,filled,0.163,0.163,NJT_response_2026.pdf,p. 35,,,
+bus,059,PLAINFIELD-NEWAR,2022,filled,0.223,0.223,NJT_response_2026.pdf,p. 35,,,
+bus,062,NEWARK-NEWARK AI,2022,filled,0.206,0.206,NJT_response_2026.pdf,p. 35,,,
+bus,063,LAKEWOOD-JERSEY,2022,filled,0.085,0.085,NJT_response_2026.pdf,p. 35,,,
+bus,064,LAKEWOOD-JERSEY,2022,filled,0.123,0.123,NJT_response_2026.pdf,p. 35,,,
+bus,065,NEWARK-SOMERVILL,2022,filled,0.098,0.098,NJT_response_2026.pdf,p. 35,,,
+bus,066,NEWARK-MOUNTAINS,2022,filled,0.105,0.105,NJT_response_2026.pdf,p. 35,,,
+bus,067,TOMS RIVER-LAKEW,2022,filled,0.116,0.116,NJT_response_2026.pdf,p. 35,,,
+bus,068,OLD BRIDGE-E. BR,2022,filled,0.073,0.073,NJT_response_2026.pdf,p. 35,,,
+bus,070,NEWARK-LIVINGSTO,2022,filled,0.181,0.181,NJT_response_2026.pdf,p. 35,,,
+bus,071,NEWARK-WEST CALD,2022,filled,0.125,0.125,NJT_response_2026.pdf,p. 35,,,
+bus,072,PATERSON-BLOOMFI,2022,filled,0.227,0.227,NJT_response_2026.pdf,p. 35,,,
+bus,073,NEWARK-ORANGE-LI,2022,filled,0.16,0.16,NJT_response_2026.pdf,p. 35,,,
+bus,074,PATERSON-NUTLEY-,2022,filled,0.198,0.198,NJT_response_2026.pdf,p. 35,,,
+bus,076,NEWARK-HACKENSAC,2022,filled,0.172,0.172,NJT_response_2026.pdf,p. 35,,,
+bus,078,NEWARK-SECAUCUS,2022,filled,0.083,0.083,NJT_response_2026.pdf,p. 35,,,
+bus,079,NEWARK-PARSIPPAN,2022,filled,0.072,0.072,NJT_response_2026.pdf,p. 35,,,
+bus,080,GREENVILLE-JSQ-E,2022,filled,0.161,0.161,NJT_response_2026.pdf,p. 35,,,
+bus,081,BAYONNE-JERSEY C,2022,filled,0.16,0.16,NJT_response_2026.pdf,p. 35,,,
+bus,082,UNION CITY-JERSE,2022,filled,0.147,0.147,NJT_response_2026.pdf,p. 35,,,
+bus,083,HACKENSACK-JERSE,2022,filled,0.198,0.198,NJT_response_2026.pdf,p. 35,,,
+bus,084,N. BERGEN-JERSEY,2022,filled,0.183,0.183,NJT_response_2026.pdf,p. 35,,,
+bus,085,MILL CREEK-HARMO,2022,filled,0.207,0.207,NJT_response_2026.pdf,p. 35,,,
+bus,086,UNION CITY-JERSE,2022,filled,0.102,0.102,NJT_response_2026.pdf,p. 35,,,
+bus,087,JERSEY CITY-HOBO,2022,filled,0.177,0.177,NJT_response_2026.pdf,p. 35,,,
+bus,089,NORTH BERGEN-HOB,2022,filled,0.172,0.172,NJT_response_2026.pdf,p. 35,,,
+bus,090,GROVE STREET CRO,2022,filled,0.153,0.153,NJT_response_2026.pdf,p. 35,,,
+bus,092,ORANGE CROSSTOWN,2022,filled,0.177,0.177,NJT_response_2026.pdf,p. 35,,,
+bus,094,STUYVESANT CROSS,2022,filled,0.232,0.232,NJT_response_2026.pdf,p. 35,,,
+bus,096,18TH STREET CROS,2022,filled,0.1,0.1,NJT_response_2026.pdf,p. 35,,,
+bus,097,EAST ORANGE-MONT,2022,filled,0.048,0.048,NJT_response_2026.pdf,p. 35,,,
+bus,099,CLIFTON AVENUE C,2022,filled,0.148,0.148,NJT_response_2026.pdf,p. 35,,,
+bus,101,WEST ORANGE-NEW,2022,filled,0.0,0,NJT_response_2026.pdf,p. 35,,,
+bus,102,BLOOMFIELD-NEW Y,2022,filled,0.0,0,NJT_response_2026.pdf,p. 35,,,
+bus,105,WEST CALDWELL-NE,2022,filled,0.0,0,NJT_response_2026.pdf,p. 35,,,
+bus,107,IRVINGTON-NEW YO,2022,filled,0.386,0.386,NJT_response_2026.pdf,p. 35,,,
+bus,108,NEWARK-NEW YORK,2022,filled,0.311,0.311,NJT_response_2026.pdf,p. 35,,,
+bus,109,NORTH NEWARK-KEA,2022,filled,0.0,0,NJT_response_2026.pdf,p. 35,,,
+bus,111,NEW YORK-IKEA-JE,2022,filled,0.78,0.78,NJT_response_2026.pdf,p. 35,,,
+bus,112,CLARK-NEW YORK,2022,filled,0.345,0.345,NJT_response_2026.pdf,p. 35,,,
+bus,113,DUNELLEN-NEW YOR,2022,filled,0.255,0.255,NJT_response_2026.pdf,p. 35,,,
+bus,114,BRIDGEWATER-NEW,2022,filled,0.308,0.308,NJT_response_2026.pdf,p. 35,,,
+bus,115,RAHWAY-NEW YORK,2022,filled,0.361,0.361,NJT_response_2026.pdf,p. 35,,,
+bus,116,PERTH AMBOY-NEW,2022,filled,0.301,0.301,NJT_response_2026.pdf,p. 35,,,
+bus,117,SOMERVILLE-NEW Y,2022,filled,0.173,0.173,NJT_response_2026.pdf,p. 35,,,
+bus,120,BAYONNE-NEW YORK,2022,filled,0.091,0.091,NJT_response_2026.pdf,p. 35,,,
+bus,121,NORTH BERGEN-NEW,2022,filled,0.228,0.228,NJT_response_2026.pdf,p. 35,,,
+bus,122,SECAUCUS-NEW YOR,2022,filled,0.247,0.247,NJT_response_2026.pdf,p. 35,,,
+bus,123,JERSEY CITY-UNIO,2022,filled,0.329,0.329,NJT_response_2026.pdf,p. 35,,,
+bus,124,SECAUCUS-NEW YOR,2022,filled,0.191,0.191,NJT_response_2026.pdf,p. 35,,,
+bus,125,JERSEY CITY-JSQ-,2022,filled,0.406,0.406,NJT_response_2026.pdf,p. 35,,,
+bus,126,HOBOKEN-NEW YORK,2022,filled,0.314,0.314,NJT_response_2026.pdf,p. 35,,,
+bus,127,RIDGEFIELD-UNION,2022,filled,0.277,0.277,NJT_response_2026.pdf,p. 35,,,
+bus,128,N. BERGEN-BLVD E,2022,filled,0.306,0.306,NJT_response_2026.pdf,p. 35,,,
+bus,129,SECAUCUS-UNION C,2022,filled,0.218,0.218,NJT_response_2026.pdf,p. 35,,,
+bus,130,LAKEWOOD-NY-UNIO,2022,filled,0.386,0.386,NJT_response_2026.pdf,p. 35,,,
+bus,131,FREEHOLD-SAYREVI,2022,filled,0.292,0.292,NJT_response_2026.pdf,p. 35,,,
+bus,132,LAKEWOOD-NY-GORD,2022,filled,0.548,0.548,NJT_response_2026.pdf,p. 35,,,
+bus,133,OLD BRIDGE-ABERD,2022,filled,0.183,0.183,NJT_response_2026.pdf,p. 35,,,
+bus,135,FREEHOLD-MATAWAN,2022,filled,0.229,0.229,NJT_response_2026.pdf,p. 35,,,
+bus,136,LAKEWOOD-NY FREE,2022,filled,0.283,0.283,NJT_response_2026.pdf,p. 35,,,
+bus,137,TOMS RIVER-NEW Y,2022,filled,0.35,0.35,NJT_response_2026.pdf,p. 35,,,
+bus,138,OLD BRIDGE-EAST,2022,filled,0.328,0.328,NJT_response_2026.pdf,p. 35,,,
+bus,139,LAKEWOOD-OLD BRI,2022,filled,0.473,0.473,NJT_response_2026.pdf,p. 35,,,
+bus,144,ELMWOOD PARK-HAC,2022,filled,0.256,0.256,NJT_response_2026.pdf,p. 35,,,
+bus,145,FAIR LAWN-NEW YO,2022,filled,0.255,0.255,NJT_response_2026.pdf,p. 35,,,
+bus,148,MIDLAND PARK-YOR,2022,filled,0.16,0.16,NJT_response_2026.pdf,p. 35,,,
+bus,151,PATERSON-NEW YOR,2022,filled,0.243,0.243,NJT_response_2026.pdf,p. 35,,,
+bus,153,FAIRVIEW-FORT LE,2022,filled,0.102,0.102,NJT_response_2026.pdf,p. 35,,,
+bus,154,FORT LEE-PALISAD,2022,filled,0.256,0.256,NJT_response_2026.pdf,p. 35,,,
+bus,155,BOGOTA-RIDGEFILE,2022,filled,0.226,0.226,NJT_response_2026.pdf,p. 35,,,
+bus,156,ENGELWOOD CLIFFS,2022,filled,0.3,0.3,NJT_response_2026.pdf,p. 35,,,
+bus,157,TEANECK-RIDGEFIE,2022,filled,0.142,0.142,NJT_response_2026.pdf,p. 35,,,
+bus,158,FORT LEE-EDGEWAT,2022,filled,0.293,0.293,NJT_response_2026.pdf,p. 35,,,
+bus,159,FORT LEE-NEW YOR,2022,filled,0.304,0.304,NJT_response_2026.pdf,p. 35,,,
+bus,160,ELMWOOD PARK-WAL,2022,filled,0.258,0.258,NJT_response_2026.pdf,p. 35,,,
+bus,161,PATERSON-PASSAIC,2022,filled,0.37,0.37,NJT_response_2026.pdf,p. 35,,,
+bus,162,MAYWOOD-NEW YORK,2022,filled,0.237,0.237,NJT_response_2026.pdf,p. 35,,,
+bus,163,(364) RIDGEWOOD-,2022,filled,0.222,0.222,NJT_response_2026.pdf,p. 35,,,
+bus,164,MIDLAND PARK-FAI,2022,filled,0.236,0.236,NJT_response_2026.pdf,p. 35,,,
+bus,165,WESTWOOD-NEW YOR,2022,filled,0.272,0.272,NJT_response_2026.pdf,p. 35,,,
+bus,166,CRESSKILL-BERGEN,2022,filled,0.292,0.292,NJT_response_2026.pdf,p. 35,,,
+bus,167,HARRINGTON PARK-,2022,filled,0.3,0.3,NJT_response_2026.pdf,p. 35,,,
+bus,168,PARAMUS-NEW YORK,2022,filled,0.224,0.224,NJT_response_2026.pdf,p. 35,,,
+bus,171,PATERSON-NEW YOR,2022,filled,0.323,0.323,NJT_response_2026.pdf,p. 35,,,
+bus,175,RIDGEWOOD-NEW YO,2022,filled,0.214,0.214,NJT_response_2026.pdf,p. 35,,,
+bus,177,HARRINGTON PARK-,2022,filled,0.325,0.325,NJT_response_2026.pdf,p. 36,,,
+bus,178,HACKENSACK-ENGLE,2022,filled,0.245,0.245,NJT_response_2026.pdf,p. 36,,,
+bus,181,HOBOKEN-NEW YORK,2022,filled,0.372,0.372,NJT_response_2026.pdf,p. 36,,,
+bus,182,HACKENSACK-NEW Y,2022,filled,0.305,0.305,NJT_response_2026.pdf,p. 36,,,
+bus,186,DUMONT-NEW YORK,2022,filled,0.319,0.319,NJT_response_2026.pdf,p. 36,,,
+bus,188,RIVER ROAD-NEW Y,2022,filled,0.307,0.307,NJT_response_2026.pdf,p. 36,,,
+bus,190,PATERSON-SECAUCU,2022,filled,0.316,0.316,NJT_response_2026.pdf,p. 36,,,
+bus,191,WILLOWBROOK-MONT,2022,filled,0.32,0.32,NJT_response_2026.pdf,p. 36,,,
+bus,192,CLIFTON-NEW YORK,2022,filled,0.294,0.294,NJT_response_2026.pdf,p. 36,,,
+bus,193,WILLOWBROOK-NEW,2022,filled,0.466,0.466,NJT_response_2026.pdf,p. 36,,,
+bus,194,STOCKHOLM-WEST M,2022,filled,0.307,0.307,NJT_response_2026.pdf,p. 36,,,
+bus,195,WILLOWBBROOK-CED,2022,filled,0.241,0.241,NJT_response_2026.pdf,p. 36,,,
+bus,196,WARWICK-RINGWOOD,2022,filled,0.463,0.463,NJT_response_2026.pdf,p. 36,,,
+bus,197,WARWICK-WAYNE-NE,2022,filled,0.311,0.311,NJT_response_2026.pdf,p. 36,,,
+bus,198,WAYNE-WILLIAM PA,2022,filled,0.439,0.439,NJT_response_2026.pdf,p. 36,,,
+bus,199,CLIFTON-LYNDHURS,2022,filled,0.213,0.213,NJT_response_2026.pdf,p. 36,,,
+bus,250,GO25 (250) IRVINGTON,2022,filled,0.091,0.091,NJT_response_2026.pdf,p. 36,,,
+bus,258,GO28 (258) NEWARK AI,2022,filled,0.154,0.154,NJT_response_2026.pdf,p. 36,,,
+bus,308,(SEASONAL) GREAT,2022,filled,0.639,0.639,NJT_response_2026.pdf,p. 36,,,
+bus,313,CAPE MAY- WILDWO,2022,filled,0.095,0.095,NJT_response_2026.pdf,p. 36,,,
+bus,315,CAPE MAY- WILDWO,2022,filled,0.145,0.145,NJT_response_2026.pdf,p. 36,,,
+bus,316,(SEASONAL) CAPE,2022,filled,0.351,0.351,NJT_response_2026.pdf,p. 36,,,
+bus,317,ASBURY PARK-FORT,2022,filled,0.116,0.116,NJT_response_2026.pdf,p. 36,,,
+bus,319,NEW YORK-ATLANTI,2022,filled,0.997,0.997,NJT_response_2026.pdf,p. 36,,,
+bus,320,MILL CREEK-N. BE,2022,filled,0.608,0.608,NJT_response_2026.pdf,p. 36,,,
+bus,321,VINCE LOMBARDI P,2022,filled,0.261,0.261,NJT_response_2026.pdf,p. 36,,,
+bus,324,WAYNE RT.23 TRAN,2022,filled,0.267,0.267,NJT_response_2026.pdf,p. 36,,,
+bus,329,HARMON COVE-SECA,2022,filled,0.027,0.027,NJT_response_2026.pdf,p. 36,,,
+bus,346,PRINCETON DINKY,2022,filled,0.174,0.174,NJT_response_2026.pdf,p. 36,,,
+bus,353,(SEASONAL) MEADO,2022,filled,0.231,0.231,NJT_response_2026.pdf,p. 36,,,
+bus,355,AMERICAN DREAM-N,2022,filled,0.25,0.25,NJT_response_2026.pdf,p. 36,,,
+bus,361,NEWARK EXPRESS,2022,filled,0.072,0.072,NJT_response_2026.pdf,p. 36,,,
+bus,375,SPRINGFIELD AVE,2022,filled,0.09,0.09,NJT_response_2026.pdf,p. 36,,,
+bus,378,NEWARK-SECAUCUS,2022,filled,0.068,0.068,NJT_response_2026.pdf,p. 36,,,
+bus,400,SICKLERVILLE-PHI,2022,filled,0.119,0.119,NJT_response_2026.pdf,p. 36,,,
+bus,401,SALEM-PHILADELPI,2022,filled,0.086,0.086,NJT_response_2026.pdf,p. 36,,,
+bus,402,PENNSVILLE-PHILA,2022,filled,0.119,0.119,NJT_response_2026.pdf,p. 36,,,
+bus,403,CAMDEN--LINDENWO,2022,filled,0.1,0.1,NJT_response_2026.pdf,p. 36,,,
+bus,404,CHERRY HILL MALL,2022,filled,0.112,0.112,NJT_response_2026.pdf,p. 36,,,
+bus,405,CAMDEN-MARCANTVI,2022,filled,0.113,0.113,NJT_response_2026.pdf,p. 36,,,
+bus,406,BERLIN-MARLTON-P,2022,filled,0.097,0.097,NJT_response_2026.pdf,p. 36,,,
+bus,407,CAMDEN-MARCANTVI,2022,filled,0.082,0.082,NJT_response_2026.pdf,p. 36,,,
+bus,408,MILLVILLE-PHILAD,2022,filled,0.087,0.087,NJT_response_2026.pdf,p. 36,,,
+bus,409,TRENTON-WILLINGB,2022,filled,0.084,0.084,NJT_response_2026.pdf,p. 36,,,
+bus,410,BRIDGETON-PHILAD,2022,filled,0.095,0.095,NJT_response_2026.pdf,p. 36,,,
+bus,412,SEWELL-GLASSBORO,2022,filled,0.078,0.078,NJT_response_2026.pdf,p. 36,,,
+bus,413,CAMDEN-MOUNT HOL,2022,filled,0.116,0.116,NJT_response_2026.pdf,p. 36,,,
+bus,414,PHILADELPHI-MOOR,2022,filled,0.042,0.042,NJT_response_2026.pdf,p. 36,,,
+bus,417,MT. HOLLY-WILLIN,2022,filled,0.024,0.024,NJT_response_2026.pdf,p. 36,,,
+bus,418,TRENTON EXPRESS,2022,filled,0.028,0.028,NJT_response_2026.pdf,p. 36,,,
+bus,419,CAMDEN-RT.73/PEN,2022,filled,0.038,0.038,NJT_response_2026.pdf,p. 36,,,
+bus,450,CHERRY HILL MALL,2022,filled,0.088,0.088,NJT_response_2026.pdf,p. 36,,,
+bus,451,CAMDEN-VOORHEES,2022,filled,0.033,0.033,NJT_response_2026.pdf,p. 36,,,
+bus,452,CAMDEN-36TH ST.,2022,filled,0.057,0.057,NJT_response_2026.pdf,p. 36,,,
+bus,453,FERRY AVENUE PAT,2022,filled,0.053,0.053,NJT_response_2026.pdf,p. 36,,,
+bus,455,CHERRY HILL MALL,2022,filled,0.067,0.067,NJT_response_2026.pdf,p. 36,,,
+bus,457,MOORESTOWN MALL-,2022,filled,0.06,0.06,NJT_response_2026.pdf,p. 36,,,
+bus,459,VOORHEES TOWN CE,2022,filled,0.055,0.055,NJT_response_2026.pdf,p. 36,,,
+bus,501,ATLANTIC CITY-BR,2022,filled,0.08,0.08,NJT_response_2026.pdf,p. 36,,,
+bus,502,ATLANTIC CITY-HA,2022,filled,0.176,0.176,NJT_response_2026.pdf,p. 36,,,
+bus,504,ATLANTIC CITY-VE,2022,filled,0.068,0.068,NJT_response_2026.pdf,p. 36,,,
+bus,505,ATLANTIC CITY-MA,2022,filled,0.1,0.1,NJT_response_2026.pdf,p. 36,,,
+bus,507,ATLANTIC CITY-OC,2022,filled,0.198,0.198,NJT_response_2026.pdf,p. 36,,,
+bus,508,ATLANTIC CITY-RI,2022,filled,0.151,0.151,NJT_response_2026.pdf,p. 36,,,
+bus,509,ATLANTIC CITY-SO,2022,filled,0.189,0.189,NJT_response_2026.pdf,p. 36,,,
+bus,510,CAPE MAY-WILDWOO,2022,filled,0.224,0.224,NJT_response_2026.pdf,p. 36,,,
+bus,551,PHILADELPHIA-ATL,2022,filled,0.348,0.348,NJT_response_2026.pdf,p. 36,,,
+bus,552,CAPE MAY-ATLANTI,2022,filled,0.127,0.127,NJT_response_2026.pdf,p. 36,,,
+bus,553,UPPER DEERFIELD-,2022,filled,0.143,0.143,NJT_response_2026.pdf,p. 36,,,
+bus,554,LINDENWOLD-PATCO,2022,filled,0.149,0.149,NJT_response_2026.pdf,p. 36,,,
+bus,555,AVANDALE-30TH ST,2022,filled,0.094,0.094,NJT_response_2026.pdf,p. 36,,,
+bus,559,LAKEWOOD-ATLANTI,2022,filled,0.171,0.171,NJT_response_2026.pdf,p. 36,,,
+bus,600,TRENTON-PLAINSBO,2022,filled,0.046,0.046,NJT_response_2026.pdf,p. 36,,,
+bus,601,COLLEGE OF NJ-TR,2022,filled,0.108,0.108,NJT_response_2026.pdf,p. 36,,,
+bus,603,MERCER MALL-HAMI,2022,filled,0.092,0.092,NJT_response_2026.pdf,p. 36,,,
+bus,605,MONTGOMERY-PRINC,2022,filled,0.038,0.038,NJT_response_2026.pdf,p. 36,,,
+bus,606,PRINCETON-MERCER,2022,filled,0.122,0.122,NJT_response_2026.pdf,p. 36,,,
+bus,607,EWING-TRENTON-IN,2022,filled,0.061,0.061,NJT_response_2026.pdf,p. 36,,,
+bus,608,HAMILTON-WEST TR,2022,filled,0.071,0.071,NJT_response_2026.pdf,p. 36,,,
+bus,609,EWING-QUAKER BRI,2022,filled,0.112,0.112,NJT_response_2026.pdf,p. 36,,,
+bus,610,TRENTON SEASONAL,2022,filled,0.028,0.028,NJT_response_2026.pdf,p. 36,,,
+bus,611,TRENTON-RIVER VI,2022,filled,0.671,0.671,NJT_response_2026.pdf,p. 36,,,
+bus,612,LAWRENCE-W. WIND,2022,filled,0.011,0.011,NJT_response_2026.pdf,p. 36,,,
+bus,613,MERCER MALL-YARD,2022,filled,0.148,0.148,NJT_response_2026.pdf,p. 36,,,
+bus,619,EWING-MERCER COU,2022,filled,0.085,0.085,NJT_response_2026.pdf,p. 36,,,
+bus,624,PENNINGTON-EAST,2022,filled,0.044,0.044,NJT_response_2026.pdf,p. 36,,,
+bus,703,HALEDON-PATERSON,2022,filled,0.173,0.173,NJT_response_2026.pdf,p. 36,,,
+bus,704,(365&397)PATERSO,2022,filled,0.177,0.177,NJT_response_2026.pdf,p. 36,,,
+bus,712,(366) HACKENSACK,2022,filled,0.214,0.214,NJT_response_2026.pdf,p. 36,,,
+bus,770,PATERSON-HACKENS,2022,filled,0.165,0.165,NJT_response_2026.pdf,p. 36,,,
+bus,871,MORRISTOWN-BOONT,2022,filled,0.054,0.054,NJT_response_2026.pdf,p. 36,,,
+bus,872,MORRISTOWN-RT. 1,2022,filled,0.029,0.029,NJT_response_2026.pdf,p. 36,,,
+bus,873,GREYSTONE-MORRIS,2022,filled,0.05,0.05,NJT_response_2026.pdf,p. 36,,,
+bus,874,MORRISTOWN-WILLO,2022,filled,0.074,0.074,NJT_response_2026.pdf,p. 36,,,
+bus,875,ROCKAWAY-DOVER-R,2022,filled,0.051,0.051,NJT_response_2026.pdf,p. 36,,,
+bus,878,MORRIS-FLORPARK-,2022,filled,0.051,0.051,NJT_response_2026.pdf,p. 36,,,
+bus,880,MORROS-DOVER-ROC,2022,filled,0.116,0.116,NJT_response_2026.pdf,p. 37,,,
+light_rail,HBLR,Hudson-Bergen Light Rail,2022,filled,0.113,0.113,NJT_response_2026.pdf,p. 35,,,
+light_rail,NLR,Newark Light Rail,2022,filled,0.166,0.166,NJT_response_2026.pdf,p. 35,,,
+light_rail,RIVER,Southern Light Rail (River LINE),2022,filled,0.035,0.035,NJT_response_2026.pdf,p. 35,,,
+rail,11000,Northeast Corridor,2022,filled,0.328,0.328,NJT_response_2026.pdf,p. 35,,,
+rail,13000,North Jersey Coast Line,2022,filled,0.235,0.235,NJT_response_2026.pdf,p. 35,,,
+rail,15000,Raritan Valley,2022,filled,0.139,0.139,NJT_response_2026.pdf,p. 35,,,
+rail,17500,Pascack Valley,2022,filled,0.109,0.109,NJT_response_2026.pdf,p. 35,,,
+rail,17510/20,Main / Bergen County,2022,filled,0.165,0.165,NJT_response_2026.pdf,p. 35,,,
+rail,18000,Atlantic City,2022,filled,0.08,0.08,NJT_response_2026.pdf,p. 35,,,
+rail,MNE-ALL,Morris & Essex with Gladstone,2022,filled,0.191,0.191,NJT_response_2026.pdf,p. 35,,,
+rail,MOBO-ALL,Montclair-Boonton (both terminals),2022,filled,0.177,0.177,NJT_response_2026.pdf,p. 35,,,
+bus,001,NEWARK,2023,filled,0.227,0.227,NJT_response_2027.pdf,p. 33,,,
+bus,005,KINNEY,2023,filled,0.099,0.099,NJT_response_2027.pdf,p. 33,,,
+bus,006,OCEAN AVE-JOURNA,2023,filled,0.098,0.098,NJT_response_2027.pdf,p. 33,,,
+bus,008,BERGEN AVENUE,2023,filled,0.0,0,NJT_response_2027.pdf,p. 33,,,
+bus,009,MONTGOMERY ST -,2023,filled,0.0,0,NJT_response_2027.pdf,p. 33,,,
+bus,010,BAYONNE-JERSEY C,2023,filled,0.235,0.235,NJT_response_2027.pdf,p. 33,,,
+bus,011,NEWARK-WILLOWBRO,2023,filled,0.147,0.147,NJT_response_2027.pdf,p. 33,,,
+bus,013,BROAD STREET-CLI,2023,filled,0.219,0.219,NJT_response_2027.pdf,p. 33,,,
+bus,014,DUNCAN - MALLORY,2023,filled,0.0,0,NJT_response_2027.pdf,p. 33,,,
+bus,021,MAIN STREET,2023,filled,0.241,0.241,NJT_response_2027.pdf,p. 33,,,
+bus,024,ELIZABETH PORT-D,2023,filled,0.0,0,NJT_response_2027.pdf,p. 33,,,
+bus,025,SPRINGFIELD AVEN,2023,filled,0.24,0.24,NJT_response_2027.pdf,p. 33,,,
+bus,026,IRVINGTON-ELIZAB,2023,filled,0.153,0.153,NJT_response_2027.pdf,p. 33,,,
+bus,027,MOUNT PROSPECT,2023,filled,0.184,0.184,NJT_response_2027.pdf,p. 33,,,
+bus,028,NEWARK- MONTCLAI,2023,filled,0.156,0.156,NJT_response_2027.pdf,p. 33,,,
+bus,029,BLOOMFIELD AVENU,2023,filled,0.22,0.22,NJT_response_2027.pdf,p. 33,,,
+bus,030,N. ARLINGTON-KEA,2023,filled,0.148,0.148,NJT_response_2027.pdf,p. 33,,,
+bus,031,SOUTH ORANGE AVE,2023,filled,0.0,0,NJT_response_2027.pdf,p. 33,,,
+bus,034,(372) MARKET STR,2023,filled,0.196,0.196,NJT_response_2027.pdf,p. 33,,,
+bus,037,LYONS AVENUE,2023,filled,0.167,0.167,NJT_response_2027.pdf,p. 33,,,
+bus,039,IRVINGTON-NEWARK,2023,filled,0.241,0.241,NJT_response_2027.pdf,p. 33,,,
+bus,040,KEARNY-JERSEY GA,2023,filled,0.148,0.148,NJT_response_2027.pdf,p. 33,,,
+bus,041,PARK AVENUE,2023,filled,0.24,0.24,NJT_response_2027.pdf,p. 33,,,
+bus,044,TREMONT AVE-CENT,2023,filled,0.0,0,NJT_response_2027.pdf,p. 33,,,
+bus,048,ELIZABETH-WOODBR,2023,filled,0.143,0.143,NJT_response_2027.pdf,p. 33,,,
+bus,052,MORRIS AVENUE,2023,filled,0.146,0.146,NJT_response_2027.pdf,p. 33,,,
+bus,056,ELIZABETH-WNFIEL,2023,filled,0.084,0.084,NJT_response_2027.pdf,p. 33,,,
+bus,057,TREMLEY,2023,filled,0.12,0.12,NJT_response_2027.pdf,p. 33,,,
+bus,058,ELIZABETH-KENILW,2023,filled,0.157,0.157,NJT_response_2027.pdf,p. 33,,,
+bus,059,PLAINFIELD-NEWAR,2023,filled,0.221,0.221,NJT_response_2027.pdf,p. 33,,,
+bus,062,NEWARK-NEWARK AI,2023,filled,0.221,0.221,NJT_response_2027.pdf,p. 33,,,
+bus,063,LAKEWOOD-JERSEY,2023,filled,0.153,0.153,NJT_response_2027.pdf,p. 33,,,
+bus,064,LAKEWOOD-JERSEY,2023,filled,0.174,0.174,NJT_response_2027.pdf,p. 33,,,
+bus,065,NEWARK-SOMERVILL,2023,filled,0.092,0.092,NJT_response_2027.pdf,p. 33,,,
+bus,066,NEWARK-MOUNTAINS,2023,filled,0.106,0.106,NJT_response_2027.pdf,p. 33,,,
+bus,067,TOMS RIVER-LAKEW,2023,filled,0.126,0.126,NJT_response_2027.pdf,p. 33,,,
+bus,068,OLD BRIDGE-E. BR,2023,filled,0.183,0.183,NJT_response_2027.pdf,p. 33,,,
+bus,070,NEWARK-LIVINGSTO,2023,filled,0.181,0.181,NJT_response_2027.pdf,p. 33,,,
+bus,071,NEWARK-WEST CALD,2023,filled,0.137,0.137,NJT_response_2027.pdf,p. 33,,,
+bus,072,PATERSON-BLOOMFI,2023,filled,0.247,0.247,NJT_response_2027.pdf,p. 33,,,
+bus,073,NEWARK-ORANGE-LI,2023,filled,0.16,0.16,NJT_response_2027.pdf,p. 33,,,
+bus,074,PATERSON-NUTLEY-,2023,filled,0.208,0.208,NJT_response_2027.pdf,p. 33,,,
+bus,076,NEWARK-HACKENSAC,2023,filled,0.189,0.189,NJT_response_2027.pdf,p. 33,,,
+bus,078,NEWARK-SECAUCUS,2023,filled,0.091,0.091,NJT_response_2027.pdf,p. 33,,,
+bus,079,NEWARK-PARSIPPAN,2023,filled,0.092,0.092,NJT_response_2027.pdf,p. 33,,,
+bus,080,GREENVILLE-JSQ-E,2023,filled,0.164,0.164,NJT_response_2027.pdf,p. 33,,,
+bus,081,BAYONNE-JERSEY C,2023,filled,0.167,0.167,NJT_response_2027.pdf,p. 33,,,
+bus,082,UNION CITY-JERSE,2023,filled,0.145,0.145,NJT_response_2027.pdf,p. 33,,,
+bus,083,HACKENSACK-JERSE,2023,filled,0.207,0.207,NJT_response_2027.pdf,p. 33,,,
+bus,084,N. BERGEN-JERSEY,2023,filled,0.0,0,NJT_response_2027.pdf,p. 33,,,
+bus,085,MILL CREEK-HARMO,2023,filled,0.249,0.249,NJT_response_2027.pdf,p. 33,,,
+bus,086,UNION CITY-JERSE,2023,filled,0.114,0.114,NJT_response_2027.pdf,p. 33,,,
+bus,087,JERSEY CITY-HOBO,2023,filled,0.197,0.197,NJT_response_2027.pdf,p. 33,,,
+bus,089,NORTH BERGEN-HOB,2023,filled,0.191,0.191,NJT_response_2027.pdf,p. 33,,,
+bus,090,GROVE STREET CRO,2023,filled,0.158,0.158,NJT_response_2027.pdf,p. 33,,,
+bus,092,ORANGE CROSSTOWN,2023,filled,0.181,0.181,NJT_response_2027.pdf,p. 33,,,
+bus,094,STUYVESANT CROSS,2023,filled,0.227,0.227,NJT_response_2027.pdf,p. 33,,,
+bus,096,18TH STREET CROS,2023,filled,0.086,0.086,NJT_response_2027.pdf,p. 33,,,
+bus,097,EAST ORANGE-MONT,2023,filled,0.045,0.045,NJT_response_2027.pdf,p. 33,,,
+bus,099,CLIFTON AVENUE C,2023,filled,0.158,0.158,NJT_response_2027.pdf,p. 33,,,
+bus,101,WEST ORANGE-NEW,2023,filled,0.0,0,NJT_response_2027.pdf,p. 33,,,
+bus,102,BLOOMFIELD-NEW Y,2023,filled,0.0,0,NJT_response_2027.pdf,p. 33,,,
+bus,105,WEST CALDWELL-NE,2023,filled,0.0,0,NJT_response_2027.pdf,p. 33,,,
+bus,107,IRVINGTON-NEW YO,2023,filled,0.405,0.405,NJT_response_2027.pdf,p. 33,,,
+bus,108,NEWARK-NEW YORK,2023,filled,0.328,0.328,NJT_response_2027.pdf,p. 33,,,
+bus,109,NORTH NEWARK-KEA,2023,filled,0.0,0,NJT_response_2027.pdf,p. 33,,,
+bus,111,NEW YORK-IKEA-JE,2023,filled,0.871,0.871,NJT_response_2027.pdf,p. 33,,,
+bus,112,CLARK-NEW YORK,2023,filled,0.367,0.367,NJT_response_2027.pdf,p. 33,,,
+bus,113,DUNELLEN-NEW YOR,2023,filled,0.314,0.314,NJT_response_2027.pdf,p. 33,,,
+bus,114,BRIDGEWATER-NEW,2023,filled,0.351,0.351,NJT_response_2027.pdf,p. 33,,,
+bus,115,RAHWAY-NEW YORK,2023,filled,0.366,0.366,NJT_response_2027.pdf,p. 33,,,
+bus,116,PERTH AMBOY-NEW,2023,filled,0.322,0.322,NJT_response_2027.pdf,p. 33,,,
+bus,117,SOMERVILLE-NEW Y,2023,filled,0.232,0.232,NJT_response_2027.pdf,p. 33,,,
+bus,119,BAYONNE-JERSEY C,2023,filled,0.483,0.483,NJT_response_2027.pdf,p. 33,,,
+bus,120,BAYONNE-NEW YORK,2023,filled,0.127,0.127,NJT_response_2027.pdf,p. 33,,,
+bus,121,NORTH BERGEN-NEW,2023,filled,0.249,0.249,NJT_response_2027.pdf,p. 33,,,
+bus,122,SECAUCUS-NEW YOR,2023,filled,0.351,0.351,NJT_response_2027.pdf,p. 33,,,
+bus,123,JERSEY CITY-UNIO,2023,filled,0.388,0.388,NJT_response_2027.pdf,p. 33,,,
+bus,124,SECAUCUS-NEW YOR,2023,filled,0.239,0.239,NJT_response_2027.pdf,p. 33,,,
+bus,125,JERSEY CITY-JSQ-,2023,filled,0.448,0.448,NJT_response_2027.pdf,p. 33,,,
+bus,126,HOBOKEN-NEW YORK,2023,filled,0.471,0.471,NJT_response_2027.pdf,p. 33,,,
+bus,127,RIDGEFIELD-UNION,2023,filled,0.317,0.317,NJT_response_2027.pdf,p. 33,,,
+bus,128,N. BERGEN-BLVD E,2023,filled,0.365,0.365,NJT_response_2027.pdf,p. 33,,,
+bus,129,SECAUCUS-UNION C,2023,filled,0.279,0.279,NJT_response_2027.pdf,p. 33,,,
+bus,130,LAKEWOOD-NY-UNIO,2023,filled,0.568,0.568,NJT_response_2027.pdf,p. 33,,,
+bus,131,FREEHOLD-SAYREVI,2023,filled,0.36,0.36,NJT_response_2027.pdf,p. 33,,,
+bus,132,LAKEWOOD-NY-GORD,2023,filled,0.604,0.604,NJT_response_2027.pdf,p. 33,,,
+bus,133,OLD BRIDGE-ABERD,2023,filled,0.228,0.228,NJT_response_2027.pdf,p. 33,,,
+bus,135,FREEHOLD-MATAWAN,2023,filled,0.328,0.328,NJT_response_2027.pdf,p. 33,,,
+bus,136,LAKEWOOD-NY FREE,2023,filled,0.295,0.295,NJT_response_2027.pdf,p. 33,,,
+bus,137,TOMS RIVER-NEW Y,2023,filled,0.45,0.45,NJT_response_2027.pdf,p. 33,,,
+bus,138,OLD BRIDGE-EAST,2023,filled,0.431,0.431,NJT_response_2027.pdf,p. 33,,,
+bus,139,LAKEWOOD-OLD BRI,2023,filled,0.562,0.562,NJT_response_2027.pdf,p. 33,,,
+bus,144,ELMWOOD PARK-HAC,2023,filled,0.277,0.277,NJT_response_2027.pdf,p. 33,,,
+bus,145,FAIR LAWN-NEW YO,2023,filled,0.374,0.374,NJT_response_2027.pdf,p. 33,,,
+bus,148,MIDLAND PARK-YOR,2023,filled,0.332,0.332,NJT_response_2027.pdf,p. 33,,,
+bus,151,PATERSON-NEW YOR,2023,filled,0.319,0.319,NJT_response_2027.pdf,p. 33,,,
+bus,153,FAIRVIEW-FORT LE,2023,filled,0.304,0.304,NJT_response_2027.pdf,p. 33,,,
+bus,154,FORT LEE-PALISAD,2023,filled,0.268,0.268,NJT_response_2027.pdf,p. 33,,,
+bus,155,BOGOTA-RIDGEFILE,2023,filled,0.364,0.364,NJT_response_2027.pdf,p. 33,,,
+bus,156,ENGELWOOD CLIFFS,2023,filled,0.348,0.348,NJT_response_2027.pdf,p. 33,,,
+bus,157,TEANECK-RIDGEFIE,2023,filled,0.214,0.214,NJT_response_2027.pdf,p. 33,,,
+bus,158,FORT LEE-EDGEWAT,2023,filled,0.325,0.325,NJT_response_2027.pdf,p. 33,,,
+bus,159,FORT LEE-NEW YOR,2023,filled,0.323,0.323,NJT_response_2027.pdf,p. 33,,,
+bus,160,ELMWOOD PARK-WAL,2023,filled,0.296,0.296,NJT_response_2027.pdf,p. 33,,,
+bus,161,PATERSON-PASSAIC,2023,filled,0.393,0.393,NJT_response_2027.pdf,p. 33,,,
+bus,162,MAYWOOD-NEW YORK,2023,filled,0.308,0.308,NJT_response_2027.pdf,p. 33,,,
+bus,163,(364) RIDGEWOOD-,2023,filled,0.245,0.245,NJT_response_2027.pdf,p. 33,,,
+bus,164,MIDLAND PARK-FAI,2023,filled,0.261,0.261,NJT_response_2027.pdf,p. 33,,,
+bus,165,WESTWOOD-NEW YOR,2023,filled,0.321,0.321,NJT_response_2027.pdf,p. 33,,,
+bus,166,CRESSKILL-BERGEN,2023,filled,0.311,0.311,NJT_response_2027.pdf,p. 33,,,
+bus,167,HARRINGTON PARK-,2023,filled,0.35,0.35,NJT_response_2027.pdf,p. 33,,,
+bus,168,PARAMUS-NEW YORK,2023,filled,0.263,0.263,NJT_response_2027.pdf,p. 33,,,
+bus,171,PATERSON-NEW YOR,2023,filled,0.334,0.334,NJT_response_2027.pdf,p. 33,,,
+bus,175,RIDGEWOOD-NEW YO,2023,filled,0.234,0.234,NJT_response_2027.pdf,p. 33,,,
+bus,177,HARRINGTON PARK-,2023,filled,0.409,0.409,NJT_response_2027.pdf,p. 33,,,
+bus,178,HACKENSACK-ENGLE,2023,filled,0.253,0.253,NJT_response_2027.pdf,p. 33,,,
+bus,181,HOBOKEN-NEW YORK,2023,filled,0.391,0.391,NJT_response_2027.pdf,p. 33,,,
+bus,182,HACKENSACK-NEW Y,2023,filled,0.368,0.368,NJT_response_2027.pdf,p. 33,,,
+bus,186,DUMONT-NEW YORK,2023,filled,0.336,0.336,NJT_response_2027.pdf,p. 33,,,
+bus,188,RIVER ROAD-NEW Y,2023,filled,0.327,0.327,NJT_response_2027.pdf,p. 33,,,
+bus,190,PATERSON-SECAUCU,2023,filled,0.345,0.345,NJT_response_2027.pdf,p. 33,,,
+bus,191,WILLOWBROOK-MONT,2023,filled,0.387,0.387,NJT_response_2027.pdf,p. 34,,,
+bus,192,CLIFTON-NEW YORK,2023,filled,0.374,0.374,NJT_response_2027.pdf,p. 34,,,
+bus,193,WILLOWBROOK-NEW,2023,filled,0.647,0.647,NJT_response_2027.pdf,p. 34,,,
+bus,194,STOCKHOLM-WEST M,2023,filled,0.401,0.401,NJT_response_2027.pdf,p. 34,,,
+bus,195,WILLOWBBROOK-CED,2023,filled,0.318,0.318,NJT_response_2027.pdf,p. 34,,,
+bus,196,WARWICK-RINGWOOD,2023,filled,0.589,0.589,NJT_response_2027.pdf,p. 34,,,
+bus,197,WARWICK-WAYNE-NE,2023,filled,0.383,0.383,NJT_response_2027.pdf,p. 34,,,
+bus,198,WAYNE-WILLIAM PA,2023,filled,0.514,0.514,NJT_response_2027.pdf,p. 34,,,
+bus,199,CLIFTON-LYNDHURS,2023,filled,0.298,0.298,NJT_response_2027.pdf,p. 34,,,
+bus,250,GO25 (250) IRVINGTON,2023,filled,0.117,0.117,NJT_response_2027.pdf,p. 34,,,
+bus,258,GO28 (258) NEWARK AI,2023,filled,0.171,0.171,NJT_response_2027.pdf,p. 34,,,
+bus,308,(SEASONAL) GREAT,2023,filled,0.481,0.481,NJT_response_2027.pdf,p. 34,,,
+bus,313,CAPE MAY- WILDWO,2023,filled,0.065,0.065,NJT_response_2027.pdf,p. 34,,,
+bus,315,CAPE MAY- WILDWO,2023,filled,0.077,0.077,NJT_response_2027.pdf,p. 34,,,
+bus,316,(SEASONAL) CAPE,2023,filled,0.177,0.177,NJT_response_2027.pdf,p. 34,,,
+bus,317,ASBURY PARK-FORT,2023,filled,0.109,0.109,NJT_response_2027.pdf,p. 34,,,
+bus,319,NEW YORK-ATLANTI,2023,filled,1.145,1.145,NJT_response_2027.pdf,p. 34,,,
+bus,320,MILL CREEK-N. BE,2023,filled,0.676,0.676,NJT_response_2027.pdf,p. 34,,,
+bus,321,VINCE LOMBARDI P,2023,filled,0.353,0.353,NJT_response_2027.pdf,p. 34,,,
+bus,324,WAYNE RT.23 TRAN,2023,filled,0.372,0.372,NJT_response_2027.pdf,p. 34,,,
+bus,329,HARMON COVE-SECA,2023,filled,0.037,0.037,NJT_response_2027.pdf,p. 34,,,
+bus,346,PRINCETON DINKY,2023,filled,0.114,0.114,NJT_response_2027.pdf,p. 34,,,
+bus,353,(SEASONAL) MEADO,2023,filled,0.005,0.005,NJT_response_2027.pdf,p. 34,,,
+bus,355,AMERICAN DREAM-N,2023,filled,0.275,0.275,NJT_response_2027.pdf,p. 34,,,
+bus,361,NEWARK EXPRESS,2023,filled,0.104,0.104,NJT_response_2027.pdf,p. 34,,,
+bus,375,SPRINGFIELD AVE,2023,filled,0.12,0.12,NJT_response_2027.pdf,p. 34,,,
+bus,378,NEWARK-SECAUCUS,2023,filled,0.084,0.084,NJT_response_2027.pdf,p. 34,,,
+bus,400,SICKLERVILLE-PHI,2023,filled,0.114,0.114,NJT_response_2027.pdf,p. 34,,,
+bus,401,SALEM-PHILADELPI,2023,filled,0.083,0.083,NJT_response_2027.pdf,p. 34,,,
+bus,402,PENNSVILLE-PHILA,2023,filled,0.124,0.124,NJT_response_2027.pdf,p. 34,,,
+bus,403,CAMDEN--LINDENWO,2023,filled,0.095,0.095,NJT_response_2027.pdf,p. 34,,,
+bus,404,CHERRY HILL MALL,2023,filled,0.115,0.115,NJT_response_2027.pdf,p. 34,,,
+bus,405,CAMDEN-MARCANTVI,2023,filled,0.113,0.113,NJT_response_2027.pdf,p. 34,,,
+bus,406,BERLIN-MARLTON-P,2023,filled,0.098,0.098,NJT_response_2027.pdf,p. 34,,,
+bus,407,CAMDEN-MARCANTVI,2023,filled,0.08,0.08,NJT_response_2027.pdf,p. 34,,,
+bus,408,MILLVILLE-PHILAD,2023,filled,0.089,0.089,NJT_response_2027.pdf,p. 34,,,
+bus,409,TRENTON-WILLINGB,2023,filled,0.09,0.09,NJT_response_2027.pdf,p. 34,,,
+bus,410,BRIDGETON-PHILAD,2023,filled,0.093,0.093,NJT_response_2027.pdf,p. 34,,,
+bus,412,SEWELL-GLASSBORO,2023,filled,0.079,0.079,NJT_response_2027.pdf,p. 34,,,
+bus,413,CAMDEN-MOUNT HOL,2023,filled,0.117,0.117,NJT_response_2027.pdf,p. 34,,,
+bus,414,PHILADELPHI-MOOR,2023,filled,0.036,0.036,NJT_response_2027.pdf,p. 34,,,
+bus,417,MT. HOLLY-WILLIN,2023,filled,0.033,0.033,NJT_response_2027.pdf,p. 34,,,
+bus,418,TRENTON EXPRESS,2023,filled,0.034,0.034,NJT_response_2027.pdf,p. 34,,,
+bus,419,CAMDEN-RT.73/PEN,2023,filled,0.039,0.039,NJT_response_2027.pdf,p. 34,,,
+bus,450,CHERRY HILL MALL,2023,filled,0.091,0.091,NJT_response_2027.pdf,p. 34,,,
+bus,451,CAMDEN-VOORHEES,2023,filled,0.035,0.035,NJT_response_2027.pdf,p. 34,,,
+bus,452,CAMDEN-36TH ST.,2023,filled,0.058,0.058,NJT_response_2027.pdf,p. 34,,,
+bus,453,FERRY AVENUE PAT,2023,filled,0.057,0.057,NJT_response_2027.pdf,p. 34,,,
+bus,455,CHERRY HILL MALL,2023,filled,0.064,0.064,NJT_response_2027.pdf,p. 34,,,
+bus,457,MOORESTOWN MALL-,2023,filled,0.055,0.055,NJT_response_2027.pdf,p. 34,,,
+bus,459,VOORHEES TOWN CE,2023,filled,0.054,0.054,NJT_response_2027.pdf,p. 34,,,
+bus,463,WOODBURY-AVANDAL,2023,filled,0.039,0.039,NJT_response_2027.pdf,p. 34,,,
+bus,501,ATLANTIC CITY-BR,2023,filled,0.068,0.068,NJT_response_2027.pdf,p. 34,,,
+bus,502,ATLANTIC CITY-HA,2023,filled,0.196,0.196,NJT_response_2027.pdf,p. 34,,,
+bus,504,ATLANTIC CITY-VE,2023,filled,0.056,0.056,NJT_response_2027.pdf,p. 34,,,
+bus,505,ATLANTIC CITY-MA,2023,filled,0.096,0.096,NJT_response_2027.pdf,p. 34,,,
+bus,507,ATLANTIC CITY-OC,2023,filled,0.18,0.18,NJT_response_2027.pdf,p. 34,,,
+bus,508,ATLANTIC CITY-RI,2023,filled,0.156,0.156,NJT_response_2027.pdf,p. 34,,,
+bus,509,ATLANTIC CITY-SO,2023,filled,0.167,0.167,NJT_response_2027.pdf,p. 34,,,
+bus,510,CAPE MAY-WILDWOO,2023,filled,0.111,0.111,NJT_response_2027.pdf,p. 34,,,
+bus,551,PHILADELPHIA-ATL,2023,filled,0.261,0.261,NJT_response_2027.pdf,p. 34,,,
+bus,552,CAPE MAY-ATLANTI,2023,filled,0.122,0.122,NJT_response_2027.pdf,p. 34,,,
+bus,553,UPPER DEERFIELD-,2023,filled,0.139,0.139,NJT_response_2027.pdf,p. 34,,,
+bus,554,LINDENWOLD-PATCO,2023,filled,0.143,0.143,NJT_response_2027.pdf,p. 34,,,
+bus,555,AVANDALE-30TH ST,2023,filled,0.1,0.1,NJT_response_2027.pdf,p. 34,,,
+bus,559,LAKEWOOD-ATLANTI,2023,filled,0.162,0.162,NJT_response_2027.pdf,p. 34,,,
+bus,600,TRENTON-PLAINSBO,2023,filled,0.063,0.063,NJT_response_2027.pdf,p. 34,,,
+bus,601,COLLEGE OF NJ-TR,2023,filled,0.114,0.114,NJT_response_2027.pdf,p. 34,,,
+bus,603,MERCER MALL-HAMI,2023,filled,0.101,0.101,NJT_response_2027.pdf,p. 34,,,
+bus,605,MONTGOMERY-PRINC,2023,filled,0.041,0.041,NJT_response_2027.pdf,p. 34,,,
+bus,606,PRINCETON-MERCER,2023,filled,0.134,0.134,NJT_response_2027.pdf,p. 34,,,
+bus,607,EWING-TRENTON-IN,2023,filled,0.066,0.066,NJT_response_2027.pdf,p. 34,,,
+bus,608,HAMILTON-WEST TR,2023,filled,0.079,0.079,NJT_response_2027.pdf,p. 34,,,
+bus,609,EWING-QUAKER BRI,2023,filled,0.113,0.113,NJT_response_2027.pdf,p. 34,,,
+bus,610,TRENTON SEASONAL,2023,filled,0.013,0.013,NJT_response_2027.pdf,p. 34,,,
+bus,611,TRENTON-RIVER VI,2023,filled,0.679,0.679,NJT_response_2027.pdf,p. 34,,,
+bus,612,LAWRENCE-W. WIND,2023,filled,0.014,0.014,NJT_response_2027.pdf,p. 34,,,
+bus,613,MERCER MALL-YARD,2023,filled,0.152,0.152,NJT_response_2027.pdf,p. 34,,,
+bus,619,EWING-MERCER COU,2023,filled,0.099,0.099,NJT_response_2027.pdf,p. 34,,,
+bus,624,PENNINGTON-EAST,2023,filled,0.045,0.045,NJT_response_2027.pdf,p. 34,,,
+bus,703,HALEDON-PATERSON,2023,filled,0.196,0.196,NJT_response_2027.pdf,p. 34,,,
+bus,704,(365&397)PATERSO,2023,filled,0.203,0.203,NJT_response_2027.pdf,p. 34,,,
+bus,712,(366) HACKENSACK,2023,filled,0.23,0.23,NJT_response_2027.pdf,p. 34,,,
+bus,770,PATERSON-HACKENS,2023,filled,0.16,0.16,NJT_response_2027.pdf,p. 34,,,
+bus,871,MORRISTOWN-BOONT,2023,filled,0.06,0.06,NJT_response_2027.pdf,p. 34,,,
+bus,872,MORRISTOWN-RT. 1,2023,filled,0.029,0.029,NJT_response_2027.pdf,p. 34,,,
+bus,873,GREYSTONE-MORRIS,2023,filled,0.049,0.049,NJT_response_2027.pdf,p. 34,,,
+bus,874,MORRISTOWN-WILLO,2023,filled,0.091,0.091,NJT_response_2027.pdf,p. 34,,,
+bus,875,ROCKAWAY-DOVER-R,2023,filled,0.055,0.055,NJT_response_2027.pdf,p. 34,,,
+bus,878,MORRIS-FLORPARK-,2023,filled,0.009,0.009,NJT_response_2027.pdf,p. 34,,,
+bus,880,MORROS-DOVER-ROC,2023,filled,0.107,0.107,NJT_response_2027.pdf,p. 34,,,
+light_rail,HBLR,Hudson-Bergen Light Rail,2023,filled,0.135,0.135,NJT_response_2027.pdf,p. 33,,,
+light_rail,NLR,Newark Light Rail,2023,filled,0.184,0.184,NJT_response_2027.pdf,p. 33,,,
+light_rail,RIVER,Southern Light Rail (River LINE),2023,filled,0.042,0.042,NJT_response_2027.pdf,p. 33,,,
+rail,11000,Northeast Corridor,2023,filled,0.44,0.44,NJT_response_2027.pdf,p. 33,,,
+rail,13000,North Jersey Coast Line,2023,filled,0.308,0.308,NJT_response_2027.pdf,p. 33,,,
+rail,15000,Raritan Valley,2023,filled,0.192,0.192,NJT_response_2027.pdf,p. 33,,,
+rail,17500,Pascack Valley,2023,filled,0.286,0.286,NJT_response_2027.pdf,p. 33,,,
+rail,17510/20,Main / Bergen County,2023,filled,0.415,0.415,NJT_response_2027.pdf,p. 33,,,
+rail,18000,Atlantic City,2023,filled,0.088,0.088,NJT_response_2027.pdf,p. 33,,,
+rail,MNE-ALL,Morris & Essex with Gladstone,2023,filled,0.265,0.265,NJT_response_2027.pdf,p. 33,,,
+rail,MOBO-ALL,Montclair-Boonton (both terminals),2023,filled,0.234,0.234,NJT_response_2027.pdf,p. 33,,,
+rail,MNE-ALL,Morris & Essex with Gladstone,2024,filled,0.286,0.286,NJT_response_2027.pdf,p. 33,,,
+rail,MOBO-ALL,Montclair-Boonton (both terminals),2024,filled,0.263,0.263,NJT_response_2027.pdf,p. 33,,,
+rail,MNE-ALL,Morris & Essex with Gladstone,2025,filled,0.307,0.307,NJT_response_2027.pdf,p. 33,,,
+rail,MOBO-ALL,Montclair-Boonton (both terminals),2025,filled,0.301,0.301,NJT_response_2027.pdf,p. 33,,,
+bus,001,NEWARK,2024,matched,0.248,0.248,NJT_response_2027.pdf,p. 33,0.248,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 1
+bus,005,KINNEY,2024,matched,0.099,0.099,NJT_response_2027.pdf,p. 33,0.099,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 1
+bus,006,OCEAN AVE-JOURNA,2024,matched,0.112,0.112,NJT_response_2027.pdf,p. 33,0.112,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 1
+bus,008,BERGEN AVENUE,2024,matched,0.136,0.136,NJT_response_2027.pdf,p. 33,0.136,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 1
+bus,009,MONTGOMERY ST -,2024,matched,0.09,0.09,NJT_response_2027.pdf,p. 33,0.09,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 1
+bus,010,BAYONNE-JERSEY C,2024,matched,0.228,0.228,NJT_response_2027.pdf,p. 33,0.228,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 1
+bus,011,NEWARK-WILLOWBRO,2024,matched,0.144,0.144,NJT_response_2027.pdf,p. 33,0.144,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 1
+bus,013,BROAD STREET-CLI,2024,matched,0.231,0.231,NJT_response_2027.pdf,p. 33,0.231,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 1
+bus,014,DUNCAN - MALLORY,2024,matched,0.087,0.087,NJT_response_2027.pdf,p. 33,0.087,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 1
+bus,021,MAIN STREET,2024,matched,0.282,0.282,NJT_response_2027.pdf,p. 33,0.282,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 1
+bus,022,NORTH BERGEN-UNI,2024,matched,0.167,0.167,NJT_response_2027.pdf,p. 33,0.167,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 1
+bus,023,NORTH BERGEN-WEE,2024,matched,0.052,0.052,NJT_response_2027.pdf,p. 33,0.052,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 1
+bus,024,ELIZABETH PORT-D,2024,matched,0.259,0.259,NJT_response_2027.pdf,p. 33,0.259,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 1
+bus,025,SPRINGFIELD AVEN,2024,matched,0.27,0.27,NJT_response_2027.pdf,p. 33,0.27,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 1
+bus,026,IRVINGTON-ELIZAB,2024,matched,0.174,0.174,NJT_response_2027.pdf,p. 33,0.174,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 1
+bus,027,MOUNT PROSPECT,2024,matched,0.207,0.207,NJT_response_2027.pdf,p. 33,0.207,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 1
+bus,028,NEWARK- MONTCLAI,2024,matched,0.167,0.167,NJT_response_2027.pdf,p. 33,0.167,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 1
+bus,029,BLOOMFIELD AVENU,2024,matched,0.244,0.244,NJT_response_2027.pdf,p. 33,0.244,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 1
+bus,030,N. ARLINGTON-KEA,2024,matched,0.158,0.158,NJT_response_2027.pdf,p. 33,0.158,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 1
+bus,031,SOUTH ORANGE AVE,2024,matched,0.243,0.243,NJT_response_2027.pdf,p. 33,0.243,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 1
+bus,034,(372) MARKET STR,2024,matched,0.21,0.21,NJT_response_2027.pdf,p. 33,0.21,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 1
+bus,037,LYONS AVENUE,2024,matched,0.175,0.175,NJT_response_2027.pdf,p. 33,0.175,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 1
+bus,039,IRVINGTON-NEWARK,2024,matched,0.288,0.288,NJT_response_2027.pdf,p. 33,0.288,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 1
+bus,040,KEARNY-JERSEY GA,2024,matched,0.149,0.149,NJT_response_2027.pdf,p. 33,0.149,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 1
+bus,041,PARK AVENUE,2024,matched,0.246,0.246,NJT_response_2027.pdf,p. 33,0.246,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 1
+bus,044,TREMONT AVE-CENT,2024,matched,0.139,0.139,NJT_response_2027.pdf,p. 33,0.139,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 1
+bus,048,ELIZABETH-WOODBR,2024,matched,0.148,0.148,NJT_response_2027.pdf,p. 33,0.148,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 1
+bus,052,MORRIS AVENUE,2024,matched,0.154,0.154,NJT_response_2027.pdf,p. 33,0.154,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 1
+bus,056,ELIZABETH-WNFIEL,2024,matched,0.078,0.078,NJT_response_2027.pdf,p. 33,0.078,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 1
+bus,057,TREMLEY,2024,matched,0.121,0.121,NJT_response_2027.pdf,p. 33,0.121,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 1
+bus,058,ELIZABETH-KENILW,2024,matched,0.149,0.149,NJT_response_2027.pdf,p. 33,0.149,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 1
+bus,059,PLAINFIELD-NEWAR,2024,matched,0.21,0.21,NJT_response_2027.pdf,p. 33,0.21,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 1
+bus,062,NEWARK-NEWARK AI,2024,matched,0.193,0.193,NJT_response_2027.pdf,p. 33,0.193,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 1
+bus,063,LAKEWOOD-JERSEY,2024,matched,0.134,0.134,NJT_response_2027.pdf,p. 33,0.134,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 1
+bus,064,LAKEWOOD-JERSEY,2024,matched,0.194,0.194,NJT_response_2027.pdf,p. 33,0.194,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 1
+bus,065,NEWARK-SOMERVILL,2024,matched,0.108,0.108,NJT_response_2027.pdf,p. 33,0.108,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 1
+bus,066,NEWARK-MOUNTAINS,2024,matched,0.104,0.104,NJT_response_2027.pdf,p. 33,0.104,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 1
+bus,067,TOMS RIVER-LAKEW,2024,matched,0.117,0.117,NJT_response_2027.pdf,p. 33,0.117,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 1
+bus,068,OLD BRIDGE-E. BR,2024,matched,0.155,0.155,NJT_response_2027.pdf,p. 33,0.155,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 1
+bus,070,NEWARK-LIVINGSTO,2024,matched,0.19,0.19,NJT_response_2027.pdf,p. 33,0.19,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 1
+bus,071,NEWARK-WEST CALD,2024,matched,0.141,0.141,NJT_response_2027.pdf,p. 33,0.141,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 2
+bus,072,PATERSON-BLOOMFI,2024,matched,0.246,0.246,NJT_response_2027.pdf,p. 33,0.246,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 2
+bus,073,NEWARK-ORANGE-LI,2024,matched,0.173,0.173,NJT_response_2027.pdf,p. 33,0.173,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 2
+bus,074,PATERSON-NUTLEY-,2024,matched,0.203,0.203,NJT_response_2027.pdf,p. 33,0.203,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 2
+bus,076,NEWARK-HACKENSAC,2024,matched,0.187,0.187,NJT_response_2027.pdf,p. 33,0.187,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 2
+bus,078,NEWARK-SECAUCUS,2024,matched,0.093,0.093,NJT_response_2027.pdf,p. 33,0.093,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 2
+bus,079,NEWARK-PARSIPPAN,2024,matched,0.116,0.116,NJT_response_2027.pdf,p. 33,0.116,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 2
+bus,080,GREENVILLE-JSQ-E,2024,matched,0.179,0.179,NJT_response_2027.pdf,p. 33,0.179,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 2
+bus,081,BAYONNE-JERSEY C,2024,matched,0.182,0.182,NJT_response_2027.pdf,p. 33,0.182,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 2
+bus,082,UNION CITY-JERSE,2024,matched,0.15,0.15,NJT_response_2027.pdf,p. 33,0.15,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 2
+bus,083,HACKENSACK-JERSE,2024,matched,0.19,0.19,NJT_response_2027.pdf,p. 33,0.19,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 2
+bus,085,MILL CREEK-HARMO,2024,matched,0.244,0.244,NJT_response_2027.pdf,p. 33,0.244,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 2
+bus,086,UNION CITY-JERSE,2024,matched,0.105,0.105,NJT_response_2027.pdf,p. 33,0.105,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 2
+bus,087,JERSEY CITY-HOBO,2024,matched,0.218,0.218,NJT_response_2027.pdf,p. 33,0.218,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 2
+bus,089,NORTH BERGEN-HOB,2024,matched,0.19,0.19,NJT_response_2027.pdf,p. 33,0.19,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 2
+bus,090,GROVE STREET CRO,2024,matched,0.184,0.184,NJT_response_2027.pdf,p. 33,0.184,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 2
+bus,092,ORANGE CROSSTOWN,2024,matched,0.183,0.183,NJT_response_2027.pdf,p. 33,0.183,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 2
+bus,094,STUYVESANT CROSS,2024,matched,0.233,0.233,NJT_response_2027.pdf,p. 33,0.233,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 2
+bus,096,18TH STREET CROS,2024,matched,0.106,0.106,NJT_response_2027.pdf,p. 33,0.106,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 2
+bus,097,EAST ORANGE-MONT,2024,matched,0.041,0.041,NJT_response_2027.pdf,p. 33,0.041,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 2
+bus,099,CLIFTON AVENUE C,2024,matched,0.154,0.154,NJT_response_2027.pdf,p. 33,0.154,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 2
+bus,101,WEST ORANGE-NEW,2024,matched,0.227,0.227,NJT_response_2027.pdf,p. 33,0.227,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 2
+bus,102,BLOOMFIELD-NEW Y,2024,matched,0.408,0.408,NJT_response_2027.pdf,p. 33,0.408,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 2
+bus,105,WEST CALDWELL-NE,2024,matched,0.325,0.325,NJT_response_2027.pdf,p. 33,0.325,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 2
+bus,107,IRVINGTON-NEW YO,2024,matched,0.435,0.435,NJT_response_2027.pdf,p. 33,0.435,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 2
+bus,108,NEWARK-NEW YORK,2024,matched,0.354,0.354,NJT_response_2027.pdf,p. 33,0.354,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 2
+bus,109,NORTH NEWARK-KEA,2024,matched,0.398,0.398,NJT_response_2027.pdf,p. 33,0.398,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 2
+bus,111,NEW YORK-IKEA-JE,2024,matched,0.947,0.947,NJT_response_2027.pdf,p. 33,0.947,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 2
+bus,112,CLARK-NEW YORK,2024,matched,0.371,0.371,NJT_response_2027.pdf,p. 33,0.371,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 2
+bus,113,DUNELLEN-NEW YOR,2024,matched,0.345,0.345,NJT_response_2027.pdf,p. 33,0.345,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 2
+bus,114,BRIDGEWATER-NEW,2024,matched,0.378,0.378,NJT_response_2027.pdf,p. 33,0.378,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 2
+bus,115,RAHWAY-NEW YORK,2024,matched,0.444,0.444,NJT_response_2027.pdf,p. 33,0.444,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 2
+bus,116,PERTH AMBOY-NEW,2024,matched,0.334,0.334,NJT_response_2027.pdf,p. 33,0.334,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 2
+bus,117,SOMERVILLE-NEW Y,2024,matched,0.316,0.316,NJT_response_2027.pdf,p. 33,0.316,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 2
+bus,119,BAYONNE-JERSEY C,2024,matched,0.438,0.438,NJT_response_2027.pdf,p. 33,0.438,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 2
+bus,120,BAYONNE-NEW YORK,2024,matched,0.148,0.148,NJT_response_2027.pdf,p. 33,0.148,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 2
+bus,121,NORTH BERGEN-NEW,2024,matched,0.284,0.284,NJT_response_2027.pdf,p. 33,0.284,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 2
+bus,122,SECAUCUS-NEW YOR,2024,matched,0.388,0.388,NJT_response_2027.pdf,p. 33,0.388,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 2
+bus,123,JERSEY CITY-UNIO,2024,matched,0.39,0.39,NJT_response_2027.pdf,p. 33,0.39,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 2
+bus,124,SECAUCUS-NEW YOR,2024,matched,0.224,0.224,NJT_response_2027.pdf,p. 33,0.224,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 2
+bus,125,JERSEY CITY-JSQ-,2024,matched,0.455,0.455,NJT_response_2027.pdf,p. 33,0.455,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,126,HOBOKEN-NEW YORK,2024,matched,0.472,0.472,NJT_response_2027.pdf,p. 33,0.472,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,127,RIDGEFIELD-UNION,2024,matched,0.382,0.382,NJT_response_2027.pdf,p. 33,0.382,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,128,N. BERGEN-BLVD E,2024,matched,0.335,0.335,NJT_response_2027.pdf,p. 33,0.335,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,129,SECAUCUS-UNION C,2024,matched,0.295,0.295,NJT_response_2027.pdf,p. 33,0.295,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,130,LAKEWOOD-NY-UNIO,2024,matched,0.512,0.512,NJT_response_2027.pdf,p. 33,0.512,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,131,FREEHOLD-SAYREVI,2024,matched,0.408,0.408,NJT_response_2027.pdf,p. 33,0.408,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,132,LAKEWOOD-NY-GORD,2024,matched,0.546,0.546,NJT_response_2027.pdf,p. 33,0.546,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,133,OLD BRIDGE-ABERD,2024,matched,0.256,0.256,NJT_response_2027.pdf,p. 33,0.256,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,135,FREEHOLD-MATAWAN,2024,matched,0.412,0.412,NJT_response_2027.pdf,p. 33,0.412,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,136,LAKEWOOD-NY FREE,2024,matched,0.415,0.415,NJT_response_2027.pdf,p. 33,0.415,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,137,TOMS RIVER-NEW Y,2024,matched,0.408,0.408,NJT_response_2027.pdf,p. 33,0.408,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,138,OLD BRIDGE-EAST,2024,matched,0.356,0.356,NJT_response_2027.pdf,p. 33,0.356,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,139,LAKEWOOD-OLD BRI,2024,matched,0.588,0.588,NJT_response_2027.pdf,p. 33,0.588,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,144,ELMWOOD PARK-HAC,2024,matched,0.287,0.287,NJT_response_2027.pdf,p. 33,0.287,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,145,FAIR LAWN-NEW YO,2024,matched,0.388,0.388,NJT_response_2027.pdf,p. 33,0.388,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,148,MIDLAND PARK-YOR,2024,matched,0.347,0.347,NJT_response_2027.pdf,p. 33,0.347,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,151,PATERSON-NEW YOR,2024,matched,0.366,0.366,NJT_response_2027.pdf,p. 33,0.366,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,153,FAIRVIEW-FORT LE,2024,matched,0.357,0.357,NJT_response_2027.pdf,p. 33,0.357,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,154,FORT LEE-PALISAD,2024,matched,0.291,0.291,NJT_response_2027.pdf,p. 33,0.291,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,155,BOGOTA-RIDGEFILE,2024,matched,0.259,0.259,NJT_response_2027.pdf,p. 33,0.259,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,156,ENGELWOOD CLIFFS,2024,matched,0.445,0.445,NJT_response_2027.pdf,p. 33,0.445,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,157,TEANECK-RIDGEFIE,2024,matched,0.237,0.237,NJT_response_2027.pdf,p. 33,0.237,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,158,FORT LEE-EDGEWAT,2024,matched,0.396,0.396,NJT_response_2027.pdf,p. 33,0.396,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,159,FORT LEE-NEW YOR,2024,matched,0.372,0.372,NJT_response_2027.pdf,p. 33,0.372,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,160,ELMWOOD PARK-WAL,2024,matched,0.319,0.319,NJT_response_2027.pdf,p. 33,0.319,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,161,PATERSON-PASSAIC,2024,matched,0.389,0.389,NJT_response_2027.pdf,p. 33,0.389,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,162,MAYWOOD-NEW YORK,2024,matched,0.301,0.301,NJT_response_2027.pdf,p. 33,0.301,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,163,(364) RIDGEWOOD-,2024,matched,0.269,0.269,NJT_response_2027.pdf,p. 33,0.269,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,164,MIDLAND PARK-FAI,2024,matched,0.308,0.308,NJT_response_2027.pdf,p. 33,0.308,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,165,WESTWOOD-NEW YOR,2024,matched,0.32,0.32,NJT_response_2027.pdf,p. 33,0.32,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,166,CRESSKILL-BERGEN,2024,matched,0.31,0.31,NJT_response_2027.pdf,p. 33,0.31,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,167,HARRINGTON PARK-,2024,matched,0.393,0.393,NJT_response_2027.pdf,p. 33,0.393,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,168,PARAMUS-NEW YORK,2024,matched,0.262,0.262,NJT_response_2027.pdf,p. 33,0.262,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,171,PATERSON-NEW YOR,2024,matched,0.333,0.333,NJT_response_2027.pdf,p. 33,0.333,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,175,RIDGEWOOD-NEW YO,2024,matched,0.23,0.23,NJT_response_2027.pdf,p. 33,0.23,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,177,HARRINGTON PARK-,2024,matched,0.39,0.39,NJT_response_2027.pdf,p. 33,0.39,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,178,HACKENSACK-ENGLE,2024,matched,0.241,0.241,NJT_response_2027.pdf,p. 33,0.241,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,181,HOBOKEN-NEW YORK,2024,matched,0.36,0.36,NJT_response_2027.pdf,p. 33,0.36,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,182,HACKENSACK-NEW Y,2024,matched,0.34,0.34,NJT_response_2027.pdf,p. 33,0.34,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,186,DUMONT-NEW YORK,2024,matched,0.334,0.334,NJT_response_2027.pdf,p. 33,0.334,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,188,RIVER ROAD-NEW Y,2024,matched,0.343,0.343,NJT_response_2027.pdf,p. 33,0.343,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 3
+bus,190,PATERSON-SECAUCU,2024,matched,0.364,0.364,NJT_response_2027.pdf,p. 33,0.364,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,191,WILLOWBROOK-MONT,2024,matched,0.406,0.406,NJT_response_2027.pdf,p. 34,0.406,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,192,CLIFTON-NEW YORK,2024,matched,0.424,0.424,NJT_response_2027.pdf,p. 34,0.424,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,193,WILLOWBROOK-NEW,2024,matched,0.73,0.73,NJT_response_2027.pdf,p. 34,0.73,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,194,STOCKHOLM-WEST M,2024,matched,0.435,0.435,NJT_response_2027.pdf,p. 34,0.435,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,195,WILLOWBBROOK-CED,2024,matched,0.383,0.383,NJT_response_2027.pdf,p. 34,0.383,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,196,WARWICK-RINGWOOD,2024,matched,0.692,0.692,NJT_response_2027.pdf,p. 34,0.692,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,197,WARWICK-WAYNE-NE,2024,matched,0.44,0.44,NJT_response_2027.pdf,p. 34,0.44,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,198,WAYNE-WILLIAM PA,2024,matched,0.573,0.573,NJT_response_2027.pdf,p. 34,0.573,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,199,CLIFTON-LYNDHURS,2024,matched,0.313,0.313,NJT_response_2027.pdf,p. 34,0.313,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,250,GO25 (250) IRVINGTON,2024,matched,0.138,0.138,NJT_response_2027.pdf,p. 34,0.138,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,258,GO28 (258) NEWARK AI,2024,matched,0.159,0.159,NJT_response_2027.pdf,p. 34,0.159,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,308,(SEASONAL) GREAT,2024,matched,0.515,0.515,NJT_response_2027.pdf,p. 34,0.515,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,313,CAPE MAY- WILDWO,2024,matched,0.068,0.068,NJT_response_2027.pdf,p. 34,0.068,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,315,CAPE MAY- WILDWO,2024,matched,0.076,0.076,NJT_response_2027.pdf,p. 34,0.076,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,316,(SEASONAL) CAPE,2024,matched,0.225,0.225,NJT_response_2027.pdf,p. 34,0.225,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,317,ASBURY PARK-FORT,2024,matched,0.102,0.102,NJT_response_2027.pdf,p. 34,0.102,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,319,NEW YORK-ATLANTI,2024,matched,1.105,1.105,NJT_response_2027.pdf,p. 34,1.105,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,320,MILL CREEK-N. BE,2024,matched,0.736,0.736,NJT_response_2027.pdf,p. 34,0.736,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,321,VINCE LOMBARDI P,2024,matched,0.416,0.416,NJT_response_2027.pdf,p. 34,0.416,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,324,WAYNE RT.23 TRAN,2024,matched,0.49,0.49,NJT_response_2027.pdf,p. 34,0.49,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,329,HARMON COVE-SECA,2024,matched,0.048,0.048,NJT_response_2027.pdf,p. 34,0.048,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,346,PRINCETON DINKY,2024,matched,0.08,0.08,NJT_response_2027.pdf,p. 34,0.08,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,353,(SEASONAL) MEADO,2024,matched,0.0,0,NJT_response_2027.pdf,p. 34,0,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,355,AMERICAN DREAM-N,2024,matched,0.737,0.737,NJT_response_2027.pdf,p. 34,0.737,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,361,NEWARK EXPRESS,2024,matched,0.118,0.118,NJT_response_2027.pdf,p. 34,0.118,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,375,SPRINGFIELD AVE,2024,matched,0.104,0.104,NJT_response_2027.pdf,p. 34,0.104,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,378,NEWARK-SECAUCUS,2024,matched,0.04,0.04,NJT_response_2027.pdf,p. 34,0.04,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,400,SICKLERVILLE-PHI,2024,matched,0.119,0.119,NJT_response_2027.pdf,p. 34,0.119,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,401,SALEM-PHILADELPI,2024,matched,0.081,0.081,NJT_response_2027.pdf,p. 34,0.081,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,402,PENNSVILLE-PHILA,2024,matched,0.119,0.119,NJT_response_2027.pdf,p. 34,0.119,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,403,CAMDEN--LINDENWO,2024,matched,0.089,0.089,NJT_response_2027.pdf,p. 34,0.089,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,404,CHERRY HILL MALL,2024,matched,0.115,0.115,NJT_response_2027.pdf,p. 34,0.115,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,405,CAMDEN-MARCANTVI,2024,matched,0.103,0.103,NJT_response_2027.pdf,p. 34,0.103,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,406,BERLIN-MARLTON-P,2024,matched,0.098,0.098,NJT_response_2027.pdf,p. 34,0.098,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,407,CAMDEN-MARCANTVI,2024,matched,0.076,0.076,NJT_response_2027.pdf,p. 34,0.076,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,408,MILLVILLE-PHILAD,2024,matched,0.096,0.096,NJT_response_2027.pdf,p. 34,0.096,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,409,TRENTON-WILLINGB,2024,matched,0.095,0.095,NJT_response_2027.pdf,p. 34,0.095,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,410,BRIDGETON-PHILAD,2024,matched,0.095,0.095,NJT_response_2027.pdf,p. 34,0.095,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,412,SEWELL-GLASSBORO,2024,matched,0.075,0.075,NJT_response_2027.pdf,p. 34,0.075,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,413,CAMDEN-MOUNT HOL,2024,matched,0.117,0.117,NJT_response_2027.pdf,p. 34,0.117,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,414,PHILADELPHI-MOOR,2024,matched,0.047,0.047,NJT_response_2027.pdf,p. 34,0.047,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,417,MT. HOLLY-WILLIN,2024,matched,0.033,0.033,NJT_response_2027.pdf,p. 34,0.033,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,418,TRENTON EXPRESS,2024,matched,0.038,0.038,NJT_response_2027.pdf,p. 34,0.038,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,419,CAMDEN-RT.73/PEN,2024,matched,0.036,0.036,NJT_response_2027.pdf,p. 34,0.036,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,450,CHERRY HILL MALL,2024,matched,0.081,0.081,NJT_response_2027.pdf,p. 34,0.081,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,451,CAMDEN-VOORHEES,2024,matched,0.032,0.032,NJT_response_2027.pdf,p. 34,0.032,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,452,CAMDEN-36TH ST.,2024,matched,0.055,0.055,NJT_response_2027.pdf,p. 34,0.055,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,453,FERRY AVENUE PAT,2024,matched,0.05,0.05,NJT_response_2027.pdf,p. 34,0.05,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,455,CHERRY HILL MALL,2024,matched,0.066,0.066,NJT_response_2027.pdf,p. 34,0.066,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,457,MOORESTOWN MALL-,2024,matched,0.058,0.058,NJT_response_2027.pdf,p. 34,0.058,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,459,VOORHEES TOWN CE,2024,matched,0.057,0.057,NJT_response_2027.pdf,p. 34,0.057,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,463,WOODBURY-AVANDAL,2024,matched,0.04,0.04,NJT_response_2027.pdf,p. 34,0.04,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,501,ATLANTIC CITY-BR,2024,matched,0.063,0.063,NJT_response_2027.pdf,p. 34,0.063,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,502,ATLANTIC CITY-HA,2024,matched,0.178,0.178,NJT_response_2027.pdf,p. 34,0.178,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,504,ATLANTIC CITY-VE,2024,matched,0.057,0.057,NJT_response_2027.pdf,p. 34,0.057,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,505,ATLANTIC CITY-MA,2024,matched,0.092,0.092,NJT_response_2027.pdf,p. 34,0.092,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,507,ATLANTIC CITY-OC,2024,matched,0.174,0.174,NJT_response_2027.pdf,p. 34,0.174,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,508,ATLANTIC CITY-RI,2024,matched,0.153,0.153,NJT_response_2027.pdf,p. 34,0.153,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,509,ATLANTIC CITY-SO,2024,matched,0.162,0.162,NJT_response_2027.pdf,p. 34,0.162,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,510,CAPE MAY-WILDWOO,2024,matched,0.243,0.243,NJT_response_2027.pdf,p. 34,0.243,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,551,PHILADELPHIA-ATL,2024,matched,0.257,0.257,NJT_response_2027.pdf,p. 34,0.257,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,552,CAPE MAY-ATLANTI,2024,matched,0.118,0.118,NJT_response_2027.pdf,p. 34,0.118,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,553,UPPER DEERFIELD-,2024,matched,0.13,0.13,NJT_response_2027.pdf,p. 34,0.13,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,554,LINDENWOLD-PATCO,2024,matched,0.147,0.147,NJT_response_2027.pdf,p. 34,0.147,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,555,AVANDALE-30TH ST,2024,matched,0.106,0.106,NJT_response_2027.pdf,p. 34,0.106,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,559,LAKEWOOD-ATLANTI,2024,matched,0.161,0.161,NJT_response_2027.pdf,p. 34,0.161,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,600,TRENTON-PLAINSBO,2024,matched,0.068,0.068,NJT_response_2027.pdf,p. 34,0.068,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,601,COLLEGE OF NJ-TR,2024,matched,0.113,0.113,NJT_response_2027.pdf,p. 34,0.113,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,603,MERCER MALL-HAMI,2024,matched,0.104,0.104,NJT_response_2027.pdf,p. 34,0.104,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,605,MONTGOMERY-PRINC,2024,matched,0.04,0.04,NJT_response_2027.pdf,p. 34,0.04,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,606,PRINCETON-MERCER,2024,matched,0.126,0.126,NJT_response_2027.pdf,p. 34,0.126,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,607,EWING-TRENTON-IN,2024,matched,0.068,0.068,NJT_response_2027.pdf,p. 34,0.068,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,608,HAMILTON-WEST TR,2024,matched,0.08,0.08,NJT_response_2027.pdf,p. 34,0.08,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,609,EWING-QUAKER BRI,2024,matched,0.11,0.11,NJT_response_2027.pdf,p. 34,0.11,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,610,TRENTON SEASONAL,2024,matched,0.011,0.011,NJT_response_2027.pdf,p. 34,0.011,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,611,TRENTON-RIVER VI,2024,matched,0.674,0.674,NJT_response_2027.pdf,p. 34,0.674,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,612,LAWRENCE-W. WIND,2024,matched,0.016,0.016,NJT_response_2027.pdf,p. 34,0.016,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,613,MERCER MALL-YARD,2024,matched,0.152,0.152,NJT_response_2027.pdf,p. 34,0.152,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,619,EWING-MERCER COU,2024,matched,0.086,0.086,NJT_response_2027.pdf,p. 34,0.086,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,624,PENNINGTON-EAST,2024,matched,0.044,0.044,NJT_response_2027.pdf,p. 34,0.044,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,703,HALEDON-PATERSON,2024,matched,0.202,0.202,NJT_response_2027.pdf,p. 34,0.202,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,704,(365&397)PATERSO,2024,matched,0.208,0.208,NJT_response_2027.pdf,p. 34,0.208,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,712,(366) HACKENSACK,2024,matched,0.221,0.221,NJT_response_2027.pdf,p. 34,0.221,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 5
+bus,770,PATERSON-HACKENS,2024,matched,0.149,0.149,NJT_response_2027.pdf,p. 34,0.149,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 6
+bus,830,ASBURY PK-PT PLE,2024,matched,0.073,0.073,NJT_response_2027.pdf,p. 34,0.073,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 6
+bus,831,RED BANK-LONG BR,2024,matched,0.086,0.086,NJT_response_2027.pdf,p. 34,0.086,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 6
+bus,832,BROOKDALE CC-RED,2024,matched,0.116,0.116,NJT_response_2027.pdf,p. 34,0.116,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 6
+bus,834,RED BANK-HIGHLAN,2024,matched,0.085,0.085,NJT_response_2027.pdf,p. 34,0.085,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 6
+bus,836,ASBURY PK-FREEHO,2024,matched,0.122,0.122,NJT_response_2027.pdf,p. 34,0.122,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 6
+bus,837,SEAVIEW SQ MALL-,2024,matched,0.092,0.092,NJT_response_2027.pdf,p. 34,0.092,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 6
+bus,838,FREEHOLD-RED BAN,2024,matched,0.043,0.043,NJT_response_2027.pdf,p. 34,0.043,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 6
+bus,871,MORRISTOWN-BOONT,2024,matched,0.062,0.062,NJT_response_2027.pdf,p. 34,0.062,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 6
+bus,872,MORRISTOWN-RT. 1,2024,matched,0.03,0.03,NJT_response_2027.pdf,p. 34,0.03,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 6
+bus,873,GREYSTONE-MORRIS,2024,matched,0.043,0.043,NJT_response_2027.pdf,p. 34,0.043,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 6
+bus,874,MORRISTOWN-WILLO,2024,matched,0.096,0.096,NJT_response_2027.pdf,p. 34,0.096,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 6
+bus,875,ROCKAWAY-DOVER-R,2024,matched,0.049,0.049,NJT_response_2027.pdf,p. 34,0.049,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 6
+bus,878,MORRIS-FLORPARK-,2024,matched,0.005,0.005,NJT_response_2027.pdf,p. 34,0.005,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 6
+bus,880,MORROS-DOVER-ROC,2024,matched,0.108,0.108,NJT_response_2027.pdf,p. 34,0.108,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 6
+light_rail,HBLR,Hudson-Bergen Light Rail,2024,matched,0.1,0.1,NJT_response_2027.pdf,p. 33,0.1,FY25 & FY24 RECOVERY RATIO - LIGHT RAIL.pdf,p. 1
+light_rail,NLR,Newark Light Rail,2024,matched,0.211,0.211,NJT_response_2027.pdf,p. 33,0.211,FY25 & FY24 RECOVERY RATIO - LIGHT RAIL.pdf,p. 1
+light_rail,RIVER,Southern Light Rail (River LINE),2024,matched,0.026,0.026,NJT_response_2027.pdf,p. 33,0.026,FY25 & FY24 RECOVERY RATIO - LIGHT RAIL.pdf,p. 1
+bus,001,NEWARK,2025,matched,0.265,0.265,NJT_response_2027.pdf,p. 33,0.265,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 1
+bus,002,JERSEY CITY-JOUR,2025,matched,0.202,0.202,NJT_response_2027.pdf,p. 33,0.202,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 1
+bus,005,KINNEY,2025,matched,0.109,0.109,NJT_response_2027.pdf,p. 33,0.109,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 1
+bus,006,OCEAN AVE-JOURNA,2025,matched,0.142,0.142,NJT_response_2027.pdf,p. 33,0.142,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 1
+bus,008,BERGEN AVENUE,2025,matched,0.167,0.167,NJT_response_2027.pdf,p. 33,0.167,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 1
+bus,009,MONTGOMERY ST -,2025,matched,0.121,0.121,NJT_response_2027.pdf,p. 33,0.121,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 1
+bus,010,BAYONNE-JERSEY C,2025,matched,0.264,0.264,NJT_response_2027.pdf,p. 33,0.264,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 1
+bus,011,NEWARK-WILLOWBRO,2025,matched,0.131,0.131,NJT_response_2027.pdf,p. 33,0.131,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 1
+bus,013,BROAD STREET-CLI,2025,matched,0.261,0.261,NJT_response_2027.pdf,p. 33,0.261,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 1
+bus,014,DUNCAN - MALLORY,2025,matched,0.113,0.113,NJT_response_2027.pdf,p. 33,0.113,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 1
+bus,016,JOURNAL SQ-COMMU,2025,matched,0.0,0,NJT_response_2027.pdf,p. 33,0,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 1
+bus,021,MAIN STREET,2025,matched,0.325,0.325,NJT_response_2027.pdf,p. 33,0.325,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 1
+bus,022,NORTH BERGEN-UNI,2025,matched,0.165,0.165,NJT_response_2027.pdf,p. 33,0.165,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 1
+bus,023,NORTH BERGEN-WEE,2025,matched,0.041,0.041,NJT_response_2027.pdf,p. 33,0.041,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 1
+bus,024,ELIZABETH PORT-D,2025,matched,0.267,0.267,NJT_response_2027.pdf,p. 33,0.267,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 1
+bus,025,SPRINGFIELD AVEN,2025,matched,0.286,0.286,NJT_response_2027.pdf,p. 33,0.286,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 1
+bus,026,IRVINGTON-ELIZAB,2025,matched,0.177,0.177,NJT_response_2027.pdf,p. 33,0.177,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 1
+bus,027,MOUNT PROSPECT,2025,matched,0.226,0.226,NJT_response_2027.pdf,p. 33,0.226,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 1
+bus,028,NEWARK- MONTCLAI,2025,matched,0.149,0.149,NJT_response_2027.pdf,p. 33,0.149,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 1
+bus,029,BLOOMFIELD AVENU,2025,matched,0.281,0.281,NJT_response_2027.pdf,p. 33,0.281,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 1
+bus,030,N. ARLINGTON-KEA,2025,matched,0.172,0.172,NJT_response_2027.pdf,p. 33,0.172,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 1
+bus,031,SOUTH ORANGE AVE,2025,matched,0.29,0.29,NJT_response_2027.pdf,p. 33,0.29,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 1
+bus,034,(372) MARKET STR,2025,matched,0.228,0.228,NJT_response_2027.pdf,p. 33,0.228,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 1
+bus,037,LYONS AVENUE,2025,matched,0.187,0.187,NJT_response_2027.pdf,p. 33,0.187,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 1
+bus,039,IRVINGTON-NEWARK,2025,matched,0.295,0.295,NJT_response_2027.pdf,p. 33,0.295,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 1
+bus,040,KEARNY-JERSEY GA,2025,matched,0.138,0.138,NJT_response_2027.pdf,p. 33,0.138,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 1
+bus,041,PARK AVENUE,2025,matched,0.271,0.271,NJT_response_2027.pdf,p. 33,0.271,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 1
+bus,044,TREMONT AVE-CENT,2025,matched,0.171,0.171,NJT_response_2027.pdf,p. 33,0.171,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 1
+bus,048,ELIZABETH-WOODBR,2025,matched,0.146,0.146,NJT_response_2027.pdf,p. 33,0.146,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 1
+bus,052,MORRIS AVENUE,2025,matched,0.177,0.177,NJT_response_2027.pdf,p. 33,0.177,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 1
+bus,056,ELIZABETH-WNFIEL,2025,matched,0.085,0.085,NJT_response_2027.pdf,p. 33,0.085,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 1
+bus,057,TREMLEY,2025,matched,0.117,0.117,NJT_response_2027.pdf,p. 33,0.117,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 1
+bus,058,ELIZABETH-KENILW,2025,matched,0.144,0.144,NJT_response_2027.pdf,p. 33,0.144,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 1
+bus,059,PLAINFIELD-NEWAR,2025,matched,0.205,0.205,NJT_response_2027.pdf,p. 33,0.205,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 1
+bus,062,NEWARK-NEWARK AI,2025,matched,0.186,0.186,NJT_response_2027.pdf,p. 33,0.186,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 2
+bus,063,LAKEWOOD-JERSEY,2025,matched,0.131,0.131,NJT_response_2027.pdf,p. 33,0.131,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 2
+bus,064,LAKEWOOD-JERSEY,2025,matched,0.192,0.192,NJT_response_2027.pdf,p. 33,0.192,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 2
+bus,065,NEWARK-SOMERVILL,2025,matched,0.103,0.103,NJT_response_2027.pdf,p. 33,0.103,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 2
+bus,066,NEWARK-MOUNTAINS,2025,matched,0.106,0.106,NJT_response_2027.pdf,p. 33,0.106,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 2
+bus,067,TOMS RIVER-LAKEW,2025,matched,0.107,0.107,NJT_response_2027.pdf,p. 33,0.107,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 2
+bus,068,OLD BRIDGE-E. BR,2025,matched,0.147,0.147,NJT_response_2027.pdf,p. 33,0.147,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 2
+bus,070,NEWARK-LIVINGSTO,2025,matched,0.199,0.199,NJT_response_2027.pdf,p. 33,0.199,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 2
+bus,071,NEWARK-WEST CALD,2025,matched,0.146,0.146,NJT_response_2027.pdf,p. 33,0.146,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 2
+bus,072,PATERSON-BLOOMFI,2025,matched,0.265,0.265,NJT_response_2027.pdf,p. 33,0.265,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 2
+bus,073,NEWARK-ORANGE-LI,2025,matched,0.174,0.174,NJT_response_2027.pdf,p. 33,0.174,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 2
+bus,074,PATERSON-NUTLEY-,2025,matched,0.209,0.209,NJT_response_2027.pdf,p. 33,0.209,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 2
+bus,076,NEWARK-HACKENSAC,2025,matched,0.205,0.205,NJT_response_2027.pdf,p. 33,0.205,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 2
+bus,078,NEWARK-SECAUCUS,2025,matched,0.109,0.109,NJT_response_2027.pdf,p. 33,0.109,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 2
+bus,079,NEWARK-PARSIPPAN,2025,matched,0.108,0.108,NJT_response_2027.pdf,p. 33,0.108,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 2
+bus,080,GREENVILLE-JSQ-E,2025,matched,0.22,0.22,NJT_response_2027.pdf,p. 33,0.22,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 2
+bus,081,BAYONNE-JERSEY C,2025,matched,0.206,0.206,NJT_response_2027.pdf,p. 33,0.206,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 2
+bus,082,UNION CITY-JERSE,2025,matched,0.144,0.144,NJT_response_2027.pdf,p. 33,0.144,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 2
+bus,083,HACKENSACK-JERSE,2025,matched,0.165,0.165,NJT_response_2027.pdf,p. 33,0.165,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 2
+bus,084,N. BERGEN-JERSEY,2025,matched,0.175,0.175,NJT_response_2027.pdf,p. 33,0.175,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 2
+bus,085,MILL CREEK-HARMO,2025,matched,0.239,0.239,NJT_response_2027.pdf,p. 33,0.239,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 2
+bus,086,UNION CITY-JERSE,2025,matched,0.091,0.091,NJT_response_2027.pdf,p. 33,0.091,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 2
+bus,087,JERSEY CITY-HOBO,2025,matched,0.245,0.245,NJT_response_2027.pdf,p. 33,0.245,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 2
+bus,088,N. BERGEN-JERSEY,2025,matched,0.248,0.248,NJT_response_2027.pdf,p. 33,0.248,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 2
+bus,089,NORTH BERGEN-HOB,2025,matched,0.164,0.164,NJT_response_2027.pdf,p. 33,0.164,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 2
+bus,090,GROVE STREET CRO,2025,matched,0.199,0.199,NJT_response_2027.pdf,p. 33,0.199,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 2
+bus,092,ORANGE CROSSTOWN,2025,matched,0.185,0.185,NJT_response_2027.pdf,p. 33,0.185,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 2
+bus,094,STUYVESANT CROSS,2025,matched,0.24,0.24,NJT_response_2027.pdf,p. 33,0.24,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 2
+bus,096,18TH STREET CROS,2025,matched,0.136,0.136,NJT_response_2027.pdf,p. 33,0.136,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 2
+bus,097,EAST ORANGE-MONT,2025,matched,0.063,0.063,NJT_response_2027.pdf,p. 33,0.063,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 2
+bus,099,CLIFTON AVENUE C,2025,matched,0.175,0.175,NJT_response_2027.pdf,p. 33,0.175,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 2
+bus,101,WEST ORANGE-NEW,2025,matched,0.26,0.26,NJT_response_2027.pdf,p. 33,0.26,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 2
+bus,102,BLOOMFIELD-NEW Y,2025,matched,0.615,0.615,NJT_response_2027.pdf,p. 33,0.615,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 2
+bus,105,WEST CALDWELL-NE,2025,matched,0.421,0.421,NJT_response_2027.pdf,p. 33,0.421,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 2
+bus,107,IRVINGTON-NEW YO,2025,matched,0.496,0.496,NJT_response_2027.pdf,p. 33,0.496,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 2
+bus,108,NEWARK-NEW YORK,2025,matched,0.37,0.37,NJT_response_2027.pdf,p. 33,0.37,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 3
+bus,109,NORTH NEWARK-KEA,2025,matched,0.506,0.506,NJT_response_2027.pdf,p. 33,0.506,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 3
+bus,111,NEW YORK-IKEA-JE,2025,matched,0.982,0.982,NJT_response_2027.pdf,p. 33,0.982,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 3
+bus,112,CLARK-NEW YORK,2025,matched,0.459,0.459,NJT_response_2027.pdf,p. 33,0.459,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 3
+bus,113,DUNELLEN-NEW YOR,2025,matched,0.442,0.442,NJT_response_2027.pdf,p. 33,0.442,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 3
+bus,114,BRIDGEWATER-NEW,2025,matched,0.449,0.449,NJT_response_2027.pdf,p. 33,0.449,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 3
+bus,115,RAHWAY-NEW YORK,2025,matched,0.547,0.547,NJT_response_2027.pdf,p. 33,0.547,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 3
+bus,116,PERTH AMBOY-NEW,2025,matched,0.379,0.379,NJT_response_2027.pdf,p. 33,0.379,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 3
+bus,117,SOMERVILLE-NEW Y,2025,matched,0.353,0.353,NJT_response_2027.pdf,p. 33,0.353,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 3
+bus,119,BAYONNE-JERSEY C,2025,matched,0.54,0.54,NJT_response_2027.pdf,p. 33,0.54,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 3
+bus,120,BAYONNE-NEW YORK,2025,matched,0.247,0.247,NJT_response_2027.pdf,p. 33,0.247,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 3
+bus,121,NORTH BERGEN-NEW,2025,matched,0.279,0.279,NJT_response_2027.pdf,p. 33,0.279,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 3
+bus,122,SECAUCUS-NEW YOR,2025,matched,0.492,0.492,NJT_response_2027.pdf,p. 33,0.492,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 3
+bus,123,JERSEY CITY-UNIO,2025,matched,0.429,0.429,NJT_response_2027.pdf,p. 33,0.429,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 3
+bus,124,SECAUCUS-NEW YOR,2025,matched,0.283,0.283,NJT_response_2027.pdf,p. 33,0.283,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 3
+bus,125,JERSEY CITY-JSQ-,2025,matched,0.48,0.48,NJT_response_2027.pdf,p. 33,0.48,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 3
+bus,126,HOBOKEN-NEW YORK,2025,matched,0.569,0.569,NJT_response_2027.pdf,p. 33,0.569,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 3
+bus,127,RIDGEFIELD-UNION,2025,matched,0.43,0.43,NJT_response_2027.pdf,p. 33,0.43,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 3
+bus,128,N. BERGEN-BLVD E,2025,matched,0.444,0.444,NJT_response_2027.pdf,p. 33,0.444,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 3
+bus,129,SECAUCUS-UNION C,2025,matched,0.341,0.341,NJT_response_2027.pdf,p. 33,0.341,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 3
+bus,130,LAKEWOOD-NY-UNIO,2025,matched,0.574,0.574,NJT_response_2027.pdf,p. 33,0.574,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 3
+bus,131,FREEHOLD-SAYREVI,2025,matched,0.459,0.459,NJT_response_2027.pdf,p. 33,0.459,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 3
+bus,132,LAKEWOOD-NY-GORD,2025,matched,0.665,0.665,NJT_response_2027.pdf,p. 33,0.665,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 3
+bus,133,OLD BRIDGE-ABERD,2025,matched,0.299,0.299,NJT_response_2027.pdf,p. 33,0.299,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 3
+bus,135,FREEHOLD-MATAWAN,2025,matched,0.58,0.58,NJT_response_2027.pdf,p. 33,0.58,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 3
+bus,136,LAKEWOOD-NY FREE,2025,matched,0.61,0.61,NJT_response_2027.pdf,p. 33,0.61,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 3
+bus,137,TOMS RIVER-NEW Y,2025,matched,0.491,0.491,NJT_response_2027.pdf,p. 33,0.491,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 3
+bus,138,OLD BRIDGE-EAST,2025,matched,0.426,0.426,NJT_response_2027.pdf,p. 33,0.426,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 3
+bus,139,LAKEWOOD-OLD BRI,2025,matched,0.665,0.665,NJT_response_2027.pdf,p. 33,0.665,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 3
+bus,144,ELMWOOD PARK-HAC,2025,matched,0.339,0.339,NJT_response_2027.pdf,p. 33,0.339,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 3
+bus,145,FAIR LAWN-NEW YO,2025,matched,0.446,0.446,NJT_response_2027.pdf,p. 33,0.446,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 3
+bus,148,MIDLAND PARK-YOR,2025,matched,0.377,0.377,NJT_response_2027.pdf,p. 33,0.377,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 3
+bus,151,PATERSON-NEW YOR,2025,matched,0.423,0.423,NJT_response_2027.pdf,p. 33,0.423,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 3
+bus,153,FAIRVIEW-FORT LE,2025,matched,0.288,0.288,NJT_response_2027.pdf,p. 33,0.288,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 3
+bus,154,FORT LEE-PALISAD,2025,matched,0.353,0.353,NJT_response_2027.pdf,p. 33,0.353,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 3
+bus,155,BOGOTA-RIDGEFILE,2025,matched,0.372,0.372,NJT_response_2027.pdf,p. 33,0.372,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 4
+bus,156,ENGELWOOD CLIFFS,2025,matched,0.486,0.486,NJT_response_2027.pdf,p. 33,0.486,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 4
+bus,157,TEANECK-RIDGEFIE,2025,matched,0.312,0.312,NJT_response_2027.pdf,p. 33,0.312,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 4
+bus,158,FORT LEE-EDGEWAT,2025,matched,0.477,0.477,NJT_response_2027.pdf,p. 33,0.477,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 4
+bus,159,FORT LEE-NEW YOR,2025,matched,0.467,0.467,NJT_response_2027.pdf,p. 33,0.467,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 4
+bus,160,ELMWOOD PARK-WAL,2025,matched,0.376,0.376,NJT_response_2027.pdf,p. 33,0.376,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 4
+bus,161,PATERSON-PASSAIC,2025,matched,0.441,0.441,NJT_response_2027.pdf,p. 33,0.441,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 4
+bus,162,MAYWOOD-NEW YORK,2025,matched,0.35,0.35,NJT_response_2027.pdf,p. 33,0.35,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 4
+bus,163,(364) RIDGEWOOD-,2025,matched,0.348,0.348,NJT_response_2027.pdf,p. 33,0.348,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 4
+bus,164,MIDLAND PARK-FAI,2025,matched,0.367,0.367,NJT_response_2027.pdf,p. 33,0.367,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 4
+bus,165,WESTWOOD-NEW YOR,2025,matched,0.382,0.382,NJT_response_2027.pdf,p. 33,0.382,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 4
+bus,166,CRESSKILL-BERGEN,2025,matched,0.368,0.368,NJT_response_2027.pdf,p. 33,0.368,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 4
+bus,167,HARRINGTON PARK-,2025,matched,0.468,0.468,NJT_response_2027.pdf,p. 33,0.468,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 4
+bus,168,PARAMUS-NEW YORK,2025,matched,0.316,0.316,NJT_response_2027.pdf,p. 33,0.316,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 4
+bus,171,PATERSON-NEW YOR,2025,matched,0.345,0.345,NJT_response_2027.pdf,p. 33,0.345,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 4
+bus,175,RIDGEWOOD-NEW YO,2025,matched,0.269,0.269,NJT_response_2027.pdf,p. 33,0.269,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 4
+bus,177,HARRINGTON PARK-,2025,matched,0.459,0.459,NJT_response_2027.pdf,p. 33,0.459,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 4
+bus,178,HACKENSACK-ENGLE,2025,matched,0.29,0.29,NJT_response_2027.pdf,p. 33,0.29,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 4
+bus,181,HOBOKEN-NEW YORK,2025,matched,0.382,0.382,NJT_response_2027.pdf,p. 33,0.382,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 4
+bus,182,HACKENSACK-NEW Y,2025,matched,0.453,0.453,NJT_response_2027.pdf,p. 33,0.453,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 4
+bus,186,DUMONT-NEW YORK,2025,matched,0.41,0.41,NJT_response_2027.pdf,p. 33,0.41,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 4
+bus,188,RIVER ROAD-NEW Y,2025,matched,0.397,0.397,NJT_response_2027.pdf,p. 33,0.397,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 4
+bus,190,PATERSON-SECAUCU,2025,matched,0.394,0.394,NJT_response_2027.pdf,p. 33,0.394,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 4
+bus,191,WILLOWBROOK-MONT,2025,matched,0.483,0.483,NJT_response_2027.pdf,p. 34,0.483,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 4
+bus,192,CLIFTON-NEW YORK,2025,matched,0.478,0.478,NJT_response_2027.pdf,p. 34,0.478,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 4
+bus,193,WILLOWBROOK-NEW,2025,matched,0.991,0.991,NJT_response_2027.pdf,p. 34,0.991,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 4
+bus,194,STOCKHOLM-WEST M,2025,matched,0.511,0.511,NJT_response_2027.pdf,p. 34,0.511,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 4
+bus,195,WILLOWBBROOK-CED,2025,matched,0.385,0.385,NJT_response_2027.pdf,p. 34,0.385,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 4
+bus,196,WARWICK-RINGWOOD,2025,matched,0.743,0.743,NJT_response_2027.pdf,p. 34,0.743,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 4
+bus,197,WARWICK-WAYNE-NE,2025,matched,0.531,0.531,NJT_response_2027.pdf,p. 34,0.531,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 4
+bus,198,WAYNE-WILLIAM PA,2025,matched,0.682,0.682,NJT_response_2027.pdf,p. 34,0.682,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 4
+bus,199,CLIFTON-LYNDHURS,2025,matched,0.37,0.37,NJT_response_2027.pdf,p. 34,0.37,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 4
+bus,250,GO25 (250) IRVINGTON,2025,matched,0.208,0.208,NJT_response_2027.pdf,p. 34,0.208,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 4
+bus,258,GO28 (258) NEWARK AI,2025,matched,0.165,0.165,NJT_response_2027.pdf,p. 34,0.165,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 4
+bus,308,(SEASONAL) GREAT,2025,matched,0.0,0,NJT_response_2027.pdf,p. 34,0,FY25 & FY24 RECOVERY RATIO - BUS.pdf,p. 4
+bus,313,CAPE MAY- WILDWO,2025,matched,0.069,0.069,NJT_response_2027.pdf,p. 34,0.069,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 4
+bus,315,CAPE MAY- WILDWO,2025,matched,0.077,0.077,NJT_response_2027.pdf,p. 34,0.077,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 5
+bus,316,(SEASONAL) CAPE,2025,matched,0.165,0.165,NJT_response_2027.pdf,p. 34,0.165,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 5
+bus,317,ASBURY PARK-FORT,2025,matched,0.106,0.106,NJT_response_2027.pdf,p. 34,0.106,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 5
+bus,319,NEW YORK-ATLANTI,2025,matched,1.208,1.208,NJT_response_2027.pdf,p. 34,1.208,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 5
+bus,320,MILL CREEK-N. BE,2025,matched,0.788,0.788,NJT_response_2027.pdf,p. 34,0.788,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 5
+bus,321,VINCE LOMBARDI P,2025,matched,0.495,0.495,NJT_response_2027.pdf,p. 34,0.495,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 5
+bus,324,WAYNE RT.23 TRAN,2025,matched,0.63,0.63,NJT_response_2027.pdf,p. 34,0.63,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 5
+bus,329,HARMON COVE-SECA,2025,matched,0.055,0.055,NJT_response_2027.pdf,p. 34,0.055,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 5
+bus,346,PRINCETON DINKY,2025,matched,0.159,0.159,NJT_response_2027.pdf,p. 34,0.159,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 5
+bus,353,(SEASONAL) MEADO,2025,matched,0.0,0,NJT_response_2027.pdf,p. 34,0,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 5
+bus,355,AMERICAN DREAM-N,2025,matched,1.538,1.538,NJT_response_2027.pdf,p. 34,1.538,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 5
+bus,361,NEWARK EXPRESS,2025,matched,0.136,0.136,NJT_response_2027.pdf,p. 34,0.136,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 5
+bus,375,SPRINGFIELD AVE,2025,matched,0.095,0.095,NJT_response_2027.pdf,p. 34,0.095,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 5
+bus,378,NEWARK-SECAUCUS,2025,matched,0.012,0.012,NJT_response_2027.pdf,p. 34,0.012,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 5
+bus,400,SICKLERVILLE-PHI,2025,matched,0.128,0.128,NJT_response_2027.pdf,p. 34,0.128,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 5
+bus,401,SALEM-PHILADELPI,2025,matched,0.083,0.083,NJT_response_2027.pdf,p. 34,0.083,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 5
+bus,402,PENNSVILLE-PHILA,2025,matched,0.125,0.125,NJT_response_2027.pdf,p. 34,0.125,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 5
+bus,403,CAMDEN--LINDENWO,2025,matched,0.097,0.097,NJT_response_2027.pdf,p. 34,0.097,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 5
+bus,404,CHERRY HILL MALL,2025,matched,0.129,0.129,NJT_response_2027.pdf,p. 34,0.129,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 5
+bus,405,CAMDEN-MARCANTVI,2025,matched,0.096,0.096,NJT_response_2027.pdf,p. 34,0.096,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 5
+bus,406,BERLIN-MARLTON-P,2025,matched,0.106,0.106,NJT_response_2027.pdf,p. 34,0.106,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 5
+bus,407,CAMDEN-MARCANTVI,2025,matched,0.073,0.073,NJT_response_2027.pdf,p. 34,0.073,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 5
+bus,408,MILLVILLE-PHILAD,2025,matched,0.101,0.101,NJT_response_2027.pdf,p. 34,0.101,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 5
+bus,409,TRENTON-WILLINGB,2025,matched,0.104,0.104,NJT_response_2027.pdf,p. 34,0.104,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 5
+bus,410,BRIDGETON-PHILAD,2025,matched,0.097,0.097,NJT_response_2027.pdf,p. 34,0.097,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 5
+bus,412,SEWELL-GLASSBORO,2025,matched,0.075,0.075,NJT_response_2027.pdf,p. 34,0.075,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 5
+bus,413,CAMDEN-MOUNT HOL,2025,matched,0.123,0.123,NJT_response_2027.pdf,p. 34,0.123,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 5
+bus,414,PHILADELPHI-MOOR,2025,matched,0.064,0.064,NJT_response_2027.pdf,p. 34,0.064,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 5
+bus,417,MT. HOLLY-WILLIN,2025,matched,0.039,0.039,NJT_response_2027.pdf,p. 34,0.039,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 5
+bus,418,TRENTON EXPRESS,2025,matched,0.034,0.034,NJT_response_2027.pdf,p. 34,0.034,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 5
+bus,419,CAMDEN-RT.73/PEN,2025,matched,0.036,0.036,NJT_response_2027.pdf,p. 34,0.036,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 5
+bus,450,CHERRY HILL MALL,2025,matched,0.088,0.088,NJT_response_2027.pdf,p. 34,0.088,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 5
+bus,451,CAMDEN-VOORHEES,2025,matched,0.035,0.035,NJT_response_2027.pdf,p. 34,0.035,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 5
+bus,452,CAMDEN-36TH ST.,2025,matched,0.058,0.058,NJT_response_2027.pdf,p. 34,0.058,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 5
+bus,453,FERRY AVENUE PAT,2025,matched,0.049,0.049,NJT_response_2027.pdf,p. 34,0.049,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 5
+bus,455,CHERRY HILL MALL,2025,matched,0.063,0.063,NJT_response_2027.pdf,p. 34,0.063,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 6
+bus,457,MOORESTOWN MALL-,2025,matched,0.062,0.062,NJT_response_2027.pdf,p. 34,0.062,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 6
+bus,459,VOORHEES TOWN CE,2025,matched,0.06,0.06,NJT_response_2027.pdf,p. 34,0.06,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 6
+bus,463,WOODBURY-AVANDAL,2025,matched,0.043,0.043,NJT_response_2027.pdf,p. 34,0.043,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 6
+bus,501,ATLANTIC CITY-BR,2025,matched,0.063,0.063,NJT_response_2027.pdf,p. 34,0.063,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 6
+bus,502,ATLANTIC CITY-HA,2025,matched,0.17,0.17,NJT_response_2027.pdf,p. 34,0.17,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 6
+bus,504,ATLANTIC CITY-VE,2025,matched,0.064,0.064,NJT_response_2027.pdf,p. 34,0.064,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 6
+bus,505,ATLANTIC CITY-MA,2025,matched,0.099,0.099,NJT_response_2027.pdf,p. 34,0.099,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 6
+bus,507,ATLANTIC CITY-OC,2025,matched,0.188,0.188,NJT_response_2027.pdf,p. 34,0.188,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 6
+bus,508,ATLANTIC CITY-RI,2025,matched,0.161,0.161,NJT_response_2027.pdf,p. 34,0.161,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 6
+bus,509,ATLANTIC CITY-SO,2025,matched,0.165,0.165,NJT_response_2027.pdf,p. 34,0.165,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 6
+bus,510,CAPE MAY-WILDWOO,2025,matched,0.269,0.269,NJT_response_2027.pdf,p. 34,0.269,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 6
+bus,551,PHILADELPHIA-ATL,2025,matched,0.236,0.236,NJT_response_2027.pdf,p. 34,0.236,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 6
+bus,552,CAPE MAY-ATLANTI,2025,matched,0.115,0.115,NJT_response_2027.pdf,p. 34,0.115,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 6
+bus,553,UPPER DEERFIELD-,2025,matched,0.119,0.119,NJT_response_2027.pdf,p. 34,0.119,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 6
+bus,554,LINDENWOLD-PATCO,2025,matched,0.138,0.138,NJT_response_2027.pdf,p. 34,0.138,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 6
+bus,555,AVANDALE-30TH ST,2025,matched,0.129,0.129,NJT_response_2027.pdf,p. 34,0.129,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 6
+bus,559,LAKEWOOD-ATLANTI,2025,matched,0.157,0.157,NJT_response_2027.pdf,p. 34,0.157,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 6
+bus,600,TRENTON-PLAINSBO,2025,matched,0.074,0.074,NJT_response_2027.pdf,p. 34,0.074,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 6
+bus,601,COLLEGE OF NJ-TR,2025,matched,0.126,0.126,NJT_response_2027.pdf,p. 34,0.126,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 6
+bus,603,MERCER MALL-HAMI,2025,matched,0.12,0.12,NJT_response_2027.pdf,p. 34,0.12,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 6
+bus,605,MONTGOMERY-PRINC,2025,matched,0.046,0.046,NJT_response_2027.pdf,p. 34,0.046,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 6
+bus,606,PRINCETON-MERCER,2025,matched,0.141,0.141,NJT_response_2027.pdf,p. 34,0.141,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 6
+bus,607,EWING-TRENTON-IN,2025,matched,0.075,0.075,NJT_response_2027.pdf,p. 34,0.075,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 6
+bus,608,HAMILTON-WEST TR,2025,matched,0.082,0.082,NJT_response_2027.pdf,p. 34,0.082,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 6
+bus,609,EWING-QUAKER BRI,2025,matched,0.117,0.117,NJT_response_2027.pdf,p. 34,0.117,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 6
+bus,610,TRENTON SEASONAL,2025,matched,0.009,0.009,NJT_response_2027.pdf,p. 34,0.009,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 6
+bus,611,TRENTON-RIVER VI,2025,matched,0.716,0.716,NJT_response_2027.pdf,p. 34,0.716,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 6
+bus,612,LAWRENCE-W. WIND,2025,matched,0.015,0.015,NJT_response_2027.pdf,p. 34,0.015,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 6
+bus,613,MERCER MALL-YARD,2025,matched,0.162,0.162,NJT_response_2027.pdf,p. 34,0.162,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 6
+bus,619,EWING-MERCER COU,2025,matched,0.098,0.098,NJT_response_2027.pdf,p. 34,0.098,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 6
+bus,624,PENNINGTON-EAST,2025,matched,0.049,0.049,NJT_response_2027.pdf,p. 34,0.049,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 6
+bus,703,HALEDON-PATERSON,2025,matched,0.204,0.204,NJT_response_2027.pdf,p. 34,0.204,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 6
+bus,704,(365&397)PATERSO,2025,matched,0.217,0.217,NJT_response_2027.pdf,p. 34,0.217,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 6
+bus,712,(366) HACKENSACK,2025,matched,0.23,0.23,NJT_response_2027.pdf,p. 34,0.23,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 6
+bus,770,PATERSON-HACKENS,2025,matched,0.165,0.165,NJT_response_2027.pdf,p. 34,0.165,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 7
+bus,830,ASBURY PK-PT PLE,2025,matched,0.049,0.049,NJT_response_2027.pdf,p. 34,0.049,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 7
+bus,831,RED BANK-LONG BR,2025,matched,0.068,0.068,NJT_response_2027.pdf,p. 34,0.068,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 7
+bus,832,BROOKDALE CC-RED,2025,matched,0.083,0.083,NJT_response_2027.pdf,p. 34,0.083,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 7
+bus,834,RED BANK-HIGHLAN,2025,matched,0.069,0.069,NJT_response_2027.pdf,p. 34,0.069,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 7
+bus,836,ASBURY PK-FREEHO,2025,matched,0.077,0.077,NJT_response_2027.pdf,p. 34,0.077,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 7
+bus,837,SEAVIEW SQ MALL-,2025,matched,0.085,0.085,NJT_response_2027.pdf,p. 34,0.085,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 7
+bus,838,FREEHOLD-RED BAN,2025,matched,0.046,0.046,NJT_response_2027.pdf,p. 34,0.046,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 7
+bus,871,MORRISTOWN-BOONT,2025,matched,0.065,0.065,NJT_response_2027.pdf,p. 34,0.065,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 7
+bus,872,MORRISTOWN-RT. 1,2025,matched,0.032,0.032,NJT_response_2027.pdf,p. 34,0.032,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 7
+bus,873,GREYSTONE-MORRIS,2025,matched,0.047,0.047,NJT_response_2027.pdf,p. 34,0.047,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 7
+bus,874,MORRISTOWN-WILLO,2025,matched,0.108,0.108,NJT_response_2027.pdf,p. 34,0.108,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 7
+bus,875,ROCKAWAY-DOVER-R,2025,matched,0.048,0.048,NJT_response_2027.pdf,p. 34,0.048,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 7
+bus,878,MORRIS-FLORPARK-,2025,matched,0.007,0.007,NJT_response_2027.pdf,p. 34,0.007,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 7
+bus,880,MORROS-DOVER-ROC,2025,matched,0.101,0.101,NJT_response_2027.pdf,p. 34,0.101,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 7
+bus,986,SUMMIT-MURRAY HI,2025,matched,0.032,0.032,NJT_response_2027.pdf,p. 34,0.032,FY26  FY25 RECOVERY RATIO - BUS.pdf,p. 7
+light_rail,HBLR,Hudson-Bergen Light Rail,2025,matched,0.112,0.112,NJT_response_2027.pdf,p. 33,0.112,FY26  FY25 RECOVERY RATIO - LIGHT RAIL.pdf,p. 1
+light_rail,NLR,Newark Light Rail,2025,matched,0.223,0.223,NJT_response_2027.pdf,p. 33,0.223,FY26  FY25 RECOVERY RATIO - LIGHT RAIL.pdf,p. 1
+light_rail,RIVER,Southern Light Rail (River LINE),2025,matched,0.019,0.019,NJT_response_2027.pdf,p. 33,0.019,FY26  FY25 RECOVERY RATIO - LIGHT RAIL.pdf,p. 1
+rail,11000,Northeast Corridor,2025,matched,0.515,0.515,NJT_response_2027.pdf,p. 33,0.515,FY26  FY25 RECOVERY RATIO - RAIL.pdf,p. 1
+rail,13000,North Jersey Coast Line,2025,matched,0.364,0.364,NJT_response_2027.pdf,p. 33,0.364,FY26  FY25 RECOVERY RATIO - RAIL.pdf,p. 1
+rail,15000,Raritan Valley,2025,matched,0.251,0.251,NJT_response_2027.pdf,p. 33,0.251,FY26  FY25 RECOVERY RATIO - RAIL.pdf,p. 1
+rail,17500,Pascack Valley,2025,matched,0.316,0.316,NJT_response_2027.pdf,p. 33,0.316,FY26  FY25 RECOVERY RATIO - RAIL.pdf,p. 1
+rail,18000,Atlantic City,2025,matched,0.088,0.088,NJT_response_2027.pdf,p. 33,0.088,FY26  FY25 RECOVERY RATIO - RAIL.pdf,p. 1

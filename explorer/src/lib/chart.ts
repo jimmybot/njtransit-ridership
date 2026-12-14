@@ -41,7 +41,7 @@ export function chartData(lines: Series[], metric: Metric, chart: ChartType) {
 				top,
 				bottom,
 				comparison,
-				estimate: metric === 'trips' && record.status === 'estimated'
+				estimate: metric === 'trips' ? record.status === 'estimated' : !!record.ratioEstimated
 			};
 		});
 		return {

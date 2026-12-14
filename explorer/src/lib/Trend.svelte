@@ -34,6 +34,15 @@
 	let stacked = $derived(view === 'stacked');
 	let multi = $derived(lines.length > 1);
 	let plotted = $derived(series.filter((item) => item.included));
+	const estimateNoteId = $props.id();
+	let hasModeEstimate = $derived(
+		metric === 'ratio' &&
+			plotted.some(
+				({ line, points }) =>
+					line.kind === 'mode' &&
+					points.some((p) => p.year === 2026 && p.estimate && p.top !== null)
+			)
+	);
 	let countLabel = $derived(counted.some((line) => line.kind !== 'line') ? 'series' : 'lines');
 	let hasOverlap = $derived(!indexed && metric === 'trips' && counted.length < lines.length);
 	let showLineChange = $derived(multi && (indexed || metric === 'trips'));
@@ -65,8 +74,8 @@
 	let paths = $derived(
 		plotted.map((item) => {
 			const points = columns.map(({ year, x, index }) => {
-				const { top, bottom } = item.points[index];
-				return { year, x, y: top === null ? null : yPos(top), bottom: yPos(bottom) };
+				const { top, bottom, estimate } = item.points[index];
+				return { year, x, y: top === null ? null : yPos(top), bottom: yPos(bottom), estimate };
 			});
 			return { ...item, points, area: stacked ? areaPath(points) : '' };
 		})
@@ -113,8 +122,10 @@
 	type Item = (typeof series)[number];
 	type Point = Item['points'][number];
 	function chipValue(point: Point) {
-		if (indexed && multi) return point.top?.toFixed(1);
-		if (point.value !== null) return format(point.value, metric);
+		if (point.value === null) return;
+		const value = indexed && multi ? point.top?.toFixed(1) : format(point.value, metric);
+		if (value && metric === 'ratio' && point.estimate) return 'Est. ' + value;
+		return value;
 	}
 	// Reserve space for the widest value so scrubbing years never moves the plot.
 	let chips = $derived(
@@ -141,7 +152,8 @@
 	function chipLabel(item: Item, point?: Point) {
 		const name = 'Remove ' + item.label;
 		if (!point) return name;
-		if (indexed) return `${name}, FY ${point.year} ${pointText(point, item.baseYear)}`;
+		if (indexed || point.estimate)
+			return `${name}, FY ${point.year} ${pointText(point, item.baseYear)}`;
 		if (!item.included) return name + ', included in a selected total';
 		if (!point.comparison) return name;
 		return `${name}, FY ${point.year} ${pointText(point)} trips, ${point.comparison.label} vs FY ${point.year - 1}`;
@@ -194,12 +206,12 @@
 		<div class="summary" aria-live="polite">
 			<p class={{ indexed }}>
 				{#if indexed}
-					{metrics[metric]} index in FY {current.year}
+					{metrics[metric]} index in FY {current.year}{!multi && readEstimate ? ' (estimated)' : ''}
 					{#if commonBase}
 						<span class="base">FY {commonBase} = 100</span>
 					{/if}
 				{:else if metric === 'ratio'}
-					Fare recovery ratio in FY {current.year}
+					Fare recovery ratio in FY {current.year}{!multi && readEstimate ? ' (estimated)' : ''}
 				{:else if summary && counted.length > 1 && summary.count < counted.length}
 					FY {current.year}
 					{readEstimate ? 'estimate' : 'trips'} ({summary.count} of {counted.length}
@@ -285,6 +297,7 @@
 			<svg
 				viewBox={`0 -14 ${width} ${plotHeight + 48}`}
 				role="img"
+				aria-describedby={hasModeEstimate ? estimateNoteId : undefined}
 				aria-label={(stacked ? 'Stacked ridership' : metrics[metric] + (indexed ? ' index' : '')) +
 					' by fiscal year. ' +
 					columns.map((col) => columnLabel(col.index)).join(', ')}
@@ -339,6 +352,7 @@
 									stroke={item.line.color}
 									stroke-width="3"
 									stroke-linecap="round"
+									stroke-dasharray={point.estimate ? '0 6' : undefined}
 								/>
 							{/if}
 						{/each}
@@ -400,6 +414,12 @@
 				</div>
 			{/if}
 		</div>
+		{#if hasModeEstimate}
+			<p class="footnote" id={estimateNoteId}>
+				* Dotted lines show FY 2026 estimates using the FY 2025 percentage-point gap between board
+				and OPRA figures.
+			</p>
+		{/if}
 	{:else if indexed && series.some((s) => s.points.some((p) => p.value !== null))}
 		<div class="empty">
 			<strong>No positive base year</strong>
@@ -680,6 +700,9 @@
 	.plot {
 		margin: 0 22px 22px 15px;
 		position: relative;
+	}
+	.footnote {
+		border-top: 1px solid var(--divider);
 	}
 	.plot svg {
 		width: 100%;

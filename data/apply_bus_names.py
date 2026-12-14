@@ -13,6 +13,7 @@ from pathlib import Path
 
 DATA = Path(__file__).resolve().parent
 REVIEW = DATA / "review" / "bus-names-2026-12-13"
+RAW = DATA / "raw" / REVIEW.name
 LIB = DATA.parent / "explorer" / "src" / "lib"
 DIVISIONS = DATA / "derived" / "divisions.csv"
 FULL_NAMES = LIB / "bus-names.json"
@@ -32,7 +33,7 @@ def by_code(records):
 
 def reviewed_rows():
     proposal = snapshot("proposed-changes.json")
-    page = gzip.decompress((REVIEW / "all-schedules.html.gz").read_bytes())
+    page = gzip.decompress((RAW / "all-schedules.html.gz").read_bytes())
     if hashlib.sha256(page).hexdigest() != proposal["metadata"]["source_sha256"]:
         raise ValueError("All Schedules snapshot checksum mismatch")
 
@@ -48,7 +49,7 @@ def reviewed_rows():
         raise ValueError("Embedded bus routes differ from the saved extract")
 
     # Titles were captured separately. Check the numeric schedule IDs and repeats.
-    titles = snapshot("timetable-titles.json")
+    titles = json.loads((RAW / "timetable-titles.json").read_text(encoding="utf-8"))
     numbers = (values[values[ref]["bus_number"]] for ref in values[routes["busSchedules"]])
     if Counter(n for n in numbers if n.isdigit()) != Counter(t["id"] for t in titles):
         raise ValueError("Numeric timetable IDs differ from the saved page")

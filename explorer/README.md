@@ -24,7 +24,7 @@ Select a bus or commuter rail division to see its routes or lines above the char
 
 For long bus lists, choose **Show all** to expand the list. Hover over a number or focus it with the keyboard to see the route name.
 
-The picker and division lists include only routes and lines with at least one full year of reported or estimated ridership. Shared links skip routes without a full year. For eligible routes, the table and CSV retain partial-year subtotals.
+The picker and division lists include only routes and lines with at least one full year of published ridership. Shared links skip routes without a full year. For eligible routes, the table and CSV retain partial-year subtotals.
 
 Each division’s pie icon shows its share of passenger trips for that mode in the latest full fiscal year. Hover over the icon for the percentage and year. The [division table](../data/derived/divisions.md#fy2026-ridership-shares) lists the FY2026 figures.
 
@@ -36,7 +36,7 @@ Select the first option in each mode to compare all three totals, or open `?line
 | Rail       | `rail-ALL`       | `rail-HOBOKEN`, `rail-NEWARK`, `rail-ATLANTIC-CITY`  |
 | Light rail | `light_rail-ALL` | `light_rail-HBLR`, `light_rail-NLR`, `light_rail-RL` |
 
-Bus and commuter rail divisions add available annual trips for their [fixed lists of lines](../data/derived/divisions.md). Greenville stays in Northern. Atlantic City appears separately from Newark for ridership reporting. Divisions add up to the total for each mode from FY2019 onward.
+Bus and commuter rail divisions add available annual trips for their [fixed lists of lines](../data/derived/divisions.md). Greenville stays in Northern. Atlantic City appears separately from Newark for ridership reporting. Divisions add up to the total for each mode from FY2018 onward.
 
 **Compare FY2025 and FY2026 with care.** The bus total covers 264 routes in FY2025 and 226 in FY2026. The June FY2026 report omits several contract services. A gap does not mean service stopped.
 
@@ -44,11 +44,19 @@ Light rail has three [division totals](../data/derived/divisions.md#light-rail-d
 
 The headline and stacked chart count overlapping selections once. For example, `?lines=bus-NORTHERN,bus-006` includes Route 006 in Northern’s total. The stacked chart marks Route 006 with a hollow dot and draws only Northern’s band. The other chart views, table, and CSV keep both series. Whole modes and light rail divisions show reported fare recovery when available. Bus and commuter rail divisions have no reported ratio.
 
+## Fare recovery by mode
+
+Choose **All bus routes**, **All rail lines**, or **All light rail**, then **Fare recovery**. The chart and table show NJ Transit’s published board figures excluding overhead for FY2018–25. In Line and Indexed views, a dotted segment connects FY2025 to the FY2026 estimate. **Est.** marks the estimates of 35.4% for bus, 39.2% for rail, and 11.8% for light rail. Individual lines and divisions keep their existing figures.
+
+The estimate adds each mode’s FY2025 percentage-point gap between board and OPRA figures to its FY2026 OPRA figure. For bus, adding 7.3 percentage points to 28.1% gives 35.4%. See [the calculation and source comparison](../data/review/mode-fare-recovery/README.md#fy2026-estimates).
+
+When a download includes a mode total, the `mode_recovery_series` column distinguishes `board_excluding_overhead` from `estimated_board_excluding_overhead`. It stays blank for lines and divisions. The `ridership_status` column describes passenger trips independently.
+
 ## Commuter rail links
 
 Use these abbreviations in the rail search box or after `rail-` in a link. They draw on NJ Transit’s [rail schedules](https://www.transit.land/data/feeds/f-dr5-nj~transit~rail), [service alerts](https://www.njtransit.com/travel-alerts-to?line=BNTN&tab=Rail), and [service notices](https://www.njtransit.com/press-releases/nj-transit-service-plan-afternoon-commute).
 
-Select `MNE-ALL` for Morristown and Gladstone together or `MOBO-ALL` for both Montclair-Boonton terminals. Both graphs cover FY2019–26. NJ Transit reported the combined counts in FY2019–22. From FY2023, the explorer [adds the two individual line counts](../data/derived/README.md#combined-rail-series) in each pair. A change in sources affects comparisons between FY2022 and FY2023. Port Jervis and the four individual services first appear separately in FY2023.
+Select `MNE-ALL` for Morristown and Gladstone together or `MOBO-ALL` for both Montclair-Boonton terminals. Both graphs cover FY2018–26. NJ Transit reported the combined counts in FY2018–22. From FY2023, the explorer [adds the two individual line counts](../data/derived/README.md#combined-rail-series) in each pair. A change in sources affects comparisons between FY2022 and FY2023. Port Jervis and the four individual services first appear separately in FY2023.
 
 For example, `?lines=rail-MOBO-ALL,rail-MOBO-HOB,rail-MOBO-NYP` shows the combined series alongside both terminals. The headline counts each trip once. The CSV labels combined ridership as `reported` through FY2022 and `sum` from FY2023 onward.
 
@@ -82,9 +90,11 @@ In Line and Stacked, the ridership headline shows the sum of full-year trips for
 
 Indexed compares each value with its base year. For example, if fare recovery rises from 20% in the base year to 25%, the index is 125 and the change is +25%.
 
-The chart uses the same solid line for all fiscal years. [NJ Transit’s budget responses](../data/derived/README.md#annual-counts-from-budget-responses) supply bus ridership for FY2019–25, including contracted routes, and rail and light rail ridership for FY2019–22. The detailed comparison and June reports supply rail and light rail ridership from FY2023 onward. The explorer skips projections. For example, Route 082 in FY2020 shows the published 43,918 trips even though the monthly averages omit April.
+The ridership chart uses solid lines for all fiscal years. [NJ Transit’s budget responses](../data/derived/README.md#annual-counts-from-budget-responses) supply bus ridership for FY2018–25, including contracted routes, and rail and light rail ridership for FY2018–22. The detailed comparison and June reports supply rail and light rail ridership from FY2023 onward. The explorer skips projections. For example, Route 082 in FY2020 shows the published 43,918 trips even though the monthly averages omit April.
 
-Only Route 463 in FY2019 and FY2020 uses annual estimates. The calculation multiplies weekday, Saturday, and Sunday averages by calendar counts and sums the results across 12 months. The table and CSV identify estimates. The original reports provide fare recovery from FY2024.
+All full-year trip counts come from NJ Transit or sums of its published counts. For Route 463, the FY2022 budget response reports 48,433 trips in FY2019 and 38,522 in FY2020. Partial-year bus estimates remain separate in the table and CSV.
+
+[Reported fare recovery](../data/derived/README.md#fare-recovery) for lines and light rail divisions runs from FY2018 through FY2026 where available. The comparison and June reports take priority over budget figures. Contract service with no percentage remains blank. NJ Transit published combined ratios for `MNE-ALL` and `MOBO-ALL` through FY2025. The explorer excludes the FY2026 projections. The [comparison CSV](../data/derived/fare_recovery_comparison.csv) lists each budget ratio, its source page, and the figure used.
 
 ## Timetable artwork
 

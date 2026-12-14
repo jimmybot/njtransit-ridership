@@ -397,13 +397,13 @@
 	</div>
 	<article>
 		<p>
-			This data explorer is built as a public service. The figures come from NJ Transit's budget
-			responses and records released under the Open Public Records Act (OPRA). A fiscal year runs
-			from July 1 through June 30 of the year shown.
+			This data explorer is built as a public service. The figures come from NJ Transit's board
+			reports, budget responses, and records released under the Open Public Records Act (OPRA). A
+			fiscal year runs from July 1 through June 30 of the year shown.
 		</p>
 		<h3>Totals and divisions</h3>
 		<p>
-			Bus and rail divisions sum lines with annual figures. Bus totals for FY 2019–25 include
+			Bus and rail divisions sum lines with annual figures. Bus totals for FY 2018–25 include
 			contract routes from NJ Transit's budget responses. The FY 2026 report covers fewer routes, so
 			part of the change from FY 2025 reflects different coverage.
 		</p>
@@ -430,36 +430,45 @@
 		<h3>Reported ridership</h3>
 		<p>
 			NJ Transit's budget responses supply annual bus counts where available and rail and light rail
-			counts for FY 2019–22. The explorer excludes projections. Other annual counts come from the FY
+			counts for FY 2018–22. The explorer excludes projections. Other annual counts come from the FY
 			2023–24 comparison and June reports through FY 2026.
 		</p>
 		<p>
-			For FY 2019–22, NJ Transit reported Morristown and Gladstone together (MNE-ALL) and both
+			For FY 2018–22, NJ Transit reported Morristown and Gladstone together (MNE-ALL) and both
 			Montclair-Boonton terminals together (MOBO-ALL). From FY 2023, the explorer adds the two lines
 			in each pair to continue those graphs. The detailed reports also list Port Jervis separately.
 			The two sources give different rail totals for the same years, so use care when comparing FY
 			2022 with FY 2023.
 		</p>
-		<h3>Estimates and gaps</h3>
+		<h3>Partial years and gaps</h3>
 		<p>
-			When an annual count is unavailable, estimates use a full year of monthly or quarterly daily
-			averages multiplied by calendar counts of weekdays, Saturdays, and Sundays. Rounding,
-			holidays, and service changes can affect the estimates.
-		</p>
-		<p>
-			Records begin in January 2018. The explorer lists lines with at least one full year of
-			ridership data. The chart shows full years only. Select a partial entry in the table to see
-			the covered months and estimated subtotal. A gap does not establish that a line was out of
-			service.
+			Annual records begin in FY 2018. The explorer lists lines with at least one full year of
+			ridership. The chart shows full years only. Select a partial entry in the table to see the
+			covered months and a subtotal estimated from daily averages. A gap does not establish that a
+			line was out of service.
 		</p>
 		<h3>Fare recovery</h3>
 		<p>
-			The fare recovery ratio shows the share of operating costs covered by fares. The reports give
-			ratios for individual bus and rail lines and for each light rail division in FY 2024–26. Bus
-			and rail division ratios are unavailable as they cannot be derived from individual line ratios
-			without knowing each line's total fare revenue or operating cost. Future OPRA requests may be
-			able to fill in this gap. Some reported values exceed 100%. The line chart shows changes in
-			percentage points (pp). The indexed chart shows percentage change since the base year.
+			The fare recovery ratio shows the share of operating costs covered by fares. For FY 2018–25,
+			bus, rail, and light rail totals come from NJ Transit's board reports, which exclude overhead.
+		</p>
+		<p>
+			<strong>FY 2026 fare recovery for each mode is estimated.</strong>
+			The latest board figures we found cover FY 2025. For each mode, we added the FY 2025 gap between
+			the board and OPRA ratios to the FY 2026 OPRA ratio. For bus, the board reported 38.8% and OPRA
+			showed 31.5% in FY 2025. Adding that gap of 7.3 percentage points to 28.1% gives an estimated 35.4%
+			for FY 2026.
+		</p>
+		<p>
+			For lines and light rail divisions, the explorer uses the comparison and June reports first,
+			then fills gaps with published budget figures back to FY 2018. Some contract routes have
+			ridership without a published ratio.
+		</p>
+		<p>
+			NJ Transit published combined ratios for MNE-ALL and MOBO-ALL through FY 2025. Individual
+			percentages alone cannot establish a combined or division ratio. Some published ratios exceed
+			100%. The line chart shows changes in percentage points (pp). The indexed chart shows
+			percentage change since the base year.
 		</p>
 		<h3>Downloads</h3>
 		<p>

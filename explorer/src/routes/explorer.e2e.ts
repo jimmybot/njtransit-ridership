@@ -16,6 +16,8 @@ test('opens About from the header', async ({ page }) => {
 	await page.getByRole('button', { name: 'About', exact: true }).click();
 	const dialog = page.getByRole('dialog', { name: 'About', exact: true });
 	await expect(dialog.getByRole('heading', { name: 'About', exact: true })).toBeVisible();
+	await expect(dialog).toContainText('FY 2026 fare recovery for each mode is estimated.');
+	await expect(dialog).toContainText('7.3 percentage points to 28.1% gives an estimated 35.4%');
 });
 
 test('the homepage starts with no selected lines', async ({ page }) => {
@@ -244,7 +246,7 @@ test('shows contract routes with full years and hides partial-only routes', asyn
 	await expect(page).toHaveURL('/');
 	await expect(page.getByRole('heading', { name: 'Select a line to start' })).toBeVisible();
 	const picker = page.locator('.lists');
-	await expect(picker.locator('.list-heading')).toHaveText(['Totals 4', 'Bus routes 266']);
+	await expect(picker.locator('.list-heading')).toHaveText(['Totals 4', 'Bus routes 271']);
 	const search = page.getByRole('searchbox');
 	await search.fill('007');
 	await expect(picker.getByText('No matching routes.')).toBeVisible();
@@ -256,8 +258,13 @@ test('shows contract routes with full years and hides partial-only routes', asyn
 	await picker.getByRole('button', { name: '810 New Brunswick – Woodbridge Center' }).click();
 	await expect(page).toHaveURL('/?lines=bus-810');
 	await expect(page.getByRole('img')).toHaveAccessibleName(/FY 2025 127,901, FY 2026 unavailable/);
-	await expect(page.locator('[data-line="bus-810"] line')).toHaveCount(6);
+	await expect(page.locator('[data-line="bus-810"] line')).toHaveCount(7);
 	await expect(page.locator('.summary')).toContainText('Passenger trips in FY 2025');
+	await expect(page.getByRole('row', { name: /FY 2018/ }).getByRole('cell')).toHaveText([
+		'193,263',
+		'—',
+		'—'
+	]);
 
 	await page.goto('/?lines=bus-007,bus-810,bus-811,bus-814,bus-815,bus-818');
 	await expect(page.locator('.chip-name')).toHaveText([
@@ -325,16 +332,75 @@ test('lists totals first and compares the three mode totals', async ({ page }) =
 	);
 	await page
 		.getByRole('button', {
-			name: /FY 2019 All bus routes estimated 150,893,652, All rail lines 87,890,051, All light rail 24,085,644/
+			name: /FY 2018 All bus routes 151,444,700, All rail lines 85,430,176, All light rail 23,692,554/
 		})
 		.focus();
-	await expect(page.locator('.summary strong')).toHaveText('262,869,347');
+	await expect(page.locator('.summary strong')).toHaveText('260,567,430');
+	const dotted = page.locator('g[data-line] line[stroke-dasharray]');
+	const estimateNote = page
+		.getByRole('region', { name: 'Annual trend' })
+		.getByText(/^\* Dotted lines show FY 2026 estimates/);
+	await expect(estimateNote).toHaveCount(0);
+	await expect(dotted).toHaveCount(0);
 	await page.getByRole('button', { name: 'Fare recovery', exact: true }).click();
-	await expect(page.getByRole('row', { name: /FY 2026/ }).getByRole('cell')).toHaveText([
-		'28.1%',
-		'36.0%',
-		'10.4%'
-	]);
+	const cells = (year: number) => page.getByRole('row', { name: 'FY ' + year }).getByRole('cell');
+	await expect(page.getByRole('button', { name: /^(Board|OPRA)$/ })).toHaveCount(0);
+	await expect(cells(2018)).toHaveText(['54.7%', '69.1%', '24.1%']);
+	await expect(cells(2024)).toHaveText(['34.6%', '37.3%', '10.6%']);
+	await expect(cells(2025)).toHaveText(['38.8%', '41.5%', '11.9%']);
+	const estimates = ['Est. 35.4%', 'Est. 39.2%', 'Est. 11.8%'];
+	await expect(cells(2026)).toHaveText(estimates);
+	await expect(page.locator('.chip b')).toHaveText(estimates);
+	await expect(estimateNote).toBeVisible();
+	await expect(page.getByRole('img')).toHaveAccessibleDescription(
+		/FY 2025 percentage-point gap between board and OPRA figures/
+	);
+	await expect(dotted).toHaveCount(3);
+	for (const mode of ['bus', 'rail', 'light_rail']) {
+		const last = page.locator(`g[data-line="${mode}-ALL"] line`).last();
+		await expect(last).toHaveAttribute('stroke-dasharray', '0 6');
+		await expect(last).toHaveAttribute('stroke-linecap', 'round');
+	}
+	await page.getByRole('button', { name: /^FY 2025 All bus routes/ }).focus();
+	await expect(estimateNote).toBeVisible();
+	await expect(page.locator('.chip b')).toHaveText(['38.8%', '41.5%', '11.9%']);
+	await page.getByRole('button', { name: 'Indexed chart' }).click();
+	await expect(page.locator('.chip b')).toHaveText(['Est. 64.7', 'Est. 56.7', 'Est. 49.0']);
+	await expect(estimateNote).toBeVisible();
+	await expect(dotted).toHaveCount(3);
+	await expect(cells(2026)).toHaveText(estimates);
+});
+
+test('marks only FY 2026 mode fare recovery as estimated on a phone', async ({ page }) => {
+	await page.setViewportSize({ width: 320, height: 760 });
+	await page.goto('/?lines=bus-ALL');
+	const latest = page
+		.getByRole('row', { name: /FY 2026/ })
+		.getByRole('cell')
+		.last();
+	await expect(latest).toHaveText('Est. 35.4%');
+	await expect(page.locator('.summary')).not.toContainText(/estimat/i);
+	await page.getByRole('button', { name: 'Fare recovery', exact: true }).click();
+	await expect(page.locator('.summary strong')).toHaveText('35.4%');
+	await expect(page.locator('.summary')).toContainText('FY 2026 (estimated)');
+	await expect(page.getByText(/Dotted lines show FY 2026 estimates/)).toBeVisible();
+	await expect(page.locator('.summary .delta')).toHaveText('−3.4 pp');
+	await expect(page.locator('.plot circle[r="5"]')).toHaveCount(9);
+	await page.getByRole('button', { name: 'FY 2026 estimated 35.4%', exact: true }).focus();
+	await expect(page.locator('.tooltip')).toContainText('FY 2026 (estimated)');
+	await page.getByRole('button', { name: 'Indexed chart' }).click();
+	await expect(page.locator('.summary .base')).toHaveText('FY 2018 = 100');
+	await expect(page.locator('.summary strong')).toHaveText('64.7');
+	await page.getByRole('button', { name: 'Ridership', exact: true }).click();
+	await expect(latest).toHaveText('Est. 35.4%');
+	await expect(page.getByText(/Dotted lines show FY 2026 estimates/)).toHaveCount(0);
+	await expect(page.locator('.summary')).not.toContainText(/estimat/i);
+	const pending = page.waitForEvent('download');
+	await page.getByText('Download CSV').click();
+	const csv = await readFile(await (await pending).path(), 'utf8');
+	expect(csv).toMatch(/"2026","130225270","0\.354",.*"mode","estimated_board_excluding_overhead"$/);
+	expect(csv).toMatch(/"2018","151444700","0.547",.*"mode","board_excluding_overhead"\r/);
+	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 
 test('division icons show each share of full-year trips on the same mode', async ({ page }) => {
@@ -410,13 +476,18 @@ test('counts overlapping bus selections once and exports each series', async ({ 
 		'130,225,270'
 	]);
 	await page.getByRole('button', { name: /FY 2019 / }).focus();
-	await expect(trips).toHaveText('150,893,652');
+	await expect(trips).toHaveText('150,893,698');
 	const pending = page.waitForEvent('download');
 	await page.getByText('Download CSV').click();
 	const download = await pending;
 	const csv = await readFile(await download.path(), 'utf8');
 	expect(csv).toContain('"bus","NORTHERN","Northern Division","2026","64703882",,"sum"');
-	expect(csv).toContain('"bus","ALL","All bus routes","2026","130225270","0.281"');
+	expect(csv).toMatch(
+		/"bus","ALL","All bus routes","2026","130225270","0\.354",.*"mode","estimated_board_excluding_overhead"/
+	);
+	expect(csv).toMatch(
+		/"bus","ALL","All bus routes","2025","\d+","0.388",.*"mode","board_excluding_overhead"/
+	);
 });
 
 test('adds individual lines and the rest of one division as separate history steps', async ({
@@ -542,7 +613,7 @@ test('shows and shares every commuter rail line by abbreviation', async ({ page 
 	await page.reload();
 	await expect(page.locator('.chip-name')).toHaveText(Object.values(lines));
 	for (const code of ['NEC', 'NJCL', 'RVL', 'PVL', 'MNBN', 'ACRL', 'MNE-ALL', 'MOBO-ALL']) {
-		await expect(page.locator(`[data-line="rail-${code}"] line`)).toHaveCount(7);
+		await expect(page.locator(`[data-line="rail-${code}"] line`)).toHaveCount(8);
 	}
 	await page.goBack();
 	await expect(page.locator('.chip-name')).toHaveText(Object.values(lines).slice(0, -1));
@@ -599,21 +670,40 @@ test('counts each rail group once and exports reported counts followed by sums',
 	await page.getByRole('button', { name: /^FY 2023 / }).focus();
 	await expect(trips).toHaveText('13,801,202');
 
+	await page.getByRole('button', { name: 'Fare recovery', exact: true }).click();
+	const ratioCells = (year: number) =>
+		page.getByRole('row', { name: `FY ${year}` }).getByRole('cell');
+	await expect(ratioCells(2018)).toHaveText(['—', '53.6%', '50.8%', '—', '—', '—']);
+	await expect(ratioCells(2025).nth(1)).toHaveText('30.7%');
+	await expect(ratioCells(2025).nth(2)).toHaveText('30.1%');
+	// The FY 2026 projection does not supply a published group ratio.
+	await expect(ratioCells(2026).nth(1)).toHaveText('—');
+	await expect(ratioCells(2026).nth(2)).toHaveText('—');
+
 	const pending = page.waitForEvent('download');
 	await page.getByText('Download CSV').click();
 	const download = await pending;
 	const csv = (await readFile(await download.path(), 'utf8')).split('\r\n');
 	const groups = {
-		'MNE-ALL': [17488200, 12674554, 3543386, 7148862, 10224605, 11314443, 11591230, 11929425],
-		'MOBO-ALL': [5605514, 4617536, 798592, 1956346, 3576597, 4114587, 4246806, 4357919]
+		'MNE-ALL': {
+			counts: [
+				16081250, 17488200, 12674554, 3543386, 7148862, 10224605, 11314443, 11591230, 11929425
+			],
+			ratios: [0.536, 0.529, 0.497, 0.229, 0.191, 0.265, 0.286, 0.307]
+		},
+		'MOBO-ALL': {
+			counts: [5686760, 5605514, 4617536, 798592, 1956346, 3576597, 4114587, 4246806, 4357919],
+			ratios: [0.508, 0.465, 0.499, 0.202, 0.177, 0.234, 0.263, 0.301]
+		}
 	};
-	for (const [code, counts] of Object.entries(groups)) {
+	for (const [code, { counts, ratios }] of Object.entries(groups)) {
 		const rows = csv.filter((row) => row.startsWith(`"rail","${code}",`));
 		expect(rows).toHaveLength(9);
 		for (const [index, count] of counts.entries()) {
-			const year = 2019 + index;
+			const year = 2018 + index;
 			const status = year < 2023 ? 'reported' : 'sum';
-			expect(rows[index + 1]).toContain(`"${year}","${count}",,"${status}","12",,,"line"`);
+			const ratio = index < ratios.length ? `"${ratios[index]}"` : '';
+			expect(rows[index]).toContain(`"${year}","${count}",${ratio},"${status}","12",,,"line"`);
 		}
 	}
 });
@@ -641,12 +731,13 @@ test('counts light rail divisions once and retains their reported fare recovery'
 	await page.goto('/?lines=light_rail-HBLR,light_rail-NLR,light_rail-RL');
 	const trips = page.locator('.summary strong');
 	await expect(trips).toHaveText('22,716,441');
-	const partial = page
-		.getByRole('row', { name: /FY 2018/ })
-		.getByRole('cell')
-		.first();
-	await partial.locator('summary').click();
-	await expect(partial).toContainText('7,761,990 est. trips');
+	const first = page.getByRole('row', { name: /FY 2018/ }).getByRole('cell');
+	await expect(first).toHaveText(['15,526,126', '5,431,405', '2,735,023']);
+	await page.getByRole('button', { name: 'Fare recovery', exact: true }).click();
+	const note = page.getByText(/Dotted lines show FY 2026 estimates/);
+	await expect(note).toHaveCount(0);
+	await expect(page.getByRole('button', { name: 'Board', exact: true })).toHaveCount(0);
+	await page.getByRole('button', { name: 'Ridership', exact: true }).click();
 	await page.getByRole('button', { name: 'All light rail', exact: true }).click();
 	await expect(trips).toHaveText('22,716,441');
 	await expect(
@@ -658,16 +749,26 @@ test('counts light rail divisions once and retains their reported fare recovery'
 	const latest = page.getByRole('row', { name: /FY 2026/ }).getByRole('cell');
 	await expect(latest).toHaveText(['15,992,819', '5,052,624', '1,670,998', '22,716,441']);
 	await page.getByRole('button', { name: 'Fare recovery', exact: true }).click();
-	await expect(latest).toHaveText(['10.5%', '20.7%', '2.0%', '10.4%']);
+	await expect(first).toHaveText(['33.5%', '34.1%', '10.2%', '24.1%']);
+	await expect(latest).toHaveText(['10.5%', '20.7%', '2.0%', 'Est. 11.8%']);
+	await expect(note).toBeVisible();
+	await expect(page.locator('g[data-line] line[stroke-dasharray]')).toHaveCount(1);
+	await expect(page.locator('g[data-line="light_rail-ALL"] line').last()).toHaveAttribute(
+		'stroke-dasharray',
+		'0 6'
+	);
+	await expect(page.locator('.chip b')).toHaveText(['10.5%', '20.7%', '2.0%', 'Est. 11.8%']);
 	const pending = page.waitForEvent('download');
 	await page.getByText('Download CSV').click();
 	const download = await pending;
 	const rows = (await readFile(await download.path(), 'utf8')).split('\r\n');
-	expect(rows[0]).toMatch(/"level"$/);
-	expect(rows.filter((row) => row.endsWith('"division"'))).toHaveLength(27);
-	expect(rows.filter((row) => row.endsWith('"mode"'))).toHaveLength(9);
-	expect(rows[2]).toMatch(/^"light_rail","HBLR",.*"2019","15921335",,"reported","12"/);
-	expect(rows[9]).toMatch(/^"light_rail","HBLR",.*"2026","15992819","0.105".*"division"$/);
+	expect(rows[0]).toMatch(/"level","mode_recovery_series"$/);
+	expect(rows.filter((row) => row.endsWith('"division",'))).toHaveLength(27);
+	expect(rows.filter((row) => row.endsWith('"mode","board_excluding_overhead"'))).toHaveLength(8);
+	expect(rows.at(-1)).toMatch(/"mode","estimated_board_excluding_overhead"$/);
+	expect(rows[1]).toMatch(/^"light_rail","HBLR",.*"2018","15526126","0.335","reported","12"/);
+	expect(rows[2]).toMatch(/^"light_rail","HBLR",.*"2019","15921335","0.332","reported","12"/);
+	expect(rows[9]).toMatch(/^"light_rail","HBLR",.*"2026","15992819","0.105".*"division",$/);
 });
 
 test('finds bus destinations beyond the shortened route labels', async ({ page }) => {
@@ -814,61 +915,71 @@ test('indexes each line from its own first positive year for each metric', async
 	const changes = page.locator('.chip .delta');
 	const latest = page.getByRole('row', { name: /FY 2026/ }).getByRole('cell');
 	await expect(base).toBeVisible();
-	// Bus 001 starts in FY 2019. Morristown first reports trips in FY 2023 and a ratio in FY 2024.
+	// Bus 001 starts in FY 2018. Morristown first reports trips in FY 2023 and a ratio in FY 2024.
 	for (const id of ['bus-001', 'rail-MNE']) {
 		const first = chart.locator(`[data-line="${id}"] circle[r="5"]`).first();
 		await expect(first).toHaveAttribute('cy', (await base.getAttribute('y'))!);
 	}
-	await expect(page.locator('.chip')).toContainText(['FY 2019 = 100', 'FY 2023 = 100']);
-	await expect(page.locator('.chip b')).toHaveText(['94.4', '115.0']);
-	await expect(changes).toHaveText(['−5.6%', '+15.0%']);
+	await expect(page.locator('.chip')).toContainText(['FY 2018 = 100', 'FY 2023 = 100']);
+	await expect(page.locator('.chip b')).toHaveText(['95.2', '115.0']);
+	await expect(changes).toHaveText(['−4.8%', '+15.0%']);
 	await expect(latest).toHaveText(['4,043,155', '10,234,097']);
 	await page.getByRole('button', { name: /FY 2023 / }).focus();
-	await expect(changes).toHaveText(['−5.2%', '0.0%']);
+	await expect(changes).toHaveText(['−4.3%', '0.0%']);
 	await page.getByRole('button', { name: 'Fare recovery', exact: true }).click();
-	await expect(page.locator('.summary .base')).toHaveText('FY 2024 = 100');
-	await expect(changes).toHaveText(['−17.7%', '−13.6%']);
+	await expect(page.locator('.chip')).toContainText(['FY 2018 = 100', 'FY 2024 = 100']);
+	await expect(changes).toHaveText(['−52.1%', '−13.6%']);
 	await expect(latest).toHaveText(['20.4%', '32.9%']);
 });
 
 test('distinguishes zero after the base year from a series without a base', async ({ page }) => {
 	await page.setViewportSize({ width: 320, height: 760 });
-	await page.goto('/?lines=bus-308,bus-353');
-	await page.getByRole('button', { name: 'Fare recovery', exact: true }).click();
+	await page.goto('/?lines=bus-463,bus-307');
 	await page.getByRole('button', { name: 'Indexed chart' }).click();
-	await page.getByRole('button', { name: /^FY 2025 / }).focus();
+	await page.getByRole('button', { name: /^FY 2021 / }).focus();
 	await expect(page.locator('.chip .delta')).toHaveText('−100.0%');
 	await expect(page.locator('.chip b')).toHaveText('0.0');
-	await expect(page.locator('[data-line="bus-353"] circle')).toHaveCount(0);
+	await expect(page.locator('[data-line="bus-307"] circle')).toHaveCount(0);
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
-	await page.getByRole('button', { name: 'Remove Bus 308' }).click();
+	await page.getByRole('button', { name: 'Remove Bus 463' }).click();
 	await expect(page.getByText('No positive base year')).toBeVisible();
 	await expect(page.getByRole('img')).toHaveCount(0);
 	await page.getByRole('button', { name: 'Line chart' }).click();
-	await expect(page.getByRole('img')).toHaveAccessibleName(/FY 2024 0.0%/);
+	await expect(page.getByRole('img')).toHaveAccessibleName(/FY 2018 0/);
 });
 
-test('uses solid lines for full years and keeps partial years in the table', async ({ page }) => {
+test('uses published annual counts for earlier years, including bus 463', async ({ page }) => {
 	await page.goto('/?lines=bus-001');
-	await expect(page.getByRole('img')).toHaveAccessibleName(/FY 2019 4,283,907/);
+	await expect(page.getByRole('img')).toHaveAccessibleName(/FY 2018 4,247,493, FY 2019 4,283,907/);
 	await expect(page.getByRole('heading', { name: 'Newark', exact: true })).toHaveCount(0);
 	const newark = page.locator('[data-line="bus-001"]');
-	await expect(newark.locator('line')).toHaveCount(7);
+	await expect(newark.locator('line')).toHaveCount(8);
 	await expect(newark.locator('line[stroke-dasharray]')).toHaveCount(0);
-	await expect(newark.locator('circle[r="5"][fill="#1162ce"]')).toHaveCount(8);
+	await expect(newark.locator('circle[r="5"][fill="#1162ce"]')).toHaveCount(9);
 	await page.getByRole('button', { name: /FY 2021 2,762,300/ }).hover();
 	await expect(page.getByText('2,762,300 trips')).toBeVisible();
 	await page.getByRole('button', { name: 'Clear all' }).click();
 	await page.getByRole('searchbox').fill('463');
 	await page.getByRole('searchbox').press('Enter');
 	await expect(page.getByRole('img')).toHaveAccessibleName(
-		/FY 2019 estimated 48,387, FY 2020 estimated 37,930, FY 2021 0/
+		/FY 2018 47,805, FY 2019 48,433, FY 2020 38,522, FY 2021 0/
 	);
+	await expect(page.getByRole('row', { name: /FY 2018/ }).getByRole('cell')).toHaveText([
+		'47,805',
+		'—',
+		'8.2%'
+	]);
+});
+
+test('keeps residual partial years in the table and out of the chart', async ({ page }) => {
+	await page.goto('/?lines=bus-307');
+	await expect(page.getByRole('img')).toHaveAccessibleName(/FY 2018 0, FY 2019 0, FY 2020 0/);
+	await expect(page.getByRole('img')).not.toHaveAccessibleName(/2,288/);
 	await page
-		.getByRole('row', { name: /FY 2018/ })
+		.getByRole('row', { name: /FY 2022/ })
 		.locator('summary')
 		.click();
-	await expect(page.getByText('23,985 est. trips', { exact: false })).toBeVisible();
+	await expect(page.getByText('2,288 est. trips', { exact: false })).toBeVisible();
 });
 
 test('shows the reported FY 2020 ridership for bus 082 in the chart, table, and CSV', async ({
@@ -882,7 +993,7 @@ test('shows the reported FY 2020 ridership for bus 082 in the chart, table, and 
 	await page.getByText('Download CSV').click();
 	const download = await pending;
 	const csv = await readFile(await download.path(), 'utf8');
-	expect(csv).toMatch(/^"bus","082",.*"2020","43918",,"reported","12",,,"line"$/m);
+	expect(csv).toMatch(/^"bus","082",.*"2020","43918","0.147","reported","12",,,"line"$/m);
 });
 
 test('searches and downloads a route, preserving recovery ratios above 100%', async ({ page }) => {
@@ -893,9 +1004,9 @@ test('searches and downloads a route, preserving recovery ratios above 100%', as
 	await expect(page.getByRole('img')).toHaveAccessibleName(/FY 2026 169.7%/);
 	await page.getByRole('button', { name: 'Indexed chart' }).click();
 	await expect(page.locator('.chip b')).toHaveText('169.7%');
-	await expect(page.locator('.summary .delta')).toHaveText('+130.3%');
+	await expect(page.locator('.summary .delta')).toHaveText(/^\+1,?001\.9%$/);
 	await page.getByRole('button', { name: 'Ridership', exact: true }).click();
-	// The zero in FY 2019 cannot serve as the index base.
+	// The two zero years before FY 2020 cannot serve as the index base.
 	await expect(page.locator('.summary strong')).toHaveText('609.5');
 	await expect(page.locator('.summary .delta')).toHaveText('+509.5%');
 	const pending = page.waitForEvent('download');
@@ -991,7 +1102,7 @@ test('compares routes across newly reported years and clears the whole selection
 	await expect(chart).toHaveAccessibleName(
 		/FY 2026 Bus 001 4,043,155, Bus 010 1,782,398, Bus 153 19,675/
 	);
-	await expect(chart.locator('[data-line="bus-153"] line')).toHaveCount(7);
+	await expect(chart.locator('[data-line="bus-153"] line')).toHaveCount(8);
 	const first = page.getByRole('button', { name: 'Remove Bus 001' });
 	const second = page.getByRole('button', { name: 'Remove Bus 010' });
 	const color = await chart.locator('[data-line="bus-010"] line').first().getAttribute('stroke');
@@ -1048,6 +1159,18 @@ test('stacks trips across modes and exports every selected line', async ({ page 
 	expect(heights[1] / heights[2]).toBeCloseTo((4043155 + 23094226) / 43130200);
 	await page.getByRole('button', { name: 'Fare recovery', exact: true }).click();
 	await expect(chart.locator('g[data-line] path')).toHaveCount(0);
+	await expect(page.getByRole('row', { name: /FY 2018/ }).getByRole('cell')).toHaveText([
+		'42.6%',
+		'83.5%',
+		'33.5%'
+	]);
+	// The detailed comparison already reported the FY 2024 Northeast Corridor ratio.
+	await expect(
+		page
+			.getByRole('row', { name: /FY 2024/ })
+			.getByRole('cell')
+			.nth(1)
+	).toHaveText('56.9%');
 	await expect(page.locator('.summary strong')).toHaveCount(0);
 	await expect(page.locator('.chip .delta')).toHaveCount(0);
 	await expect(page.getByRole('button', { name: 'Remove Bus 001' })).toContainText('20.4%');

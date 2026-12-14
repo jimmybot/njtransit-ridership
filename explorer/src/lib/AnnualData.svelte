@@ -61,6 +61,11 @@
 	{:else}—{/if}
 {/snippet}
 
+{#snippet recovery(year: Year)}
+	{#if year.ratioEstimated}<span class="est">Est.</span>{/if}
+	{year.ratio === null ? '—' : percent(year.ratio)}
+{/snippet}
+
 <section class="panel history">
 	<div class="section-title">
 		<h2>{title}</h2>
@@ -101,7 +106,7 @@
 									{#if metric === 'trips'}
 										{@render trips(item)}
 									{:else}
-										{item.ratio === null ? '—' : percent(item.ratio)}
+										{@render recovery(item)}
 									{/if}
 								</td>
 							{/each}
@@ -111,7 +116,7 @@
 							<td class={{ grow: diff && diff.delta > 0, fall: diff && diff.delta < 0 }}>
 								{diff?.label ?? '—'}
 							</td>
-							<td>{year.ratio === null ? '—' : percent(year.ratio)}</td>
+							<td>{@render recovery(year)}</td>
 						{/if}
 					</tr>
 				{/each}
@@ -121,6 +126,9 @@
 	<p class="footnote">
 		Each fiscal year ends June 30. A dash means the figure was unavailable.
 		{#if !multi}Year-over-year change compares passenger trips.{/if}
+		{#if (!multi || metric === 'ratio') && lines.some((line) => line.kind === 'mode')}
+			Mode totals show fare recovery excluding overhead. See About for how we estimated FY 2026.
+		{/if}
 		{#if metric === 'trips' && lines.some((line) => line.mode === 'bus' && line.kind !== 'line')}
 			FY 2026 bus totals cover fewer contract routes than FY 2025.
 		{/if}
@@ -131,6 +139,10 @@
 		{#if metric === 'trips' && lines.some((line) => line.memberCodes)}
 			NJ Transit reported the combined totals through FY 2022. For later years, the explorer adds
 			the two line counts in each group.
+		{/if}
+		{#if metric === 'ratio' && lines.some((line) => line.memberCodes)}
+			NJ Transit reported combined fare recovery through FY 2025. The FY 2026 budget figure was a
+			projection and is excluded.
 		{/if}
 	</p>
 </section>

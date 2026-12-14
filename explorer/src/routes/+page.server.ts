@@ -39,15 +39,19 @@ type Row = Year & {
 export function load() {
 	const db = new DatabaseSync(resolve('../data/derived/njtransit.sqlite'), { readOnly: true });
 	try {
-		const fields = `fiscal_year AS year, ridership AS trips, fare_recovery_ratio AS ratio,
+		const fields = `fiscal_year AS year, ridership AS trips,
 			ridership_status AS status, months_covered AS months,
 			partial_ridership AS partial, missing_months AS missing`;
 		const rows = db
 			.prepare(
-				`SELECT mode, code, name, division, NULL AS division_code, contributors, ${fields}
+				`SELECT mode, code, name, division, NULL AS division_code, contributors,
+					fare_recovery_ratio AS ratio, 0 AS ratioEstimated, ${fields}
 				FROM line_series LEFT JOIN line_divisions USING (mode, code)
 				UNION ALL
-				SELECT mode, NULL, NULL, division, division_code, lines_with_ridership, ${fields}
+				SELECT mode, NULL, NULL, division, division_code, lines_with_ridership,
+					CASE WHEN division IS NULL THEN coalesce(board_ratio_excluding_overhead, estimated_board_ratio)
+						 ELSE fare_recovery_ratio END,
+					estimated_board_ratio IS NOT NULL, ${fields}
 				FROM ridership_summaries
 				ORDER BY mode, code, division, year`
 			)

@@ -7,6 +7,7 @@ export type Year = {
 	year: number;
 	trips: number | null;
 	ratio: number | null;
+	ratioEstimated: 0 | 1;
 	status: 'reported' | 'estimated' | 'sum' | 'partial' | 'missing';
 	months: number;
 	partial: number | null;
@@ -192,7 +193,13 @@ export function tripSummary(lines: Line[], index: number) {
 	return { value, count, comparison: comparable ? change(value, previous, 'trips') : null };
 }
 
+function modeRecoverySeries(line: Line, year: Year) {
+	if (line.kind !== 'mode' || year.ratio === null) return null;
+	return year.ratioEstimated ? 'estimated_board_excluding_overhead' : 'board_excluding_overhead';
+}
+
 export function csv(lines: Line[]) {
+	const hasMode = lines.some((line) => line.kind === 'mode');
 	const rows = [
 		[
 			'mode',
@@ -205,7 +212,8 @@ export function csv(lines: Line[]) {
 			'months_covered',
 			'partial_ridership',
 			'missing_months',
-			'level'
+			'level',
+			...(hasMode ? ['mode_recovery_series'] : [])
 		],
 		...lines.flatMap((line) =>
 			line.years.map((y) => [
@@ -219,7 +227,8 @@ export function csv(lines: Line[]) {
 				y.months,
 				y.partial,
 				y.missing,
-				line.kind
+				line.kind,
+				...(hasMode ? [modeRecoverySeries(line, y)] : [])
 			])
 		)
 	];

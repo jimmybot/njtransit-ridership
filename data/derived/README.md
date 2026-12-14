@@ -4,7 +4,7 @@ Open `njtransit.sqlite` with SQLite. The data cover FY2018 through FY2026, inclu
 
 The `annual` table holds individual bus routes and commuter rail lines. Each [light rail system](divisions.md#light-rail-divisions) appears in `division_totals` because the reports cover the whole system. For example, Hudson-Bergen Light Rail has no separate ridership figure for 8th Street–Hoboken.
 
-Use `annual_observations` to query all three modes together. It has one row per mode, code, and fiscal year. The `level` column is `line` for bus and commuter rail and `division` for light rail. The view contains 2,149 annual trip counts (2,147 reported and two estimated) and 721 annual recovery ratios. Another 355 rows have only partial trip estimates. The database keeps the partial amounts in `partial_ridership` and leaves `ridership` null.
+Use `annual_observations` to query all three modes together. It has one row per mode, code, and fiscal year. The `level` column is `line` for bus and commuter rail and `division` for light rail. The view contains 2,430 reported annual trip counts and 2,024 published recovery ratios. Another 103 rows have only partial trip estimates. The database keeps the partial amounts in `partial_ridership` and leaves `ridership` null.
 
 For the full series shown in the explorer, use `line_series` for bus and commuter rail and `division_totals` for light rail. The [two combined rail series](#combined-rail-series) overlap their individual lines. **Use `annual` for additive line counts** or read the mode and division totals directly.
 
@@ -22,11 +22,11 @@ The [FY2026 ridership shares](divisions.md#fy2026-ridership-shares) show each di
 
 **Bus and commuter rail** use the [fixed line assignments](divisions.md) for every year. The build loads [divisions.csv](divisions.csv) into `line_divisions`, keyed by `mode` and `code` as text. Greenville belongs to Northern throughout. Shared routes contribute once. Four unassigned bus codes have only blanks or partial zeros.
 
-Bus and commuter rail division totals add available full-year line counts. `lines_with_ridership` counts those lines, including explicitly reported zeros. A division has status `sum` for reported line counts or `estimated` for estimates. FY2018 bus division subtotals include available January–June trips in `partial_ridership`. A covered month has data for at least one route. Commuter rail starts in FY2019. Its [source and line breakdown](#rail-and-light-rail) change in FY2023.
+Bus and commuter rail division totals sum available full-year line counts. `lines_with_ridership` counts those lines, including explicitly reported zeros. Every division now has a full year of published counts in FY2018–26. The commuter rail [source and line breakdown](#rail-and-light-rail) change in FY2023.
 
-**Light rail** uses the system figures directly. The `division_code` field identifies `HBLR`, `NLR`, and `RIVER`. Each system retains its FY2018 partial estimate, FY2019–26 reported trips, and FY2024–26 reported fare recovery ratios. The `division_totals` table records the sources in `ridership_source` and `recovery_source`. The `lines_with_ridership` field is blank for light rail divisions and whole modes.
+**Light rail** uses the system figures directly. The `division_code` field identifies `HBLR`, `NLR`, and `RIVER`. Each system retains reported trips and fare recovery ratios for all nine years. The `division_totals` table records the sources in `ridership_source` and `recovery_source`. The `lines_with_ridership` field is blank for light rail divisions and whole modes.
 
-For all three modes, the divisions sum to the mode total from FY2019 onward. Avoid adding a whole mode to its divisions or a division to its member lines. Bus and commuter rail division recovery ratios cannot be calculated from line percentages alone.
+For all three modes, the divisions sum to the mode total in every year. Avoid adding a whole mode to its divisions or a division to its member lines. Bus and commuter rail division recovery ratios cannot be calculated from line percentages alone.
 
 **FY2026 has narrower bus coverage.** The FY2025 total includes 264 routes. The June FY2026 report covers 226. The 38 routes absent in FY2026 accounted for 3,120,960 trips in FY2025. Changes in the totals therefore reflect both ridership and coverage. The FY2026 projection in the FY2027 budget response is excluded.
 
@@ -34,41 +34,56 @@ For all three modes, the divisions sum to the mode total from FY2019 onward. Avo
 
 The table counts bus routes, commuter rail lines, and light rail divisions with a full-year value in `annual_observations`. Mode totals are separate. A blank in the source, a missing year, or an unlisted route does not establish whether a service operated.
 
-| Fiscal year | Bus routes with trips | Rail lines or groups with trips | Light rail divisions with trips | Recovery ratios across all modes | Trip basis |
-| --- | ---: | ---: | ---: | ---: | --- |
-| 2018 | 0 | 0 | 0 | 0 | Partial only |
-| 2019 | 252 | 8 | 3 | 0 | Reported and estimated |
-| 2020 | 252 | 8 | 3 | 0 | Reported and estimated |
-| 2021 | 264 | 8 | 3 | 0 | Reported |
-| 2022 | 263 | 8 | 3 | 0 | Reported |
-| 2023 | 264 | 11 | 3 | 0 | Reported |
-| 2024 | 264 | 11 | 3 | 240 | Reported |
-| 2025 | 264 | 11 | 3 | 241 | Reported |
-| 2026 | 226 | 11 | 3 | 240 | Reported |
+| Fiscal year | Bus routes with trips | Rail lines or groups with trips | Light rail divisions with trips | Bus ratios | Rail ratios | Light rail ratios |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2018 | 258 | 8 | 3 | 200 | 8 | 3 |
+| 2019 | 258 | 8 | 3 | 199 | 8 | 3 |
+| 2020 | 258 | 8 | 3 | 201 | 8 | 3 |
+| 2021 | 264 | 8 | 3 | 210 | 8 | 3 |
+| 2022 | 263 | 8 | 3 | 210 | 8 | 3 |
+| 2023 | 264 | 11 | 3 | 213 | 8 | 3 |
+| 2024 | 264 | 11 | 3 | 226 | 13 | 3 |
+| 2025 | 264 | 11 | 3 | 227 | 13 | 3 |
+| 2026 | 226 | 11 | 3 | 226 | 11 | 3 |
 
-- **FY2018** lacks July–December 2017. Bus and light rail observations start in January 2018. Private carrier figures are zero or unusually low through April 2018.
-- **FY2019–22** includes eight reported commuter rail groups and all three light rail divisions. Only bus 463 in FY2019 and FY2020 still needs a full-year estimate from monthly averages.
+- **FY2018** has 260,567,430 trips across the three modes, matching [the FY2022 response, p. 23](../raw/NJT_response_2022.pdf#page=23). The older monthly and quarterly records cover January–June only. They remain in `periods`.
+- **Route 463** has [48,433 trips for FY2019 and 38,522 for FY2020](../raw/NJT_response_2022.pdf#page=22). Those counts replace estimates of 48,387 and 37,930. No annual estimates remain.
 - **FY2023 onward** uses eleven commuter rail lines. Port Jervis first appears separately in FY2023.
 - **FY2023** includes published counts for 17 buses with dashes in the FY2023–24 comparison, including six positive Monmouth County figures.
-- **FY2024–26** recovery ratios come from the original comparison and June reports. Contract routes can have trips without a ratio. Some published ratios for 319 and 355 exceed 100%.
-- **Historical-only bus IDs** include 60 with partial estimates and seven with no usable day averages (216, 348, 660, 666, 667, 689, and 970). SQLite retains all 333 bus codes. The explorer shows 266 routes with at least one annual figure, including explicitly reported zeros.
+- **FY2024–25** has 13 rail ratios covering eleven detailed lines and two combined groups. The combined ratios come directly from NJ Transit. Their FY2026 projections are excluded.
+- **Historical-only bus IDs** include 55 with partial estimates and seven with no usable day averages (216, 348, 660, 666, 667, 689, and 970). SQLite retains all 333 bus codes. The explorer shows 271 routes with at least one annual figure, including explicitly reported zeros.
 
 ## Annual counts from budget responses
 
-The [parser](../annual_reports.py) reads the three actual passenger-trip columns from Appendix A of each saved report. It skips the projection column, change percentages, and farebox ratios. The first page in each range lists eight commuter rail groups and three light rail systems. Bus counts include rows marked `Bus ( c )` for contract service.
+The [parser](../annual_reports.py) reads Appendix A of each saved response. It uses fixed column positions for the three completed years of passenger trips and recovery ratios, skipping change percentages and projections. The first page in each range lists eight commuter rail groups and three light rail systems. Bus counts include rows marked `Bus ( c )` for contract service.
 
 | NJ Transit budget response | Local copy | Actual years | Bus routes |
 | --- | --- | --- | ---: |
+| [FY2022](https://pub.njleg.gov/publications/budget/governors-budget/2022/NJT_response_2022.pdf#page=19) | [pp. 19–23](../raw/NJT_response_2022.pdf#page=19) | FY2018–20 | 258 |
 | [FY2023](https://pub.njleg.gov/publications/budget/governors-budget/2023/NJT_response_2023.pdf#page=15) | [pp. 15–18](../raw/NJT_response_2023.pdf#page=15) | FY2019–21 | 251 |
 | [FY2025](https://pub.njleg.gov/publications/budget/governors-budget/2025/NJT_response_2025.pdf#page=32) | [pp. 32–34](../raw/NJT_response_2025.pdf#page=32) | FY2021–23 | 263 |
 | [FY2026](https://pub.njleg.state.nj.us/publications/budget/governors-budget/2026/njt_response_2026.pdf#page=35) | [pp. 35–37](../raw/NJT_response_2026.pdf#page=35) | FY2022–24 | 263 |
 | [FY2027](https://pub.njleg.state.nj.us/publications/budget/governors-budget/2027/njt_response_2027.pdf#page=33) | [pp. 33–34](../raw/NJT_response_2027.pdf#page=33) | FY2023–25 | 263 |
 
+### Fare recovery
+
+**Whole modes.** The explorer shows `board_ratio_excluding_overhead` for FY2018–25 and `estimated_board_ratio` for FY2026 in `ridership_summaries`. For each mode, the estimate adds the FY2025 percentage-point gap (board minus OPRA) to the FY2026 OPRA ratio. The [methodology](../review/mode-fare-recovery/README.md#fy2026-estimates) explains the assumption and rounding. Estimates never replace published values in `mode_totals`. Its `fare_recovery_ratio` column retains the June OPRA ratios through FY2026, starting in FY2024 for bus and light rail and FY2025 for commuter rail.
+
+Use the [comparison CSV](../review/mode-fare-recovery/comparison.csv) or SQLite view `mode_fare_recovery` for the two published ratios, source files, board page numbers, differences relative to OPRA, estimates, and estimate base years. Only years with both published values contribute to the five comparisons. The June reports do not specify how they treat overhead.
+
+**Lines and light rail divisions.** The [comparison CSV](fare_recovery_comparison.csv) and SQLite view `fare_recovery_comparison` show one row per service and year with a numeric budget ratio. Read the ratios as fractions. The source files and page numbers appear beside the value used in the explorer.
+
+1. Keep numeric ratios from the June reports and the FY2023–24 comparison, including explicit zeros. When a ratio is missing, use the latest budget response with a numeric actual for that service and year. Numeric budget ratios agree across the five responses.
+2. Treat an empty cell, a dash, or `(contracted)` as unavailable. A published 0.0% is valid. For example, Route 353 has dashes for FY2021 in the FY2023 response and 0.0% in the FY2025 response. Route 810 has ridership but no published ratio. Some published figures for routes 319 and 355 exceed 100%.
+3. Select ratios independently of trip counts. [Question 29A](../raw/NJT_response_2022.pdf#page=16) asks for farebox recovery. The FY2022 appendix calls this column “Revenue Recovery Ratio.” Its overlapping numeric values agree with the later farebox columns. Never add or average individual ratios to obtain a group, division, or mode ratio.
+
+Of 1,768 distinct budget ratios, **1,303 filled gaps** (1,233 bus, 52 commuter rail, and 18 light rail). Another 458 matched the detailed reports. The seven conflicts are all commuter rail figures. In FY2024 they affect Northeast Corridor, Coast Line, Raritan Valley, Main / Bergen County, Pascack Valley, and Atlantic City. In FY2025 only Main / Bergen County differs. For example, FY2024 Northeast Corridor retains [56.9%](../raw/rail-lightrail-bus-ridership-fare-recovery-ratio-FY23-FY24.pdf#page=1) alongside the alternative [47.3%](../raw/NJT_response_2027.pdf#page=33) in the comparison CSV. All versions, including unavailable cells, remain in `annual_reports`.
+
 ### Rail and light rail
 
-The four appendices contain 96 commuter rail and 36 light rail counts. After removing repeated years, there are 56 commuter rail and 21 light rail counts for FY2019–25. The appendices agree wherever they overlap. The database keeps every source row in `annual_reports`.
+The five appendices contain 120 commuter rail and 45 light rail counts. After removing repeated years, there are 64 commuter rail and 24 light rail counts for FY2018–25. The appendices agree wherever they overlap. The database keeps every source row in `annual_reports`.
 
-**Commuter rail** uses all eight appendix rows in FY2019–22. [The FY2023 response, p. 15](../raw/NJT_response_2023.pdf#page=15) combines Morristown with Gladstone (`MNE-ALL`) and both Montclair-Boonton destinations (`MOBO-ALL`). Both combined groups belong to Hoboken. Port Jervis has no separate count. The build leaves the individual lines blank for those years and does not allocate trips between them.
+**Commuter rail** uses all eight appendix rows in FY2018–22. [The FY2023 response, p. 15](../raw/NJT_response_2023.pdf#page=15) combines Morristown with Gladstone (`MNE-ALL`) and both Montclair-Boonton destinations (`MOBO-ALL`). Both combined groups belong to Hoboken. Port Jervis has no separate count. The build leaves the individual lines blank for those years and does not allocate trips between them.
 
 Starting in FY2023, the explorer uses all eleven lines from the [detailed comparison](../raw/rail-lightrail-bus-ridership-fare-recovery-ratio-FY23-FY24.pdf) and June reports. The detailed reports list Port Jervis separately and split both combined groups. Even individual lines such as the Northeast Corridor differ between sources. The build selects one entire breakdown per year to avoid double counting. All appendix rail rows in FY2023–25 have `selected = 0`, including the six combined group-years with no direct counterpart. Take care when comparing FY2022 with FY2023 because the change reflects a switch in sources as well as changes in trips.
 
@@ -78,24 +93,24 @@ Starting in FY2023, the explorer uses all eleven lines from the [detailed compar
 | 2024 | 54,260,452 | 60,413,306 |
 | 2025 | 54,516,908 | 60,736,652 |
 
-**Light rail** uses the three published annual system counts in FY2019–22. For example, Hudson-Bergen had 15,921,335 reported trips in FY2019. The earlier quarterly estimate of 16,203,950 can still be reconstructed from `periods`. All nine overlapping system counts in FY2023–25 match the detailed reports exactly. The build retains the detailed sources in those years.
+**Light rail** uses the three published annual system counts in FY2018–22. For example, Hudson-Bergen had 15,921,335 reported trips in FY2019. The earlier quarterly estimate of 16,203,950 can still be reconstructed from `periods`. All nine overlapping system counts in FY2023–25 match the detailed reports exactly. The build retains the detailed sources in those years.
 
 #### Combined rail series
 
-The [SQLite views](../schema.sql) extend both combined groups through FY2026. The explorer and CSV use the published totals (`reported`) for FY2019–22. For FY2023–26, `line_series` adds the selected annual counts for the two members in `rail_group_members` and marks the result `sum`. The eight sums supplement the graphs only. The underlying `annual` table, coverage counts, and division and mode totals still use one breakdown per year.
+The [SQLite views](../schema.sql) extend both combined groups through FY2026. The explorer and CSV use the published totals (`reported`) for FY2018–22. For FY2023–26, `line_series` adds the selected annual counts for the two members in `rail_group_members` and marks the result `sum`. The eight sums supplement the graphs only. The underlying `annual` table, coverage counts, and division and mode totals still use one breakdown per year.
 
 | Combined series | First member | Second member | FY2026 trips |
 | --- | --- | --- | ---: |
 | `MOBO-ALL` | Montclair-Boonton to Hoboken (`16510/16530`) | Montclair-Boonton to New York (`16550`) | 4,357,919 |
 | `MNE-ALL` | Morristown (`16500`) | Gladstone (`16520`) | 11,929,425 |
 
-A sum requires both counts for the same year. A missing count leaves a gap, and a reported zero is valid. The combined series have no calculated fare recovery ratio. The detailed counts can differ from the older budget tables even after regrouping. For example, the FY2023 Montclair-Boonton sum is 1,229,255 + 2,347,342 = 3,576,597 trips. The FY2027 budget response lists 2,691,269 for the same year. The graph follows the same detailed reports as the Hoboken total from FY2023 onward.
+A sum requires both counts for the same year. A missing count leaves a gap, and a reported zero is valid. Both groups use their own published recovery ratios for FY2018–25. Their FY2026 ratios remain blank. The detailed counts can differ from the older budget tables even after regrouping. For example, the FY2023 Montclair-Boonton sum is 1,229,255 + 2,347,342 = 3,576,597 trips. The FY2027 budget response lists 2,691,269 for the same year. The graph follows the same detailed reports as the Hoboken total from FY2023 onward.
 
-**For a future records request**, ask for annual passenger trips by line for each of FY2019, FY2020, FY2021, and FY2022, using the [FY2023–24 comparison](../raw/rail-lightrail-bus-ridership-fare-recovery-ratio-FY23-FY24.pdf) definitions. Request the four services above separately, plus Port Jervis (`17800`). A complete eleven-line report for each year would also let us reconcile the totals and compare all lines on the same basis.
+**For a future records request**, ask for annual passenger trips and fare recovery by line for FY2018–22, using the [FY2023–24 comparison](../raw/rail-lightrail-bus-ridership-fare-recovery-ratio-FY23-FY24.pdf) definitions. Request the four services above separately, plus Port Jervis (`17800`). Also request FY2023 individual ratios for these five lines and FY2026 combined ratios for both groups. A complete eleven-line report for each year would also let us reconcile the totals and compare all lines on the same basis.
 
 ### Annual bus counts
 
-The four appendices agree wherever they overlap. Their 3,120 bus observations supply 1,820 distinct route-year counts. The build prefers the latest appendix with an actual value because these tables cover both direct and contracted service. All versions remain in `annual_reports`. The original comparison and June reports give different numeric counts for 17 entries.
+The five appendices agree wherever they overlap. Their 3,894 bus observations supply 2,092 distinct route-year counts. The build prefers the latest appendix with an actual value because these tables cover both direct and contracted service. All versions remain in `annual_reports`. The original comparison and June reports give different numeric counts for 17 entries.
 
 | Fiscal year | Bus codes with conflicting counts |
 | --- | --- |
@@ -109,13 +124,13 @@ For example, the FY2027 response reports 582,200 trips on 002 for FY2025, while 
 
 ## How figures were combined
 
-All 23 PDFs and the workbook in `data/raw` are included. Source filenames, page numbers or workbook ranges, and original service labels where available are in `annual_reports` and `periods`. Both tables preserve overlapping sources. The `selected` flag identifies which records feed the derived series. Superseded combined rail groups have no selected record in years with detailed reports.
+All 24 PDFs and the workbook at the top level of [the source archive](../raw/README.md) feed the database. The [source inventory](../raw/sources.csv) records their origins and checksums. The subdirectories hold source files for separate lookups and reviews. Source filenames, page numbers or workbook ranges, and original service labels where available are in `annual_reports` and `periods`. Both tables preserve overlapping sources. The `selected` flag identifies which records feed the derived series. The combined rail groups have no selected ridership record in years with detailed reports. Their published recovery ratios remain eligible.
 
-1. Use the [budget response rules](#annual-counts-from-budget-responses) for published trips. Prefer budget responses for buses and detailed reports for rail and light rail when both are available. Prefer the latest source within each set. Keep explicit zeros. Treat blanks and annual comparison dashes as unavailable. Fare recovery comes from the FY2023–24 comparison and June reports only.
+1. Use the [budget response rules](#annual-counts-from-budget-responses) for published trips. Prefer budget responses for buses and detailed reports for rail and light rail when both are available. Prefer the latest source within each set. Keep explicit zeros. Treat blanks and annual comparison dashes as unavailable. For [fare recovery](#fare-recovery), use detailed reports first for every mode.
 2. For earlier periods multiply the average weekday, Saturday, and Sunday trips by their respective calendar day counts, including leap days. Round the combined month or quarter to a whole trip, then sum the periods. Rounded inputs, holidays, changing schedules, and service suspensions can affect these estimates. Only 12 covered months qualify as an annual estimate. There is no extrapolation or interpolation.
 3. In monthly bus PDFs a dash is treated as accounting-format zero. A blank daily average makes the month incomplete. The parser reunites columns split across PDF pages and counts identical repeated rows once. For routes 002, 010, 022, 023, 088, and 119, prefer the private carrier workbook when both sources supply a complete month. It generally has more precise averages. The records can differ, so the two counts are never added.
 4. Use three-digit bus codes across reports. Descriptions are often cut short in the source and the explorer expands selected names for readability. Rail services use the detailed report codes where the service matches and two separate codes for earlier combined groups. River LINE and Southern Light Rail share the code RIVER.
-5. Sum selected route counts for FY2019–25 bus totals to include contract services once. Keep the original quarterly bus series in `periods` and the narrower June totals in `annual_reports`. Use the June report for FY2026. The FY2018–23 light rail totals combine the three systems. FY2019–24 commuter rail totals sum the selected groups or lines. Later totals come from the June reports. Never infer mode recovery from line percentages.
+5. Sum selected route counts for FY2018–25 bus totals to include contract services once. Keep the original quarterly bus series in `periods` and the narrower June totals in `annual_reports`. Use the June report for FY2026. The FY2018–23 light rail totals combine the three systems. FY2018–24 commuter rail totals sum the selected groups or lines. Later totals come from the June reports. Never infer mode recovery from line percentages.
 
 ## Bus route names
 
@@ -134,8 +149,8 @@ The first command can run on the pre-review files or on an already updated check
 
 ### Source and matching rules
 
-1. Verify the SHA-256 of the decompressed [All Schedules snapshot](../review/bus-names-2026-12-13/all-schedules.html.gz) against `metadata.source_sha256` in the [approved changes](../review/bus-names-2026-12-13/proposed-changes.json). The dated review preserves the original preview wording, pre-update file hashes, reasons, and before and after values.
-2. Read `__NUXT_DATA__` from the saved [NJ Transit page](https://www.njtransit.com/all-schedules-to). Resolve the `busRoutes` array and each route’s `id` and `name` by array index. Compare all 280 entries with [the saved extract](../review/bus-names-2026-12-13/bus-routes.json), keeping both entries for 313 and 315. Check the separately captured [timetable headings](../review/bus-names-2026-12-13/timetable-titles.json) against the numeric `busSchedules` IDs, including repeats. Exclude “go 25” and “go 28” from numeric matching.
+1. Verify the SHA-256 of the decompressed [All Schedules snapshot](../raw/bus-names-2026-12-13/all-schedules.html.gz) against `metadata.source_sha256` in the [approved changes](../review/bus-names-2026-12-13/proposed-changes.json). The dated review preserves the original preview wording, pre-update file hashes, reasons, and before and after values.
+2. Read `__NUXT_DATA__` from the saved [NJ Transit page](https://www.njtransit.com/all-schedules-to). Resolve the `busRoutes` array and each route’s `id` and `name` by array index. Compare all 280 entries with [the saved extract](../review/bus-names-2026-12-13/bus-routes.json), keeping both entries for 313 and 315. Check the separately captured [timetable headings](../raw/bus-names-2026-12-13/timetable-titles.json) against the numeric `busSchedules` IDs, including repeats. Exclude “go 25” and “go 28” from numeric matching.
 3. Left-pad each numeric bus ID to three digits and compare by code. The [complete comparison](../review/bus-names-2026-12-13/comparison.json) records the route list, timetable headings, and report descriptions side by side. The approved wording is a human decision for each route. For example, both schedule sources identify West Side for 009. We left 21 unresolved routes, 177 other full-year routes, and 102 historical routes unchanged. We added none of the 20 schedule numbers absent from the ridership data.
 4. For both `rename` and `picker` decisions, copy `after.picker` into the `names` lookup in [transit.ts](../../explorer/src/lib/transit.ts). For `rename` only, copy `after.tooltip_entry` into [bus-names.json](../../explorer/src/lib/bus-names.json) and `after.division_lookup_name` into the matching bus row in the division lookup. No codes, division assignments, ridership figures, or fare recovery ratios change.
 
@@ -188,7 +203,7 @@ ORDER BY year, month;
 
 ## Rebuild and check
 
-From the repository root, use Python 3.10 or newer with SQLite 3.31 or newer. The build reads the raw files and the fixed `data/derived/divisions.csv` lookup. It replaces `njtransit.sqlite` and `ridership_summaries.csv` after validation.
+From the repository root, use Python 3.10 or newer with SQLite 3.31 or newer. The build reads the raw files, the fixed `data/derived/divisions.csv` lookup, and the [board transcription](../review/mode-fare-recovery/board_actuals.csv). It replaces `njtransit.sqlite`, `ridership_summaries.csv`, `fare_recovery_comparison.csv`, and `data/review/mode-fare-recovery/comparison.csv` after validation.
 
 ```sh
 python3 -m venv /tmp/njtransit-venv

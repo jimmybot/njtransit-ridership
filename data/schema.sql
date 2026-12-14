@@ -58,8 +58,32 @@ CREATE TABLE mode_totals (
     missing_months TEXT,
     ridership_source TEXT,
     recovery_source TEXT,
+    board_ratio_excluding_overhead REAL CHECK (board_ratio_excluding_overhead >= 0),
+    board_pdf TEXT,
+    pdf_page INTEGER CHECK (pdf_page > 0),
+    CHECK ((board_ratio_excluding_overhead IS NULL) = (board_pdf IS NULL)),
+    CHECK ((board_pdf IS NULL) = (pdf_page IS NULL)),
     PRIMARY KEY (mode, fiscal_year)
 ) WITHOUT ROWID;
+
+-- Keep the FY2026 estimate out of both published series and their differences.
+-- Carry forward the latest board minus OPRA gap for each mode.
+-- Ratios are fractions, so three decimal places preserve tenths of a percentage point.
+CREATE VIEW mode_fare_recovery AS
+SELECT t.fiscal_year, t.mode, t.board_ratio_excluding_overhead, t.fare_recovery_ratio AS opra_ratio,
+       round(100 * (t.board_ratio_excluding_overhead - t.fare_recovery_ratio), 1) AS difference_percentage_points,
+       round(100 * (t.board_ratio_excluding_overhead / nullif(t.fare_recovery_ratio, 0) - 1), 2) AS relative_difference_percent,
+       t.board_pdf, t.pdf_page, t.recovery_source AS opra_pdf,
+       round(t.fare_recovery_ratio + (base.board_ratio_excluding_overhead - base.fare_recovery_ratio), 3) AS estimated_board_ratio,
+       base.fiscal_year AS estimate_base_year
+FROM mode_totals t
+LEFT JOIN mode_totals base ON t.fiscal_year = 2026 AND t.board_ratio_excluding_overhead IS NULL
+    AND t.fare_recovery_ratio IS NOT NULL AND base.mode = t.mode
+    AND base.fiscal_year = (
+        SELECT max(fiscal_year) FROM mode_totals
+        WHERE mode = t.mode AND fiscal_year < t.fiscal_year
+          AND board_ratio_excluding_overhead IS NOT NULL AND fare_recovery_ratio IS NOT NULL
+    );
 
 -- One fixed reporting group for each bus and commuter rail code.
 CREATE TABLE line_divisions (
@@ -100,11 +124,11 @@ CREATE TABLE division_totals (
 CREATE VIEW ridership_summaries AS
 SELECT mode, NULL AS division, fiscal_year, ridership, ridership_status, months_covered,
        partial_ridership, missing_months, NULL AS lines_with_ridership, fare_recovery_ratio,
-       NULL AS division_code
-FROM mode_totals
+       NULL AS division_code, m.board_ratio_excluding_overhead, f.estimated_board_ratio
+FROM mode_totals m JOIN mode_fare_recovery f USING (mode, fiscal_year)
 UNION ALL
 SELECT mode, division, fiscal_year, ridership, ridership_status, months_covered,
-       partial_ridership, missing_months, lines_with_ridership, fare_recovery_ratio, division_code
+       partial_ridership, missing_months, lines_with_ridership, fare_recovery_ratio, division_code, NULL, NULL
 FROM division_totals;
 
 -- Each mode at the finest resolution available in the source reports.
@@ -132,6 +156,27 @@ CREATE TABLE annual_reports (
     selected INTEGER NOT NULL CHECK (selected IN (0,1)),
     PRIMARY KEY (mode, code, fiscal_year, metric, source)
 ) WITHOUT ROWID;
+
+-- Compare one actual budget percentage per service and year with the
+-- corresponding June or comparison report. Keep all versions in annual_reports.
+CREATE VIEW fare_recovery_comparison AS
+WITH budget AS (
+    SELECT *, row_number() OVER (
+        PARTITION BY mode, code, fiscal_year ORDER BY source DESC
+    ) AS priority
+    FROM annual_reports
+    WHERE metric='fare_recovery_ratio' AND value IS NOT NULL AND source GLOB 'NJT_response_*.pdf'
+)
+SELECT b.mode, b.code, a.name, b.fiscal_year,
+       CASE WHEN d.value IS NULL THEN 'filled'
+            WHEN b.value=d.value THEN 'matched' ELSE 'conflict' END AS comparison,
+       a.fare_recovery_ratio, b.value AS budget_ratio, b.source AS budget_source,
+       b.location AS budget_page, d.value AS detailed_ratio, d.source AS detailed_source,
+       d.location AS detailed_page
+FROM budget b JOIN annual_observations a USING (mode, code, fiscal_year)
+LEFT JOIN annual_reports d ON d.mode=b.mode AND d.code=b.code AND d.fiscal_year=b.fiscal_year
+    AND d.metric='fare_recovery_ratio' AND d.selected AND d.source NOT GLOB 'NJT_response_*.pdf'
+WHERE b.priority=1;
 
 CREATE TABLE periods (
     mode TEXT NOT NULL,
