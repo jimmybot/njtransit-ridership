@@ -8,6 +8,7 @@
 	import CircleIcon from 'phosphor-svelte/lib/CircleIcon';
 	import DownloadSimpleIcon from 'phosphor-svelte/lib/DownloadSimpleIcon';
 	import InfoIcon from 'phosphor-svelte/lib/InfoIcon';
+	import ListIcon from 'phosphor-svelte/lib/ListIcon';
 	import MagnifyingGlassIcon from 'phosphor-svelte/lib/MagnifyingGlassIcon';
 	import TrainIcon from 'phosphor-svelte/lib/TrainIcon';
 	import TramIcon from 'phosphor-svelte/lib/TramIcon';
@@ -20,6 +21,7 @@
 		light_rail: TramIcon,
 		mode: CircleIcon,
 		info: InfoIcon,
+		menu: ListIcon,
 		search: MagnifyingGlassIcon,
 		download: DownloadSimpleIcon,
 		line: ChartLineIcon,

@@ -3,11 +3,19 @@ import { readFile } from 'node:fs/promises';
 
 const selectionCount = /^\d+ (?:lines?|totals?|series) selected$/i;
 
-test('uses the full page title as the only top-level heading', async ({ page }) => {
+test('capitalizes NJ TRANSIT in the header only', async ({ page }) => {
 	await page.goto('/');
-	const title = 'NJ Transit Ridership Explorer';
-	await expect(page).toHaveTitle(title);
-	await expect(page.getByRole('heading', { level: 1 })).toHaveText([title]);
+	await expect(page).toHaveTitle('NJ Transit Ridership Explorer');
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText([
+		'NJ TRANSIT Ridership Explorer'
+	]);
+});
+
+test('opens About from the header', async ({ page }) => {
+	await page.goto('/');
+	await page.getByRole('button', { name: 'About', exact: true }).click();
+	const dialog = page.getByRole('dialog', { name: 'About', exact: true });
+	await expect(dialog.getByRole('heading', { name: 'About', exact: true })).toBeVisible();
 });
 
 test('the homepage starts with no selected lines', async ({ page }) => {
@@ -17,7 +25,10 @@ test('the homepage starts with no selected lines', async ({ page }) => {
 		/timetables\/bus\.svg$/
 	);
 	await expect(page.getByRole('heading', { name: 'Select a line to start' })).toBeVisible();
-	await expect(page.getByRole('button', { name: 'Clear all' })).toBeDisabled();
+	await expect(page.getByRole('button', { name: 'Select lines', exact: true })).toBeHidden();
+	await expect(page.getByRole('button', { name: 'Select a line to start' })).toBeHidden();
+	await expect(page.getByRole('button', { name: 'Done' })).toBeHidden();
+	await expect(page.getByRole('button', { name: 'Clear all' })).toBeHidden();
 	await expect(page.locator('.route[aria-pressed="true"]')).toHaveCount(0);
 	await expect(page.getByRole('img')).toHaveCount(0);
 	await expect(page).toHaveURL('/');
@@ -39,7 +50,7 @@ test('opening an empty lines parameter replaces it with the homepage in history'
 
 test('the logo and title clear selections with history', async ({ page }) => {
 	await page.goto('/?lines=bus-001');
-	const home = page.getByRole('link', { name: 'NJ Transit Ridership Explorer', exact: true });
+	const home = page.getByRole('link', { name: 'NJ TRANSIT Ridership Explorer', exact: true });
 	const empty = page.getByRole('heading', { name: 'Select a line to start' });
 	const selected = page.locator('.chip-name');
 	await expect(selected).toHaveText(['Bus 001']);
@@ -103,8 +114,14 @@ test('shows one timetable illustration per selected mode', async ({ page }) => {
 	await expectArtwork('rail', 'light-rail');
 	await page.getByRole('button', { name: 'Clear all' }).click();
 	await expectArtwork('bus');
+	const welcome = page.locator('.no-lines');
+	const welcomeText = await welcome.innerText();
+	await page.getByRole('button', { name: 'Rail', exact: true }).click();
+	await expectArtwork('rail');
+	await expect(welcome).toHaveText(welcomeText, { useInnerText: true });
 	await page.getByRole('button', { name: 'Light rail', exact: true }).click();
 	await expectArtwork('light-rail');
+	await expect(welcome).toHaveText(welcomeText, { useInnerText: true });
 	await expect(page.getByRole('img')).toHaveCount(0);
 	await page.goBack();
 	await expectArtwork('rail', 'light-rail');
@@ -449,6 +466,8 @@ test('adds all routes in a bus division on a narrow phone', async ({ page }) => 
 test('compares rail divisions on a phone without inferring fare recovery', async ({ page }) => {
 	await page.setViewportSize({ width: 320, height: 760 });
 	await page.goto('/');
+	await page.getByRole('button', { name: 'Select a line to start', exact: true }).click();
+	await expect(page.getByRole('button', { name: 'Select lines', exact: true })).toBeFocused();
 	await page.getByRole('button', { name: 'Rail', exact: true }).click();
 	await expect(page.getByRole('button', { name: 'NEC Northeast Corridor' })).toBeInViewport();
 	for (const name of ['Hoboken Division', 'Newark Division', 'Atlantic City Line']) {
@@ -760,7 +779,7 @@ test('distinguishes a missing line from zero trips when changing years on a phon
 }) => {
 	await page.setViewportSize({ width: 320, height: 800 });
 	await page.goto('/');
-	await page.getByRole('button', { name: 'Choose bus routes' }).click();
+	await page.getByRole('button', { name: 'Select lines', exact: true }).click();
 	await page.getByRole('button', { name: '001 Newark', exact: true }).click();
 	await page.getByRole('button', { name: /002 Jersey City/ }).click();
 	await page.getByRole('button', { name: 'Done' }).click();
@@ -815,10 +834,11 @@ test('compares routes, preserves missing years, and clears the whole selection',
 	await page.getByRole('button', { name: /153 Fairview/ }).click();
 	await expect(chart).toHaveCount(0);
 	await expect(page).toHaveURL('/');
-	await expect(page.getByRole('button', { name: 'Clear all' })).toBeDisabled();
+	await expect(page.getByRole('button', { name: 'Clear all' })).toBeHidden();
 	await page.getByRole('searchbox').fill('001');
 	await page.getByRole('searchbox').press('Enter');
 	await expect(chart).toHaveAccessibleName(/FY 2026 4,043,155/);
+	await expect(page.getByRole('button', { name: 'Clear all' })).toBeVisible();
 });
 
 test('compares all modes on either chart and exports every selected line', async ({ page }) => {
@@ -860,35 +880,101 @@ test('compares all modes on either chart and exports every selected line', async
 	expect(rows[18]).toContain('"2026","23094226","0.515"');
 	expect(rows[27]).toContain('"2026","15992819","0.105"');
 	await page.getByRole('button', { name: 'Clear all' }).click();
-	await expect(page.getByRole('heading', { name: 'Select a division to start' })).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'Select a line to start' })).toBeVisible();
 	await expect(page.getByRole('table')).toHaveCount(0);
 	await expect(chart).toHaveCount(0);
 	await expect(page.getByText('Download CSV')).toHaveCount(0);
 });
 
+test('edits a shared chart using the header toggle and Escape', async ({ page }) => {
+	await page.setViewportSize({ width: 860, height: 800 });
+	await page.goto('/?lines=bus-001');
+	const header = page.getByRole('banner');
+	const toggle = header.getByRole('button', { name: 'Select lines', exact: true });
+	const chart = page.getByRole('img');
+	const first = page.getByRole('button', { name: '001 Newark', exact: true });
+	await expect(chart).toBeVisible();
+	await expect(page.getByRole('searchbox')).toBeHidden();
+	await toggle.click();
+	await expect(chart).toBeHidden();
+	await expect(first).toHaveAttribute('aria-pressed', 'true');
+	const selector = page.getByRole('dialog', { name: 'Select lines' });
+	expect(await selector.boundingBox()).toEqual({ x: 0, y: 0, width: 860, height: 800 });
+	const mast = (await header.boundingBox())!;
+	expect(await selector.getByRole('complementary').boundingBox()).toEqual({
+		x: 0,
+		y: mast.y + mast.height,
+		width: 860,
+		height: 800 - mast.height
+	});
+	await page.getByRole('button', { name: /002 Jersey City/ }).click();
+	await toggle.click();
+	await expect(chart).toHaveAccessibleName(/Bus 001 .*Bus 002/);
+
+	await toggle.click();
+	await first.click();
+	await page.keyboard.press('Escape');
+	await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+	await expect(page.locator('.chip-name')).toHaveText(['Bus 002']);
+	await expect(chart).toBeVisible();
+});
+
 test('compares multiple selected lines on a narrow screen', async ({ page }) => {
 	await page.setViewportSize({ width: 320, height: 760 });
 	await page.goto('/');
-	const title = page.getByRole('heading', { name: 'Select lines', exact: true });
-	await expect(title).toBeVisible();
+	const toggle = page.getByRole('button', { name: 'Select lines', exact: true });
+	const clear = page.getByRole('button', { name: 'Clear all' });
+	const done = page.getByRole('button', { name: 'Done' });
+	const empty = page.getByRole('button', { name: 'Select a line to start', exact: true });
+	const welcomeHeading = page.getByRole('heading', { name: /Select a (line|division) to start/ });
+	const art = page.locator('.no-lines img.timetable:visible');
+	await expect(empty).toBeVisible();
+	await expect(welcomeHeading).toBeHidden();
+	await expect(page.getByRole('button', { name: 'Open menu' })).toBeHidden();
+	await expect(art).toHaveAttribute('src', /timetables\/(bus|rail|light-rail)\.svg$/);
+	const initialArt = (await art.getAttribute('src'))!;
+	await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+	await expect(clear).toBeHidden();
+	await expect(done).toBeHidden();
+	await toggle.click();
+	await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+	await expect(empty).toBeHidden();
+	await expect(page.getByRole('heading', { name: 'Select lines' })).toBeVisible();
+	await expect(clear).toBeHidden();
+	const donePosition = await done.boundingBox();
+	await page.locator('.route').last().scrollIntoViewIfNeeded();
+	await expect(done).toBeInViewport({ ratio: 1 });
 	await page.getByRole('button', { name: 'Rail', exact: true }).click();
 	await page.getByRole('button', { name: 'Northeast Corridor' }).click();
+	await expect(clear).toBeVisible();
+	expect(await done.boundingBox()).toEqual(donePosition);
 	await page.getByRole('button', { name: 'ACRL Atlantic City', exact: true }).click();
 	await page.getByRole('button', { name: 'Light rail', exact: true }).click();
-	await expect(title).toBeVisible();
 	const riverLine = page.getByRole('button', { name: /River LINE/ });
 	await expect(riverLine).toBeInViewport({ ratio: 1 });
 	await riverLine.click();
-	await page.getByRole('button', { name: 'Done' }).click();
-	await expect(title).toBeVisible();
+	await expect(page.getByRole('img')).toBeHidden();
+	await done.click();
+	await expect(toggle).toBeFocused();
+	await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+	await expect(clear).toBeHidden();
+	await expect(done).toBeHidden();
 	await expect(page.getByRole('img')).toHaveAccessibleName(
 		/FY 2026 Northeast Corridor 23,094,226, Atlantic City 500,686, Southern Light Rail \(River LINE\) 1,670,998/
 	);
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
-	await page.getByRole('button', { name: 'About the data' }).click();
-	await expect(page.getByRole('dialog')).toBeVisible();
+	await page.getByRole('button', { name: 'About', exact: true }).click();
+	const dialog = page.getByRole('dialog', { name: 'About', exact: true });
+	await expect(dialog.getByRole('heading', { name: 'About', exact: true })).toBeVisible();
+	expect(await dialog.boundingBox()).toEqual({ x: 0, y: 0, width: 320, height: 760 });
 	await page.keyboard.press('Escape');
-	await expect(page.getByRole('dialog')).toBeHidden();
-	await page.getByRole('button', { name: 'Clear all' }).click();
+	await expect(dialog).toBeHidden();
+	await toggle.click();
+	await clear.click();
+	await expect(clear).toBeHidden();
+	await done.click();
+	await expect(empty).toBeVisible();
+	await expect(welcomeHeading).toBeHidden();
+	await expect(art).toHaveAttribute('src', initialArt);
 	await expect(page.getByRole('img')).toHaveCount(0);
 });

@@ -161,8 +161,7 @@ aside {
 	text-underline-offset: 3px;
 }
 .clear-all:disabled {
-	color: var(--muted);
-	cursor: default;
+	visibility: hidden;
 }
 aside h2,
 .section-title h2 {
@@ -196,7 +195,8 @@ aside h2,
 	background: var(--blue);
 	box-shadow: 0 2px 3px #10497b26;
 }
-.picker {
+.menu-toggle,
+.done {
 	display: none;
 }
 .picker-body {
@@ -363,8 +363,12 @@ input::-webkit-search-cancel-button {
 	color: var(--muted);
 	font-size: 14px;
 	line-height: 1.6;
+	text-wrap: balance;
 	max-width: 48ch;
 	margin: auto;
+}
+.no-lines p svg {
+	vertical-align: -0.25em;
 }
 .no-match {
 	padding: 25px 12px;
@@ -514,7 +518,7 @@ dialog .section-title {
 	top: 0;
 	border-bottom: 1px solid var(--border);
 }
-dialog button {
+dialog .section-title button {
 	display: grid;
 	place-items: center;
 }
@@ -547,64 +551,117 @@ article p + p {
 	}
 }
 @media (max-width: 860px) {
+	:root {
+		--mast-height: 64px;
+		scroll-padding-top: var(--mast-height);
+	}
+	:root:has(dialog[open]) {
+		overflow: hidden;
+	}
 	main {
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
 		padding-top: 16px;
-		gap: 13px;
+	}
+	main > aside,
+	.mast:has(+ #line-selector[open]),
+	#line-selector[open] + main {
+		display: none;
 	}
 	.wrap {
 		width: min(680px, 94%);
 	}
 	.mast {
-		height: 64px;
+		position: sticky;
+		top: 0;
+		z-index: 2;
+		height: var(--mast-height);
+	}
+	.mast-inner {
+		align-items: center;
+		width: calc(100% - 16px);
+	}
+	.about {
+		padding-inline: 8px;
+		min-height: 44px;
+	}
+	.menu-toggle {
+		display: grid;
+		place-items: center;
+		flex: none;
+		width: 44px;
+		height: 44px;
+		border-radius: 8px;
+		margin-right: 8px;
+	}
+	dialog {
+		margin: 0;
+		width: 100%;
+		height: 100dvh;
+		max-width: none;
+		max-height: none;
+		border-radius: 0;
+		box-shadow: none;
+		overscroll-behavior: contain;
+	}
+	dialog .section-title {
+		padding: 8px 10px 8px 16px;
+	}
+	dialog .section-title button {
+		width: 44px;
+		height: 44px;
+	}
+	article {
+		padding: 16px 16px max(24px, env(safe-area-inset-bottom));
 	}
 	aside {
 		position: static;
+		height: calc(100% - var(--mast-height));
+		min-height: 260px;
 		max-height: none;
-		padding: 12px;
-		overflow: visible;
+		padding: 10px 12px env(safe-area-inset-bottom);
+	}
+	aside.panel {
+		border: none;
+		border-radius: 0;
+		box-shadow: none;
 	}
 	.pick-title {
-		margin: 0 4px 8px;
+		align-items: center;
+		margin: 0 0 8px 4px;
 	}
-	.picker-body {
-		display: none;
+	.clear-all {
+		margin-left: auto;
+		min-height: 40px;
+	}
+	.done,
+	.start {
+		display: inline-flex;
+		align-items: center;
+		padding: 0 14px;
+		min-height: 40px;
+		border: 1px solid currentColor;
+		border-radius: 8px;
+		color: var(--blue);
+		font-size: 14px;
+		font-weight: 600;
+	}
+	.start {
+		margin-bottom: 16px;
+		padding: 0 18px;
+		min-height: 48px;
+		font-size: 16px;
 	}
 	.modes {
 		margin: 0;
-	}
-	.picker {
-		display: flex;
-		align-items: center;
-		margin-top: 9px;
-		gap: 10px;
-		padding: 0 12px;
-		min-height: 44px;
-		border: 1px solid var(--border);
-		border-radius: 8px;
-		font-size: 13px;
-		text-align: left;
-		font-weight: 570;
-	}
-	.picker svg {
-		margin-left: auto;
-	}
-	.picker[aria-expanded='true'] svg {
-		transform: rotate(180deg);
-	}
-	.picker-body.expanded {
-		display: flex;
 	}
 	.search {
 		margin: 10px 0 2px;
 	}
 	.lists {
 		padding: 0;
-		/* Keep the first individual lines in view beneath the summaries. */
-		max-height: clamp(270px, 46dvh, 365px);
-	}
-	.lists.light-rail {
 		max-height: none;
+		min-height: 0;
+		overscroll-behavior: contain;
 	}
 	input {
 		font-size: 16px;
@@ -633,18 +690,23 @@ article p + p {
 	}
 }
 @media (max-width: 560px) {
+	:root {
+		--mast-height: 59px;
+	}
 	.wrap {
 		width: calc(100% - 28px);
 	}
-	.mast {
-		height: 59px;
+	.mast-inner {
+		width: calc(100% - 8px);
 	}
+	.menu-toggle {
+		margin-right: 4px;
+	}
+	.menu-toggle,
 	.about {
-		align-self: center;
-		/* Keep the 40px tap target outside the logo's 28px alignment box. */
-		margin-block: -6px;
-		width: 36px;
-		height: 40px;
+		flex: none;
+		width: 40px;
+		height: 44px;
 		justify-content: center;
 	}
 	.about span {
@@ -658,7 +720,10 @@ article p + p {
 		width: 28px;
 	}
 	h1 {
-		font-size: 15px;
+		font-size: min(3.8vw, 15px);
+	}
+	.pick-title h2 {
+		font-size: 17px;
 	}
 	.above-trend {
 		margin-bottom: 12px;
@@ -718,19 +783,19 @@ article p + p {
 		padding: calc(14px + var(--half-leading)) 14px;
 		font-size: 11px;
 	}
-	article {
-		padding: 16px;
-	}
 }
 @media (max-width: 365px) {
 	.brand svg {
 		width: 20px;
 	}
-	.about {
-		width: 22px;
+	.pick-title {
+		gap: 8px;
 	}
-	h1 {
-		font-size: 14px;
+	.pick-title h2 {
+		font-size: 16px;
+	}
+	.clear-all svg {
+		display: none;
 	}
 	.modes button {
 		font-size: 13px;
@@ -738,12 +803,7 @@ article p + p {
 	.est {
 		display: block;
 	}
-	.picker,
 	.clear-all {
 		font-size: 12px;
-	}
-	.picker {
-		padding: 0 8px;
-		gap: 4px;
 	}
 }
