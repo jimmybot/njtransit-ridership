@@ -7,6 +7,9 @@ test('uses the app name for the browser title and main heading', async ({ page }
 	await page.goto('/');
 	await expect(page).toHaveTitle('NJ Ridership Explorer');
 	await expect(page.getByRole('heading', { level: 1 })).toHaveText(['NJ Ridership Explorer']);
+	await expect(page.getByRole('banner')).toContainText(
+		'Tracking transit ridership in the Garden State'
+	);
 });
 
 test('opens About from the header and returns to the previous chart', async ({ page }) => {

@@ -90,7 +90,6 @@ svg {
 	display: flex;
 	align-items: center;
 }
-.mast-inner,
 .pick-title,
 .history .section-title {
 	align-items: last baseline;
@@ -105,6 +104,13 @@ h1 {
 	font-weight: 600;
 	letter-spacing: -0.03em;
 	line-height: 1.3;
+}
+.tagline {
+	margin-top: 4px;
+	font-size: 13px;
+	line-height: 1.35;
+	color: #ffffffcf;
+	text-wrap: balance;
 }
 .about {
 	gap: 8px;
@@ -577,7 +583,6 @@ article p + p {
 		height: var(--mast-height);
 	}
 	.mast-inner {
-		align-items: center;
 		width: calc(100% - 16px);
 	}
 	.about {
@@ -675,6 +680,9 @@ article p + p {
 	h1 {
 		font-size: 18px;
 	}
+	.tagline {
+		font-size: 12px;
+	}
 	.above-trend {
 		margin-bottom: 10px;
 	}
@@ -691,7 +699,7 @@ article p + p {
 }
 @media (max-width: 560px) {
 	:root {
-		--mast-height: 59px;
+		--mast-height: 68px;
 	}
 	.wrap {
 		width: calc(100% - 28px);
@@ -720,7 +728,10 @@ article p + p {
 		width: 28px;
 	}
 	h1 {
-		font-size: min(3.8vw, 15px);
+		font-size: 16px;
+	}
+	.tagline {
+		margin-top: 2px;
 	}
 	.pick-title h2 {
 		font-size: 17px;

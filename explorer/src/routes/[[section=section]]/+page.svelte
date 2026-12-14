@@ -258,7 +258,7 @@
 	<title>{appName}</title>
 	<meta
 		name="description"
-		content="Compare annual NJ Transit ridership by mode, division, or line, and explore reported fare recovery for bus, rail, and light rail."
+		content="Chart & compare ridership & fare recovery across NJ Transit bus, rail, and light rail lines."
 	/>
 </svelte:head>
 
@@ -277,13 +277,16 @@
 			>
 				<Icon name={selecting ? 'close' : 'menu'} size={24} />
 			</button>
-			<a class="brand" href={resolve('')}>
+			<a class="brand" href={resolve('')} aria-label={appName}>
 				<svg viewBox="0 0 44 28" aria-hidden="true" width="41" height="28">
 					<path d="M0 27 14 1h9L9 27" fill="#ff863b" />
 					<path d="M11 27 25 1h9L20 27" fill="#d575be" />
 					<path d="M22 27 36 1h8L30 27" fill="#57acff" />
 				</svg>
-				<h1>{appName}</h1>
+				<div>
+					<h1>{appName}</h1>
+					<p class="tagline">Tracking transit ridership in the Garden State</p>
+				</div>
 			</a>
 			<button class="about" onclick={() => updateView({ nextSection: 'about' })}>
 				<Icon name="info" /><span>About</span>
