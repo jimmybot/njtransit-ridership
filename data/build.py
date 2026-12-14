@@ -29,6 +29,8 @@ NAMES = {
     "17510/20": "Main / Bergen County",
     "17800": "Port Jervis",
     "18000": "Atlantic City",
+    "MNE-ALL": "Morris & Essex with Gladstone",
+    "MOBO-ALL": "Montclair-Boonton (both terminals)",
     "HBLR": "Hudson-Bergen Light Rail",
     "NLR": "Newark Light Rail",
     "RIVER": "Southern Light Rail (River LINE)",
@@ -141,6 +143,31 @@ def build_line_divisions(db, annual):
     insert(db, "division_totals", totals)
 
 
+def select_annual_reports(reports):
+    """Keep the eight-group and eleven-line rail reports mutually exclusive by year."""
+    detailed_rail = {
+        r["fiscal_year"] for r in reports
+        if r["mode"] == "rail" and r["metric"] == "ridership" and r["code"] != "TOTAL"
+        and not r["source"].startswith("NJT_response_") and r["value"] is not None
+    }
+    candidates = []
+    for row in reports:
+        if (row["mode"] == "rail" and row["fiscal_year"] in detailed_rail
+                and row["source"].startswith("NJT_response_")):
+            row["selected"] = 0
+            row["note"] = "Detailed rail report used for this year."
+        else:
+            candidates.append(row)
+
+    # Prefer the broader bus coverage in the appendices. Retain the June
+    # sources for matching light rail totals and the newer rail breakdown.
+    return dict(select_one(
+        candidates, ("mode", "code", "fiscal_year", "metric"),
+        lambda r: (r["value"] is not None, r["mode"] == "bus" and r["source"].startswith("NJT_response_"),
+                   r["source"].startswith("FY26"), r["source"].startswith("FY25"), r["source"])
+    ))
+
+
 def build(db):
     reports = list(annual_reports.annual(RAW))
     history = [*historical_bus.periods(RAW), *other_history.periods(RAW)]
@@ -149,11 +176,7 @@ def build(db):
     if unused:
         raise ValueError(f"Unprocessed sources: {sorted(unused)}")
 
-    # The newest comparison may supply a zero for an earlier blank.
-    chosen = dict(select_one(
-        reports, ("mode", "code", "fiscal_year", "metric"),
-        lambda r: (r["value"] is not None, r["source"].startswith("FY26"), r["source"].startswith("FY25"))
-    ))
+    chosen = select_annual_reports(reports)
     periods = defaultdict(list)
     for (mode, code, year, month), row in select_one(
         history, ("mode", "code", "year", "month"),
@@ -184,12 +207,14 @@ def build(db):
     insert(db, "division_totals", light_rail)
     build_line_divisions(db, annual)
 
+    bus_years = {r["fiscal_year"] for r in reports
+                 if r["mode"] == "bus" and r["source"].startswith("NJT_response_")}
     for mode in ("bus", "rail", "light_rail"):
         observations = light_rail if mode == "light_rail" else annual
         for fy in YEARS:
             total = summarize(mode, "TOTAL", fy, chosen, periods[mode, "TOTAL", fy])
-            # Sum only the listed FY23 passenger trips, FY24 rail, and the
-            # three complete light rail series. Never add or average ratios.
+            # Include contract routes in bus totals for years the appendices
+            # cover. Never add a route to a published total or combine ratios.
             if mode == "light_rail" and fy == 2018:
                 parts = [r for r in light_rail if r["fiscal_year"] == fy]
                 if len(parts) != 3 or {r["months_covered"] for r in parts} != {6} or any(
@@ -200,14 +225,16 @@ def build(db):
                              partial_ridership=sum(r["partial_ridership"] for r in parts),
                              missing_months=parts[0]["missing_months"],
                              ridership_source="Sum of partial light rail estimates")
-            elif fy == 2023 or (mode == "rail" and fy == 2024) or (mode == "light_rail" and 2019 <= fy <= 2022):
+            elif (mode == "bus" and fy in bus_years) or total["ridership"] is None:
                 rows = [r for r in observations if r["mode"] == mode and r["fiscal_year"] == fy
                         and r["ridership"] is not None]
-                total.update(ridership=sum(r["ridership"] for r in rows),
-                             ridership_status="estimated" if fy < 2023 else "sum",
-                             months_covered=12, partial_ridership=None, missing_months=None,
-                             ridership_source="Sum of light rail divisions" if mode == "light_rail"
-                             else "Sum of available line values")
+                if rows:
+                    estimated = any(r["ridership_status"] == "estimated" for r in rows)
+                    total.update(ridership=sum(r["ridership"] for r in rows),
+                                 ridership_status="estimated" if estimated else "sum",
+                                 months_covered=12, partial_ridership=None, missing_months=None,
+                                 ridership_source="Sum of light rail divisions" if mode == "light_rail"
+                                 else "Sum of available line values")
             totals.append(total)
     insert(db, "mode_totals", totals)
     db.commit()

@@ -19,12 +19,15 @@ export type Line = {
 	division: string | null;
 	code: string;
 	name: string;
+	memberCodes?: string[];
 	years: Year[];
 };
 export type Series = Line & { color: string };
 
-// The annual reports split Montclair-Boonton by terminal, so MOBO needs a suffix.
+// The earlier budget reports combine the two terminals and the two Morris & Essex branches.
 const railAbbreviations: Record<string, string> = {
+	'MNE-ALL': 'MNE-ALL',
+	'MOBO-ALL': 'MOBO-ALL',
 	'11000': 'NEC',
 	'13000': 'NJCL',
 	'15000': 'RVL',
@@ -112,6 +115,8 @@ export function displayName(line: Line) {
 	if (line.kind !== 'line' || line.mode !== 'bus' || line.name.startsWith('Route '))
 		return line.name;
 	if (names[line.code]) return names[line.code];
+	// The budget appendices use mixed-case route names without the June report's length limit.
+	if (line.name !== line.name.toUpperCase()) return fullBusNames[line.code] ?? line.name;
 	// The released route descriptions are often clipped to 16 characters.
 	const label = line.name
 		.toLowerCase()
@@ -151,16 +156,18 @@ export function change(
 	};
 }
 
-// Keep the full selection in the chart and table. Count only the broadest
-// selected group in each branch of the mode → division → line hierarchy.
+// Keep every series in the chart and table. In the headline, count each trip
+// once even when modes, divisions, combined rail series, and lines overlap.
 export function distinctTrips(lines: Line[]) {
 	const totals = new Set(lines.filter((l) => l.kind === 'mode').map((l) => l.mode));
 	const divisions = new Set(
 		lines.filter((l) => l.kind === 'division').map((l) => l.mode + ':' + l.division)
 	);
+	const railMembers = new Set(lines.flatMap((l) => l.memberCodes ?? []));
 	return lines.filter((l) => {
 		if (l.kind === 'mode') return true;
 		if (totals.has(l.mode)) return false;
+		if (l.mode === 'rail' && railMembers.has(l.code)) return false;
 		return l.kind === 'division' || !divisions.has(l.mode + ':' + l.division);
 	});
 }

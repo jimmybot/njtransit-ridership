@@ -121,6 +121,17 @@
 	<p class="footnote">
 		Each fiscal year ends June 30. A dash means the figure was unavailable.
 		{#if !multi}Year-over-year change compares passenger trips.{/if}
+		{#if metric === 'trips' && lines.some((line) => line.mode === 'bus' && line.kind !== 'line')}
+			FY 2026 bus totals cover fewer contract routes than FY 2025.
+		{/if}
+		{#if metric === 'trips' && lines.some((line) => line.mode === 'rail')}
+			The rail source changes from eight groups to eleven lines in FY 2023, which affects
+			year-over-year comparisons.
+		{/if}
+		{#if metric === 'trips' && lines.some((line) => line.memberCodes)}
+			NJ Transit reported the combined totals through FY 2022. For later years, the explorer adds
+			the two line counts in each group.
+		{/if}
 	</p>
 </section>
 

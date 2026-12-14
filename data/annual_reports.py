@@ -1,4 +1,4 @@
-"""Read the FY23–24 cross-mode report and the June fiscal YTD reports.
+"""Read the budget responses, FY23–24 comparison, and June fiscal YTD reports.
 
 Return each published observation, including repeated years and mode totals.
 No annual fare recovery percentage is calculated from line percentages.
@@ -110,8 +110,67 @@ def _june(rows):
             yield _observation(mode, code, name, year, metric, word["text"])
 
 
+# The budget tables combine Gladstone with Morristown and both Montclair
+# terminals. Keep these totals separate from the later line-level codes.
+APPENDIX_RAIL = {
+    "Northeast Corridor": "11000",
+    "Coast Line": "13000",
+    "Raritan Valley": "15000",
+    "Morris & Essex": "MNE-ALL",
+    "Montclair-Boonton": "MOBO-ALL",
+    "Main Line Bergen County": "17510/20",
+    "Pascack Valley": "17500",
+    "Atlantic City": "18000",
+}
+
+# Budget year, inclusive PDF pages, and left edges (points) of the service,
+# description, three actual trip counts, and the excluded projection column.
+# The FY2023 table has an empty FY18 heading before its three actuals.
+BUDGET_APPENDICES = {
+    2023: (15, 18, (63, 130, 280, 315, 355, 395)),
+    2025: (32, 34, (37, 90, 218, 244, 275, 305)),
+    2026: (35, 37, (68, 119, 202, 227, 255, 284)),
+    2027: (33, 34, (68, 114, 218, 242, 269, 296)),
+}
+
+
+def _budget_actuals(raw):
+    """Read three actual ridership columns for rail, light rail, and bus."""
+    for budget, (first, last, edges) in BUDGET_APPENDICES.items():
+        path = raw / f"NJT_response_{budget}.pdf"
+        with pdfplumber.open(path) as pdf:
+            for page in pdf.pages[first - 1:last]:
+                for row in pdfplumber.utils.cluster_objects(page.chars, "top", tolerance=2):
+                    mode = _text(row, 0, edges[0])
+                    if mode.startswith("Bus"):  # Includes contracted service marked Bus ( c ).
+                        mode = "bus"
+                    elif mode in ("Rail", "Light Rail"):
+                        mode = mode.lower().replace(" ", "_")
+                    else:
+                        continue
+                    service, description, *cells = [_text(row, a, b) for a, b in zip(edges, edges[1:])]
+                    if mode == "rail":
+                        code = APPENDIX_RAIL[service]
+                    elif mode == "light_rail":
+                        # The FY2026 response clips the final letter of "Rail".
+                        label = re.sub(r" RAI$", " RAIL", service.upper())
+                        code = LIGHT_RAIL[label]
+                    elif service.isdigit():
+                        code = service.zfill(3)
+                    else:
+                        raise ValueError(f"Invalid bus number {service} in {path.name}")
+                    name = description if mode == "bus" else service
+                    if not name or not all(re.fullmatch(r"[\d,]+", v) for v in cells):
+                        raise ValueError(f"Check {path.name} p. {page.page_number}: {_text(row)}")
+                    for year, cell in enumerate(cells, budget - 4):
+                        record = _observation(mode, code, name, year, "ridership", cell)
+                        yield dict(record, source=path.name, location=f"p. {page.page_number}")
+
+
 def annual(raw: Path):
     """Yield one metric per source, mode, line, and year, including nulls."""
+    # Load these first so existing line labels still come from the June reports.
+    yield from _budget_actuals(raw)
     comparison = raw / "rail-lightrail-bus-ridership-fare-recovery-ratio-FY23-FY24.pdf"
     for path in [comparison, *sorted(raw.glob("FY2[56]*.pdf"))]:
         parse = _comparison if path == comparison else _june

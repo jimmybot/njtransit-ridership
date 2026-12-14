@@ -197,6 +197,7 @@ bus,414,Southern,Moorestown – 30th Street Philadelphia,garage,Newton Avenue
 bus,417,Southern,Mount Holly – Willingboro – 30th Street Philadelphia Express,garage,Newton Avenue
 bus,418,Southern,Trenton – Willingboro – Philadelphia Express,garage,Newton Avenue
 bus,419,Southern,Camden – Route 73/Pennsauken Station – Riverside,garage,Newton Avenue
+bus,423,Southern,Penns Grove – Wilmington,area,Salem County contract
 bus,450,Southern,Cherry Hill Mall – Audubon – Camden,garage,Newton Avenue
 bus,451,Southern,Camden – Voorhees Town Center,garage,Newton Avenue
 bus,452,Southern,Camden – 36th Street Station,garage,Newton Avenue
@@ -324,7 +325,10 @@ bus,873,Central,Greystone – Morristown – Livingston,garage,Morris
 bus,874,Central,Morristown – Willowbrook,garage,Morris
 bus,875,Central,Morristown – Dover – Roxbury,garage,Morris
 bus,878,Central,Morris (Convent Station) – Florham Park (Campus Drive),garage,Morris
+bus,879,Central,Convent Station – FDU,historical,Morris County minibus
 bus,880,Central,Morristown – Dover – Rockaway,garage,Morris
+bus,890,Central,Phillipsburg – South Main Street,area,Warren County minibuses
+bus,891,Central,Phillipsburg – Heckman Street,area,Warren County minibuses
 bus,970,Northern,Passaic – Clifton – Totowa – Wayne,historical,Passaic County minibuses
 bus,971,Northern,Paterson – Totowa – Wayne,historical,Passaic County minibuses
 bus,986,Central,Summit – Murray Hill – Plainfield,garage,Kearny Point
@@ -339,3 +343,5 @@ rail,17500,Hoboken,Pascack Valley Line,rail,Hoboken Division
 rail,17510/20,Hoboken,Main Line and Bergen County Line,rail,Hoboken Division
 rail,17800,Hoboken,Port Jervis Line,rail,Hoboken Division
 rail,18000,Atlantic City,Atlantic City Line,rail,Newark Division
+rail,MNE-ALL,Hoboken,Morris & Essex with Gladstone,rail,Hoboken Division
+rail,MOBO-ALL,Hoboken,Montclair-Boonton (both terminals),rail,Hoboken Division

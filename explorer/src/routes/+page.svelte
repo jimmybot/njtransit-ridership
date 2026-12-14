@@ -120,6 +120,8 @@
 			'13000': 'N.J.C.L.',
 			'18000': 'ACL',
 			NLR: 'City Subway',
+			'MNE-ALL': 'Morristown MNEG',
+			'MOBO-ALL': 'Boonton Montclair Hoboken New York',
 			'16510/16530': 'Boonton Montclair',
 			'16550': 'Boonton Montclair'
 		};
@@ -394,15 +396,15 @@
 	</div>
 	<article>
 		<p>
-			This data explorer is built as a public service. NJ Transit supplied these figures through
-			open public records requests (OPRA). A fiscal year runs from July 1 through June 30 of the
-			year shown.
+			This data explorer is built as a public service. The figures come from NJ Transit's budget
+			responses and records released under the Open Public Records Act (OPRA). A fiscal year runs
+			from July 1 through June 30 of the year shown.
 		</p>
 		<h3>Totals and divisions</h3>
 		<p>
-			Each mode uses NJ Transit's overall figures when available. Bus and rail divisions sum lines
-			with full-year figures, so coverage can vary. FY 2019–22 bus totals use separate quarterly
-			estimates and can differ from the sum of the divisions.
+			Bus and rail divisions sum lines with annual figures. Bus totals for FY 2019–25 include
+			contract routes from NJ Transit's budget responses. The FY 2026 report covers fewer routes, so
+			part of the change from FY 2025 reflects different coverage.
 		</p>
 		<p>
 			Each light rail division covers a whole system. For example, Hudson-Bergen Light Rail includes
@@ -416,15 +418,22 @@
 		</p>
 		<h3>Reported ridership</h3>
 		<p>
-			Annual passenger trips come from the FY 2023–24 comparison and June fiscal year reports
-			through FY 2026. Rail records start in FY 2023. Some bus routes appear in only a few reports,
-			and some route descriptions are abbreviated.
+			NJ Transit's budget responses supply annual bus counts where available and rail and light rail
+			counts for FY 2019–22. The explorer excludes projections. Other annual counts come from the FY
+			2023–24 comparison and June reports through FY 2026.
+		</p>
+		<p>
+			For FY 2019–22, NJ Transit reported Morristown and Gladstone together (MNE-ALL) and both
+			Montclair-Boonton terminals together (MOBO-ALL). From FY 2023, the explorer adds the two lines
+			in each pair to continue those graphs. The detailed reports also list Port Jervis separately.
+			The two sources give different rail totals for the same years, so use care when comparing FY
+			2022 with FY 2023.
 		</p>
 		<h3>Estimates and gaps</h3>
 		<p>
-			For FY 2019–22, bus and light rail estimates use monthly or quarterly daily averages
-			multiplied by calendar counts of weekdays, Saturdays, and Sundays. Rounding, holidays, and
-			service changes can affect the estimates.
+			When an annual count is unavailable, estimates use a full year of monthly or quarterly daily
+			averages multiplied by calendar counts of weekdays, Saturdays, and Sundays. Rounding,
+			holidays, and service changes can affect the estimates.
 		</p>
 		<p>
 			Records begin in January 2018. The explorer lists lines with at least one full year of

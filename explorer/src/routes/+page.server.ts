@@ -44,8 +44,8 @@ export function load() {
 			partial_ridership AS partial, missing_months AS missing`;
 		const rows = db
 			.prepare(
-				`SELECT mode, code, name, division, NULL AS division_code, NULL AS contributors, ${fields}
-				FROM annual LEFT JOIN line_divisions USING (mode, code)
+				`SELECT mode, code, name, division, NULL AS division_code, contributors, ${fields}
+				FROM line_series LEFT JOIN line_divisions USING (mode, code)
 				UNION ALL
 				SELECT mode, NULL, NULL, division, division_code, lines_with_ridership, ${fields}
 				FROM ridership_summaries
@@ -69,6 +69,14 @@ export function load() {
 				lines.set(key, line);
 			}
 			line.years.push(record);
+		}
+		for (const { group_code, member_code } of db
+			.prepare('SELECT * FROM rail_group_members')
+			.all()) {
+			const key = 'rail-' + String(group_code);
+			const group = lines.get(key);
+			if (!group) throw new Error(`Missing rail group ${key}`);
+			(group.memberCodes ??= []).push(String(member_code));
 		}
 		// The SQL order already sorts individual lines. Show totals first, then divisions.
 		const summaries = [...lines.values()].filter((l) => l.kind !== 'line');

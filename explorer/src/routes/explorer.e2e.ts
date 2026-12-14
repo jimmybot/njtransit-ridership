@@ -239,22 +239,34 @@ test('ignores unknown and duplicate lines in shared URLs', async ({ page }) => {
 	await expect(page.locator('.chip-name')).toHaveText(['Northeast Corridor', 'Bus 002']);
 });
 
-test('hides routes with only partial years in searches and shared links', async ({ page }) => {
-	await page.goto('/?lines=bus-810,bus-811,bus-814,bus-815,bus-818');
+test('shows contract routes with full years and hides partial-only routes', async ({ page }) => {
+	await page.goto('/?lines=bus-007');
 	await expect(page).toHaveURL('/');
-	await expect(page.getByText('Select a line to start')).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'Select a line to start' })).toBeVisible();
 	const picker = page.locator('.lists');
-	await expect(picker.locator('.list-heading')).toHaveText(['Totals 4', 'Bus routes 227']);
+	await expect(picker.locator('.list-heading')).toHaveText(['Totals 4', 'Bus routes 266']);
 	const search = page.getByRole('searchbox');
-	await search.fill('brun');
-	await expect(picker.locator('.badge')).toHaveText(['068', '138']);
-	await search.fill('810');
+	await search.fill('007');
 	await expect(picker.getByText('No matching routes.')).toBeVisible();
 	await search.press('Enter');
 	await expect(page).toHaveURL('/');
 
-	await page.goto('/?lines=bus-007,bus-316,bus-810');
-	await expect(page.locator('.chip-name')).toHaveText(['Bus 316']);
+	await search.fill('New Brunswick');
+	await expect(picker.locator('.badge')).toHaveText(['810', '811', '814', '815', '818']);
+	await picker.getByRole('button', { name: '810 New Brunswick – Woodbridge Center' }).click();
+	await expect(page).toHaveURL('/?lines=bus-810');
+	await expect(page.getByRole('img')).toHaveAccessibleName(/FY 2025 127,901, FY 2026 unavailable/);
+	await expect(page.locator('[data-line="bus-810"] line')).toHaveCount(6);
+	await expect(page.locator('.summary')).toContainText('Passenger trips in FY 2025');
+
+	await page.goto('/?lines=bus-007,bus-810,bus-811,bus-814,bus-815,bus-818');
+	await expect(page.locator('.chip-name')).toHaveText([
+		'Bus 810',
+		'Bus 811',
+		'Bus 814',
+		'Bus 815',
+		'Bus 818'
+	]);
 });
 
 const lightRailDivisions = {
@@ -311,9 +323,12 @@ test('lists totals first and compares the three mode totals', async ({ page }) =
 	await expect(page.getByRole('img')).toHaveAccessibleName(
 		/FY 2026 All bus routes 130,225,270, All rail lines 63,113,728, All light rail 22,716,441/
 	);
-	await page.getByRole('button', { name: /FY 2019 / }).focus();
-	await expect(page.locator('.summary')).toContainText('2 of 3 series');
-	await expect(page.locator('.summary strong')).toHaveText('179,589,900');
+	await page
+		.getByRole('button', {
+			name: /FY 2019 All bus routes estimated 150,893,652, All rail lines 87,890,051, All light rail 24,085,644/
+		})
+		.focus();
+	await expect(page.locator('.summary strong')).toHaveText('262,869,347');
 	await page.getByRole('button', { name: 'Fare recovery', exact: true }).click();
 	await expect(page.getByRole('row', { name: /FY 2026/ }).getByRole('cell')).toHaveText([
 		'28.1%',
@@ -384,7 +399,7 @@ test('counts overlapping bus selections once and exports each series', async ({ 
 	await expect(trips).toHaveText('130,225,270');
 	await expect(page.locator('g[data-line]')).toHaveCount(4);
 	await page.getByRole('button', { name: /FY 2019 / }).focus();
-	await expect(trips).toHaveText('155,060,500');
+	await expect(trips).toHaveText('150,893,652');
 	const pending = page.waitForEvent('download');
 	await page.getByText('Download CSV').click();
 	const download = await pending;
@@ -401,7 +416,7 @@ test('adds individual lines and the rest of one division as separate history ste
 	const newark = page.getByRole('region', { name: 'Newark Division lines' });
 	const hoboken = page.getByRole('region', { name: 'Hoboken Division lines' });
 	const coast = newark.getByRole('button', { name: /^NJCL.*North Jersey Coast Line/ });
-	await expect(hoboken.getByRole('button', { name: /^MNE\b/ })).toHaveAttribute(
+	await expect(hoboken.getByRole('button', { name: /^MNE / })).toHaveAttribute(
 		'aria-pressed',
 		'true'
 	);
@@ -432,7 +447,7 @@ test('shows eligible division members independently of the picker', async ({ pag
 	await page.goto('/?lines=bus-NORTHERN');
 	await page.getByRole('button', { name: 'Rail', exact: true }).click();
 	const northern = page.getByRole('region', { name: 'Northern Division routes' });
-	await northern.getByRole('button', { name: 'Show all 79 routes' }).click();
+	await northern.getByRole('button', { name: 'Show all 96 routes' }).click();
 	await expect(northern.getByRole('button', { name: /^Bus 043\b/ })).toHaveCount(0);
 	const route = northern.getByRole('button', { name: /^Bus 083 Hackensack/ });
 	await route.click();
@@ -451,12 +466,12 @@ test('adds all routes in a bus division on a narrow phone', async ({ page }) => 
 	await page.goto('/?lines=bus-NORTHERN,bus-001');
 	const northern = page.getByRole('region', { name: 'Northern Division routes' });
 	const routes = northern.getByRole('button', { name: /^Bus \d{3}/ });
-	await expect(routes).toHaveCount(79);
+	await expect(routes).toHaveCount(96);
 	await expect(northern.getByRole('button', { name: /^Bus 006.*Ocean Avenue/ })).toBeVisible();
 	await northern.getByRole('button', { name: 'Select all' }).click();
-	await expect(northern.getByRole('button', { name: /^Bus \d{3}/, pressed: true })).toHaveCount(79);
+	await expect(northern.getByRole('button', { name: /^Bus \d{3}/, pressed: true })).toHaveCount(96);
 	const chart = page.getByRole('group', { name: 'Selected lines' });
-	await expect(chart.getByRole('button')).toHaveCount(81);
+	await expect(chart.getByRole('button')).toHaveCount(98);
 	await expect(page.locator('.summary strong')).toHaveText('68,747,037');
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 	await page.goBack();
@@ -498,7 +513,9 @@ test('shows and shares every commuter rail line by abbreviation', async ({ page 
 		PVL: 'Pascack Valley',
 		MNBN: 'Main / Bergen County',
 		PJL: 'Port Jervis',
-		ACRL: 'Atlantic City'
+		ACRL: 'Atlantic City',
+		'MNE-ALL': 'Morris & Essex with Gladstone',
+		'MOBO-ALL': 'Montclair-Boonton (both terminals)'
 	};
 	await page.goto('/');
 	await page.getByRole('button', { name: 'Rail', exact: true }).click();
@@ -513,10 +530,81 @@ test('shows and shares every commuter rail line by abbreviation', async ({ page 
 	await expect(page).toHaveURL((url) => url.searchParams.get('lines') === ids.join(','));
 	await page.reload();
 	await expect(page.locator('.chip-name')).toHaveText(Object.values(lines));
+	for (const code of ['NEC', 'NJCL', 'RVL', 'PVL', 'MNBN', 'ACRL', 'MNE-ALL', 'MOBO-ALL']) {
+		await expect(page.locator(`[data-line="rail-${code}"] line`)).toHaveCount(7);
+	}
 	await page.goBack();
 	await expect(page.locator('.chip-name')).toHaveText(Object.values(lines).slice(0, -1));
 	await page.goForward();
 	await expect(page.locator('.chip-name')).toHaveText(Object.values(lines));
+});
+
+test('shows combined and individual lines without changing the Hoboken total', async ({ page }) => {
+	await page.goto(
+		'/?lines=rail-HOBOKEN,rail-MNE-ALL,rail-MOBO-ALL,rail-MNE,rail-MNEG,rail-MOBO-HOB,rail-MOBO-NYP,rail-PJL'
+	);
+	const hoboken = page.getByRole('region', { name: 'Hoboken Division lines' });
+	await expect(
+		hoboken.getByRole('button', { name: /^(MNE|MOBO)-ALL /, pressed: true })
+	).toHaveCount(2);
+	await expect(page.getByRole('row', { name: /^FY 2022/ }).getByRole('cell')).toHaveText([
+		'12,980,072',
+		'7,148,862',
+		'1,956,346',
+		'—',
+		'—',
+		'—',
+		'—',
+		'—'
+	]);
+	await expect(page.getByRole('row', { name: /^FY 2023/ }).getByRole('cell')).toHaveText([
+		'20,440,299',
+		'10,224,605',
+		'3,576,597',
+		'8,898,958',
+		'1,325,647',
+		'1,229,255',
+		'2,347,342',
+		'545,809'
+	]);
+	await expect(page.locator('.summary strong')).toHaveText('24,485,715');
+	await page.getByRole('button', { name: /^FY 2022 Hoboken Division/ }).focus();
+	await expect(page.locator('.summary strong')).toHaveText('12,980,072');
+});
+
+test('counts each rail group once and exports reported counts followed by sums', async ({
+	page
+}) => {
+	// Select one component before its group and the other after its group.
+	await page.goto('/?lines=rail-MNE,rail-MNE-ALL,rail-MOBO-ALL,rail-MOBO-HOB');
+	const trips = page.locator('.summary strong');
+	await expect(trips).toHaveText('16,287,344');
+	await page.getByRole('button', { name: /^MNEG / }).click();
+	await page.getByRole('button', { name: /^MOBO-NYP / }).click();
+	await expect(page.locator('g[data-line]')).toHaveCount(6);
+	await expect(trips).toHaveText('16,287,344');
+	await page.getByRole('button', { name: /^FY 2022 / }).focus();
+	await expect(trips).toHaveText('9,105,208');
+	await page.getByRole('button', { name: /^FY 2023 / }).focus();
+	await expect(trips).toHaveText('13,801,202');
+
+	const pending = page.waitForEvent('download');
+	await page.getByText('Download CSV').click();
+	const download = await pending;
+	const csv = (await readFile(await download.path(), 'utf8')).split('\r\n');
+	const groups = {
+		'MNE-ALL': [17488200, 12674554, 3543386, 7148862, 10224605, 11314443, 11591230, 11929425],
+		'MOBO-ALL': [5605514, 4617536, 798592, 1956346, 3576597, 4114587, 4246806, 4357919]
+	};
+	for (const [code, counts] of Object.entries(groups)) {
+		const rows = csv.filter((row) => row.startsWith(`"rail","${code}",`));
+		expect(rows).toHaveLength(9);
+		for (const [index, count] of counts.entries()) {
+			const year = 2019 + index;
+			const status = year < 2023 ? 'reported' : 'sum';
+			expect(rows[index + 1]).toContain(`"${year}","${count}",,"${status}","12",,,"line"`);
+		}
+	}
 });
 
 test('searches and shares light rail divisions by abbreviation', async ({ page }) => {
@@ -550,6 +638,12 @@ test('counts light rail divisions once and retains their reported fare recovery'
 	await expect(partial).toContainText('7,761,990 est. trips');
 	await page.getByRole('button', { name: 'All light rail', exact: true }).click();
 	await expect(trips).toHaveText('22,716,441');
+	await expect(
+		page
+			.getByRole('row', { name: /FY 2019/ })
+			.getByRole('cell')
+			.first()
+	).toHaveText('15,921,335');
 	const latest = page.getByRole('row', { name: /FY 2026/ }).getByRole('cell');
 	await expect(latest).toHaveText(['15,992,819', '5,052,624', '1,670,998', '22,716,441']);
 	await page.getByRole('button', { name: 'Fare recovery', exact: true }).click();
@@ -561,6 +655,7 @@ test('counts light rail divisions once and retains their reported fare recovery'
 	expect(rows[0]).toMatch(/"level"$/);
 	expect(rows.filter((row) => row.endsWith('"division"'))).toHaveLength(27);
 	expect(rows.filter((row) => row.endsWith('"mode"'))).toHaveLength(9);
+	expect(rows[2]).toMatch(/^"light_rail","HBLR",.*"2019","15921335",,"reported","12"/);
 	expect(rows[9]).toMatch(/^"light_rail","HBLR",.*"2026","15992819","0.105".*"division"$/);
 });
 
@@ -691,27 +786,41 @@ test('starts both vertical scales at zero for one or more lines', async ({ page 
 	await checkScales();
 });
 
-test('uses a solid line for every full year and preserves gaps', async ({ page }) => {
+test('uses solid lines for full years and keeps partial years in the table', async ({ page }) => {
 	await page.goto('/?lines=bus-001');
-	await expect(page.getByRole('img')).toHaveAccessibleName(/FY 2019 estimated 4,339,051/);
+	await expect(page.getByRole('img')).toHaveAccessibleName(/FY 2019 4,283,907/);
 	await expect(page.getByRole('heading', { name: 'Newark', exact: true })).toHaveCount(0);
 	const newark = page.locator('[data-line="bus-001"]');
 	await expect(newark.locator('line')).toHaveCount(7);
 	await expect(newark.locator('line[stroke-dasharray]')).toHaveCount(0);
 	await expect(newark.locator('circle[r="5"][fill="#1162ce"]')).toHaveCount(8);
-	await page.getByRole('button', { name: /FY 2021 estimated/ }).hover();
-	await expect(page.getByText('2,846,845 trips')).toBeVisible();
+	await page.getByRole('button', { name: /FY 2021 2,762,300/ }).hover();
+	await expect(page.getByText('2,762,300 trips')).toBeVisible();
 	await page.getByRole('button', { name: 'Clear all' }).click();
-	await page.getByRole('searchbox').fill('153');
-	await page.getByRole('button', { name: /153 Fairview/ }).click();
+	await page.getByRole('searchbox').fill('463');
+	await page.getByRole('searchbox').press('Enter');
 	await expect(page.getByRole('img')).toHaveAccessibleName(
-		/FY 2020 unavailable, FY 2021 unavailable/
+		/FY 2019 estimated 48,387, FY 2020 estimated 37,930, FY 2021 0/
 	);
 	await page
-		.getByRole('row', { name: /FY 2020/ })
+		.getByRole('row', { name: /FY 2018/ })
 		.locator('summary')
 		.click();
-	await expect(page.getByText('19,099 est. trips', { exact: false })).toBeVisible();
+	await expect(page.getByText('23,985 est. trips', { exact: false })).toBeVisible();
+});
+
+test('shows the reported FY 2020 ridership for bus 082 in the chart, table, and CSV', async ({
+	page
+}) => {
+	await page.goto('/?lines=bus-082');
+	await expect(page.getByRole('img')).toHaveAccessibleName(/FY 2020 43,918/);
+	const row = page.getByRole('row', { name: /FY 2020/ });
+	await expect(row.getByRole('cell').first()).toHaveText('43,918');
+	const pending = page.waitForEvent('download');
+	await page.getByText('Download CSV').click();
+	const download = await pending;
+	const csv = await readFile(await download.path(), 'utf8');
+	expect(csv).toMatch(/^"bus","082",.*"2020","43918",,"reported","12",,,"line"$/m);
 });
 
 test('searches and downloads a route, preserving recovery ratios above 100%', async ({ page }) => {
@@ -751,23 +860,22 @@ test('shows the selected lines and compares their combined trips with the previo
 	await expectReading(2026, '4,043,155', '−9.2%');
 	await page.getByRole('button', { name: /002 Jersey City/ }).click();
 	await expect(second).toContainText('509,822');
-	await expect(changes).toHaveText(['−9.2%', '+0.9%']);
-	await expectReading(2026, '4,552,977', '−8.2%');
+	await expect(changes).toHaveText(['−9.2%', '−12.4%']);
+	await expectReading(2026, '4,552,977', '−9.6%');
 
 	const previous = page.getByRole('button', { name: /FY 2025 Bus 001/ });
 	await previous.focus();
-	await expectReading(2025, '4,957,931', '+12.9%');
+	await expectReading(2025, '5,034,660', '−12.4%');
 	await expect(first).toContainText('4,452,460');
-	await expect(second).toContainText('505,471');
-	// Bus 002 reported zero trips in FY 2024.
-	await expect(changes).toHaveText(['+1.4%', '—']);
+	await expect(second).toContainText('582,200');
+	await expect(changes).toHaveText(['+1.4%', '−57.1%']);
 	await previous.press('Escape');
-	await expect(changes).toHaveText(['−9.2%', '+0.9%']);
-	await expectReading(2026, '4,552,977', '−8.2%');
+	await expect(changes).toHaveText(['−9.2%', '−12.4%']);
+	await expectReading(2026, '4,552,977', '−9.6%');
 
 	await first.click();
 	await expect(changes).toHaveCount(0);
-	await expectReading(2026, '509,822', '+0.9%');
+	await expectReading(2026, '509,822', '−12.4%');
 	await second.click();
 	await expect(page).toHaveURL('/');
 	await expect(lines).toHaveCount(0);
@@ -781,28 +889,28 @@ test('distinguishes a missing line from zero trips when changing years on a phon
 	await page.goto('/');
 	await page.getByRole('button', { name: 'Select lines', exact: true }).click();
 	await page.getByRole('button', { name: '001 Newark', exact: true }).click();
-	await page.getByRole('button', { name: /002 Jersey City/ }).click();
+	await page.getByRole('button', { name: /012 Broadway/ }).click();
 	await page.getByRole('button', { name: 'Done' }).click();
 	const summary = page.locator('.summary');
-	const second = page.getByRole('button', { name: 'Remove Bus 002' });
-	await page.getByRole('button', { name: /FY 2024 Bus 001/ }).focus();
-	await expect(summary.locator('strong')).toHaveText('4,390,060');
+	const second = page.getByRole('button', { name: 'Remove Bus 012' });
+	await page.getByRole('button', { name: /FY 2025 Bus 001/ }).focus();
+	await expect(summary.locator('strong')).toHaveText('4,452,460');
 	await expect(second.locator('b')).toHaveText('0');
-	await expect(page.locator('.chip .delta')).toHaveText(['+8.1%', '—']);
+	await expect(page.locator('.chip .delta')).toHaveText(['+1.4%', '—']);
 	await expect(summary.locator('.delta')).toHaveText('—');
 
-	await page.getByRole('button', { name: /FY 2023 Bus 001/ }).focus();
+	await page.getByRole('button', { name: /FY 2024 Bus 001/ }).focus();
 	await expect(summary).toContainText('1 of 2 lines');
-	await expect(summary.locator('strong')).toHaveText('4,062,732');
+	await expect(summary.locator('strong')).toHaveText('4,390,060');
 	await expect(second.locator('b')).toHaveText('—');
-	await expect(page.locator('.chip .delta')).toHaveText(['+10.7%', '—']);
-	await expect(summary.locator('.delta')).toHaveText('—');
+	await expect(page.locator('.chip .delta')).toHaveText(['+8.1%', '—']);
+	await expect(summary.locator('.delta')).toHaveText('+8.1%');
 	await second.click();
 	await expect(second).toHaveCount(0);
 	await expect(summary.locator('strong')).toHaveText('4,043,155');
 });
 
-test('compares routes, preserves missing years, and clears the whole selection', async ({
+test('compares routes across newly reported years and clears the whole selection', async ({
 	page
 }) => {
 	await page.goto('/?lines=bus-001');
@@ -815,13 +923,13 @@ test('compares routes, preserves missing years, and clears the whole selection',
 	await expect(chart).toHaveAccessibleName(
 		/FY 2026 Bus 001 4,043,155, Bus 010 1,782,398, Bus 153 19,675/
 	);
-	await expect(chart.locator('[data-line="bus-153"] line')).toHaveCount(4);
+	await expect(chart.locator('[data-line="bus-153"] line')).toHaveCount(7);
 	const first = page.getByRole('button', { name: 'Remove Bus 001' });
 	const second = page.getByRole('button', { name: 'Remove Bus 010' });
 	const color = await chart.locator('[data-line="bus-010"] line').first().getAttribute('stroke');
 	await page.getByRole('button', { name: /FY 2020 Bus 001/ }).hover();
-	await expect(first).toContainText('3,598,760');
-	await expect(page.getByRole('button', { name: 'Remove Bus 153' })).toContainText('—');
+	await expect(first).toContainText('3,601,712');
+	await expect(page.getByRole('button', { name: 'Remove Bus 153' })).toContainText('19,533');
 	await first.click();
 	await expect(chart.locator('[data-line="bus-010"] line').first()).toHaveAttribute(
 		'stroke',
@@ -857,7 +965,7 @@ test('compares all modes on either chart and exports every selected line', async
 		await expect(series.nth(i).locator('line').first()).toHaveAttribute('stroke', color);
 	}
 	await page.getByRole('button', { name: 'Bar chart' }).click();
-	await expect(chart.locator('g[data-line] rect')).toHaveCount(20);
+	await expect(chart.locator('g[data-line] rect')).toHaveCount(24);
 	await expect(page.locator('.summary strong')).toHaveText('43,130,200');
 	await expect(page.locator('.summary .delta')).toHaveText('+1.7%');
 	await expect(page.locator('.chip .delta')).toHaveText(['−9.2%', '+4.2%', '+1.2%']);

@@ -19,6 +19,33 @@ CREATE TABLE annual (
     PRIMARY KEY (mode, code, fiscal_year)
 ) WITHOUT ROWID;
 
+-- Keep the same group definitions for the chart and its overlap checks.
+CREATE VIEW rail_group_members (group_code, member_code) AS VALUES
+    ('MNE-ALL', '16500'), ('MNE-ALL', '16520'),
+    ('MOBO-ALL', '16510/16530'), ('MOBO-ALL', '16550');
+
+-- Use this view for comparisons. Sum annual instead for additive totals,
+-- since a combined series and its component lines can appear together here.
+CREATE VIEW line_series AS
+WITH sums AS (
+    SELECT g.mode, g.code, g.name, g.fiscal_year, sum(a.ridership) AS ridership,
+           g.fare_recovery_ratio, 'sum' AS ridership_status, 12 AS months_covered,
+           NULL AS partial_ridership, NULL AS missing_months,
+           'Sum of ' || group_concat(m.member_code, ' + ') AS ridership_source,
+           g.recovery_source, count(*) AS contributors
+    FROM rail_group_members m
+    JOIN annual g ON g.mode='rail' AND g.code=m.group_code
+    LEFT JOIN annual a ON a.mode=g.mode AND a.code=m.member_code AND a.fiscal_year=g.fiscal_year
+    WHERE g.ridership_status='missing'
+    GROUP BY g.mode, g.code, g.fiscal_year
+    HAVING count(a.ridership) = count(*)
+)
+SELECT a.*, NULL AS contributors FROM annual a
+LEFT JOIN sums s USING (mode, code, fiscal_year)
+WHERE s.code IS NULL
+UNION ALL
+SELECT * FROM sums;
+
 -- Separate table so that summing annual never double counts a system total.
 CREATE TABLE mode_totals (
     mode TEXT NOT NULL,
@@ -126,7 +153,7 @@ CREATE TABLE periods (
 CREATE VIEW lines AS
 SELECT mode, code, name, min(fiscal_year) FILTER (WHERE ridership IS NOT NULL) AS first_full_year,
        max(fiscal_year) FILTER (WHERE ridership IS NOT NULL) AS last_full_year
-FROM annual GROUP BY mode, code, name;
+FROM line_series GROUP BY mode, code, name;
 
 CREATE VIEW missing_dates AS
 SELECT mode, code, name, fiscal_year, missing_months, months_covered,

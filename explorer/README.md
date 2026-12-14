@@ -30,7 +30,9 @@ Select the first option in each mode to compare all three totals, or open `?line
 | Rail       | `rail-ALL`       | `rail-HOBOKEN`, `rail-NEWARK`, `rail-ATLANTIC-CITY`  |
 | Light rail | `light_rail-ALL` | `light_rail-HBLR`, `light_rail-NLR`, `light_rail-RL` |
 
-Bus and commuter rail divisions add the available full-year trips for their [fixed lists of lines](../data/derived/divisions.md). Greenville stays in Northern. Atlantic City appears separately from Newark for ridership reporting. The divisions add up to the mode totals from FY2023 onward. FY2019–22 bus totals use an independent quarterly series and can differ from the sum of the divisions.
+Bus and commuter rail divisions add available annual trips for their [fixed lists of lines](../data/derived/divisions.md). Greenville stays in Northern. Atlantic City appears separately from Newark for ridership reporting. Divisions add up to the total for each mode from FY2019 onward.
+
+**Compare FY2025 and FY2026 with care.** The bus total covers 264 routes in FY2025 and 226 in FY2026. The June FY2026 report omits several contract services. A gap does not mean service stopped.
 
 Light rail has three [division totals](../data/derived/divisions.md#light-rail-divisions). Use `HBLR` for Hudson-Bergen, `NLR` for Newark, and `RL` for Southern Light Rail (River LINE) in searches and shared links. Each total covers a whole system. The reports give no separate count for services such as 8th Street–Hoboken.
 
@@ -38,21 +40,27 @@ The headline counts overlapping selections once. For example, `?lines=bus-NORTHE
 
 ## Commuter rail links
 
-Use these abbreviations in the rail search box or after `rail-` in a link. They draw on NJ Transit’s [rail schedules](https://www.transit.land/data/feeds/f-dr5-nj~transit~rail), [service alerts](https://www.njtransit.com/travel-alerts-to?line=BNTN&tab=Rail), and [service notices](https://www.njtransit.com/press-releases/nj-transit-service-plan-afternoon-commute). The explorer adds `-HOB` and `-NYP` to `MOBO` because the annual reports separate the two destinations. Search for `MOBO` to find both.
+Use these abbreviations in the rail search box or after `rail-` in a link. They draw on NJ Transit’s [rail schedules](https://www.transit.land/data/feeds/f-dr5-nj~transit~rail), [service alerts](https://www.njtransit.com/travel-alerts-to?line=BNTN&tab=Rail), and [service notices](https://www.njtransit.com/press-releases/nj-transit-service-plan-afternoon-commute).
 
-| Abbreviation | Commuter rail line            |
-| ------------ | ----------------------------- |
-| `ACRL`       | Atlantic City                 |
-| `MNEG`       | Gladstone Branch              |
-| `MNBN`       | Main / Bergen County          |
-| `MOBO-HOB`   | Montclair-Boonton to Hoboken  |
-| `MOBO-NYP`   | Montclair-Boonton to New York |
-| `MNE`        | Morristown / Morris & Essex   |
-| `NJCL`       | North Jersey Coast Line       |
-| `NEC`        | Northeast Corridor            |
-| `PVL`        | Pascack Valley                |
-| `PJL`        | Port Jervis                   |
-| `RVL`        | Raritan Valley                |
+Select `MNE-ALL` for Morristown and Gladstone together or `MOBO-ALL` for both Montclair-Boonton terminals. Both graphs cover FY2019–26. NJ Transit reported the combined counts in FY2019–22. From FY2023, the explorer [adds the two individual line counts](../data/derived/README.md#combined-rail-series) in each pair. A change in sources affects comparisons between FY2022 and FY2023. Port Jervis and the four individual services first appear separately in FY2023.
+
+For example, `?lines=rail-MOBO-ALL,rail-MOBO-HOB,rail-MOBO-NYP` shows the combined series alongside both terminals. The headline counts each trip once. The CSV labels combined ridership as `reported` through FY2022 and `sum` from FY2023 onward.
+
+| Abbreviation | Commuter rail line                 |
+| ------------ | ---------------------------------- |
+| `ACRL`       | Atlantic City                      |
+| `MNEG`       | Gladstone Branch                   |
+| `MNE-ALL`    | Morris & Essex with Gladstone      |
+| `MOBO-ALL`   | Montclair-Boonton (both terminals) |
+| `MNBN`       | Main / Bergen County               |
+| `MOBO-HOB`   | Montclair-Boonton to Hoboken       |
+| `MOBO-NYP`   | Montclair-Boonton to New York      |
+| `MNE`        | Morristown / Morris & Essex        |
+| `NJCL`       | North Jersey Coast Line            |
+| `NEC`        | Northeast Corridor                 |
+| `PVL`        | Pascack Valley                     |
+| `PJL`        | Port Jervis                        |
+| `RVL`        | Raritan Valley                     |
 
 ## Line names
 
@@ -66,9 +74,9 @@ Names describe the route across the dataset. Service patterns and endpoints can 
 
 Ridership shows the sum of full-year trips for the selected lines. The percentage change compares that sum with the previous fiscal year. When comparing lines, each label also shows the change in that line’s trips from the previous fiscal year. A dash means the comparison lacks a full-year figure or the previous value was zero. If some lines lack data, the summary shows how many contributed and omits the combined change when the two years cover different lines. Fare recovery ratios stay separate for each line.
 
-The chart uses the same solid line for all full fiscal years. For FY2019–22, the bus and light rail figures are estimates. Each weekday, Saturday, and Sunday average is multiplied by the number of those days in its month or quarter. The resulting counts are summed from July through June. For example, FY2019 covers July 2018 through June 2019. Rounding and holiday service can affect the estimates.
+The chart uses the same solid line for all fiscal years. [NJ Transit’s budget responses](../data/derived/README.md#annual-counts-from-budget-responses) supply bus ridership for FY2019–25, including contracted routes, and rail and light rail ridership for FY2019–22. The detailed comparison and June reports supply rail and light rail ridership from FY2023 onward. The explorer skips projections. For example, Route 082 in FY2020 shows the published 43,918 trips even though the monthly averages omit April.
 
-Annual reports supply passenger trips from FY2023 and fare recovery ratios from FY2024. Gaps indicate missing full-year values. The table and CSV retain the estimate status.
+Only Route 463 in FY2019 and FY2020 uses annual estimates. The calculation multiplies weekday, Saturday, and Sunday averages by calendar counts and sums the results across 12 months. The table and CSV identify estimates. The original reports provide fare recovery from FY2024.
 
 ## Timetable artwork
 
@@ -80,7 +88,7 @@ On mobile, the welcome screen picks a random illustration when the page loads an
 
 ## Data source
 
-The explorer reads individual lines, their division assignments, and the `ridership_summaries` view from [the SQLite database](../data/derived/njtransit.sqlite) in the SvelteKit server load function. The root page is prerendered during the build. The browser filters data locally. Download CSV includes both metrics for all selections and a `level` column with `mode`, `division`, or `line`. The [totals CSV](../data/derived/ridership_summaries.csv) contains all 12 series. Rebuild after refreshing SQLite to update a production preview.
+The explorer reads `line_series`, `rail_group_members`, `line_divisions`, and `ridership_summaries` from [the SQLite database](../data/derived/njtransit.sqlite) in the SvelteKit server load function. The root page is prerendered during the build. The browser filters data locally. Download CSV includes both metrics for all selections and a `level` column with `mode`, `division`, or `line`. The [totals CSV](../data/derived/ridership_summaries.csv) contains all 12 series. Rebuild after refreshing SQLite to update a production preview.
 
 ## Run locally
 

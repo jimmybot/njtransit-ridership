@@ -4,7 +4,7 @@ The December 2026 classification applies to every fiscal year. **Greenville and 
 
 [CSV lookup](divisions.csv) · [FY2026 ridership shares](#fy2026-ridership-shares) · [Bus divisions](#bus-divisions) · [Rail divisions](#rail-divisions) · [Light rail divisions](#light-rail-divisions) · [Historical codes](#historical-codes)
 
-Join `divisions.csv` to the `annual` table in [njtransit.sqlite](njtransit.sqlite) on **`(mode, code)`**. Read both columns as text to preserve leading zeros and slashes. Each key appears once, with no date field. The lookup covers all 329 bus codes and 11 commuter rail codes. For light rail, use the system figures directly in `division_totals`.
+Join `divisions.csv` to the `annual` table in [njtransit.sqlite](njtransit.sqlite) on **`(mode, code)`**. Read both columns as text to preserve leading zeros and slashes. Each key appears once, with no date field. The lookup covers all 333 bus codes, 11 detailed commuter rail codes, and two combined rail groups. For light rail, use the system figures directly in `division_totals`.
 
 ## FY2026 ridership shares
 
@@ -29,11 +29,11 @@ Each share is the division’s passenger trips divided by all trips on the same 
 
 | Division | Routes with full-year data | Historical records only | All codes |
 | --- | ---: | ---: | ---: |
-| [Northern](#northern) | 79 | 25 | 104 |
-| [Central](#central) | 82 | 32 | 114 |
-| [Southern](#southern) | 66 | 41 | 107 |
+| [Northern](#northern) | 96 | 8 | 104 |
+| [Central](#central) | 99 | 18 | 117 |
+| [Southern](#southern) | 71 | 37 | 108 |
 | [Unidentified](#unidentified-codes) | 0 | 4 | 4 |
-| **Total** | **227** | **102** | **329** |
+| **Total** | **266** | **67** | **333** |
 
 The [December 2026 garage report, p. 15](https://content.njtransit.com/sites/default/files/board/edreport/edreport-December-20261.pdf#page=15) sets the division for each listed garage. The [public garage roster](https://en.wikipedia.org/wiki/NJ_Transit_Bus_Operations#Divisions_and_facilities) supplies route numbers. Where the two disagree on Greenville, this lookup uses NJ Transit’s classification. The tables list a representative garage or service area for each route. The CSV uses [the explorer’s route names](../../explorer/src/lib/bus-names.json) where available. The [All Schedules update](README.md#bus-route-names) changed 19 bus names without affecting division assignments or ridership shares.
 
@@ -75,6 +75,8 @@ Routes **010, 119, and 126** stay together in Northern because Greenville and Me
 | Morris | 871, 872, 873, 874, 875, 878, 880 | garage |
 | Great Adventure from New York and Newark | 308 | shared |
 | Middlesex County contract | 801, 802, 803, 804, 805, 810, 811, 813, 814, 815, 817, 818, 819, 822 | area |
+| Warren County minibuses | 890, 891 | area |
+| Morris County minibus | 879 | historical |
 | Newark and Essex County services | 042, 093, 095 | historical |
 | Newark City Subway corridor | 007, 347 | historical |
 | Browntown and Great Adventure services | 134, 307, 309, 311 | historical |
@@ -94,7 +96,7 @@ Routes **002, 008, 009, and 014** follow Kearny Point even though they serve Hud
 | Egg Harbor and other divisions | 319 | shared |
 | Hamilton | 346, 600, 601, 603, 605, 606, 607, 608, 609, 610, 611, 612, 613, 619, 624 | garage |
 | Neptune (Monmouth County locals) | 830, 831, 832, 834, 836, 837, 838 | garage |
-| Salem County contract | 468 | area |
+| Salem County contract | 423, 468 | area |
 | Philadelphia, Camden, and Atlantic City services | 318, 340, 343, 460, 503 | historical |
 | Mercer County services | 602, 604, 655 | historical |
 | Former Monmouth County locals | 833, 835 | historical |
@@ -114,12 +116,16 @@ The [Commuter Rail Fleet Strategy, p. 51](https://content.njtransit.com/sites/de
 | Hoboken | Hoboken | `17500` | Pascack Valley Line |
 | Hoboken | Hoboken | `17510/20` | Main Line and Bergen County Line |
 | Hoboken | Hoboken | `17800` | Port Jervis Line |
+| Hoboken | Hoboken | `MNE-ALL` | Morris & Essex with Gladstone |
+| Hoboken | Hoboken | `MOBO-ALL` | Montclair-Boonton, both destinations |
 | Newark | Newark | `11000` | Northeast Corridor |
 | Newark | Newark | `13000` | North Jersey Coast Line |
 | Newark | Newark | `15000` | Raritan Valley Line |
 | Atlantic City | Newark | `18000` | Atlantic City Line |
 
-Montclair-Boonton has two destination records. Both belong to Hoboken. Each slash-separated code is one database key. The Princeton Branch appears with the Northeast Corridor in the [FY2023–24 comparison](../raw/rail-lightrail-bus-ridership-fare-recovery-ratio-FY23-FY24.pdf). Its substitute bus, 346, belongs to Southern.
+In FY2019–22, the [budget responses](README.md#rail-and-light-rail) give a single Morris & Essex count for Morristown and Gladstone and one Montclair-Boonton count for both terminals. Neither group is split across lines. Port Jervis has no separate figure in those years. From FY2023, the detailed reports give all five individual counts. The [combined graphs](README.md#combined-rail-series) continue through FY2026 by summing each pair. The Hoboken total uses only one breakdown per year.
+
+Each slash-separated code is one database key. The Princeton Branch appears with the Northeast Corridor in the [FY2023–24 comparison](../raw/rail-lightrail-bus-ridership-fare-recovery-ratio-FY23-FY24.pdf). Its substitute bus, 346, belongs to Southern.
 
 ## Light rail divisions
 
@@ -135,11 +141,13 @@ Use `division_code` in the [summary CSV](ridership_summaries.csv) or the `divisi
 
 ## Historical codes
 
-All 102 bus codes found only in historical records are included. A division applies to the code throughout the dataset. It does not establish that the service operated in a particular year.
+All 67 bus codes without a full year of ridership remain in the lookup. A division applies to the code throughout the dataset. It does not establish that the service operated in a particular year.
 
-**Contract routes** (`area`, 32 codes) follow their service area in [NJ Transit’s contract list](https://www.njtransit.com/private-carriers). This lookup groups Bergen and Passaic with Northern, Middlesex with Central, and Salem with Southern.
+**Contract routes** (`area`, 35 codes) follow their service area in [NJ Transit’s contract list](https://www.njtransit.com/private-carriers). This lookup groups Bergen and Passaic with Northern, Middlesex and Warren with Central, and Salem with Southern. The [Salem County transportation plan, p. 9](https://www.sjtpo.org/wp-content/uploads/2022/11/2007-salem-county-human-services-transportation-plan.pdf#page=9) places 423 and 468 under the same contract.
 
-**Former routes and substitute buses** (`historical`, 31 codes) follow a former garage or service corridor. The [1999 garage checklist](https://www.nycsubway.org/articles/talks/bustalk-199904.html) and [2000 route list](https://www.nycsubway.org/articles/talks/bustalk-200009.html) identify older services. The labels for 307, 602, and 604 refer to former [Great Adventure](https://www.njtransit.com/press-releases/nj-transit-resumes-bus-routes-serving-six-flags-great-adventure) and [Hamilton](https://www.njtransit.com/press-releases/nj-transit-pilots-real-time-service-information-bus-customers) services.
+[NJ Transit’s minibus contracts, pp. 48–49](https://content.njtransit.com/sites/default/files/board/meeting_minutes/2015_12_14_OpenSess.pdf#page=48) list Warren routes 890 and 891 alongside Morris and Union services. We group them with 878 and 986 in Central for analysis. The contract identifies 879 as Convent Station–FDU, which places it with Morris. The [budget table, p. 34](../raw/NJT_response_2025.pdf#page=34) calls it Liberty State Park and reports zero trips. The database retains that original label and the explorer uses the contract name.
+
+**Former routes and substitute buses** (`historical`, 32 codes) follow a former garage or service corridor. The [1999 garage checklist](https://www.nycsubway.org/articles/talks/bustalk-199904.html) and [2000 route list](https://www.nycsubway.org/articles/talks/bustalk-200009.html) identify older services. The labels for 307, 602, and 604 refer to former [Great Adventure](https://www.njtransit.com/press-releases/nj-transit-resumes-bus-routes-serving-six-flags-great-adventure) and [Hamilton](https://www.njtransit.com/press-releases/nj-transit-pilots-real-time-service-information-bus-customers) services.
 
 - [Passaic minibuses](https://content.njtransit.com/sites/default/files/board/meeting_minutes/Apr%2014%202008.pdf#page=58) 970 and 971 follow the Northern service area. Former [Monmouth County routes](https://www.visitmonmouth.com/page.aspx?Id=2906) 833 and 835 follow the other Monmouth locals.
 - Codes 007 and 343 also appear as [internal light rail numbers](https://services6.arcgis.com/M0t0HPE53pFK525U/arcgis/rest/services/Bus_Lines_of_NJ_Transit/FeatureServer/1). The lookup retains their bus records under the original mode.
