@@ -19,6 +19,7 @@
 		type Metric
 	} from '#lib/transit.js';
 	import AnnualData from '#lib/AnnualData.svelte';
+	import type { ChartType } from '#lib/chart.js';
 	import DivisionIcon from '#lib/DivisionIcon.svelte';
 	import DivisionLines from '#lib/DivisionLines.svelte';
 	import Icon from '#lib/Icon.svelte';
@@ -35,7 +36,7 @@
 	};
 	let mode = $state<Mode>('bus');
 	let metric = $state<Metric>('trips');
-	let bars = $state(false);
+	let chart = $state<ChartType>('line');
 	let query = $state('');
 	let expanded = $state(false);
 	let notes: HTMLDialogElement;
@@ -322,7 +323,7 @@
 					{/each}
 				</div>
 			</div>
-			<Trend lines={selected} bind:metric bind:bars onremove={toggle} />
+			<Trend lines={selected} bind:metric bind:chart onremove={toggle} />
 			<AnnualData lines={selected} {metric} />
 		{:else}
 			<section class="panel no-lines" aria-live="polite">
@@ -374,7 +375,18 @@
 			The same groups apply in every year. For example, Greenville Bus Garage buses were originally
 			a part of the Central Division but were moved to the Northern Division; regardless of year,
 			Greenville buses will be included in the Northern Division. When selections overlap, the
-			headline counts trips once. The chart and table still show each selection.
+			headline and the stacked chart count trips once. The table keeps every selection.
+		</p>
+		<h3>Chart views</h3>
+		<p>
+			The line chart shows annual values for each selection. In the stacked chart, each band shows
+			one selection’s trips, and the top edge shows the total. Fare recovery ratios cannot be added
+			together.
+		</p>
+		<p>
+			The indexed chart sets each series to 100 in its first year with a positive value. An index of
+			120 means a 20% increase since that year. If the base years differ, each label shows its own
+			year.
 		</p>
 		<h3>Reported ridership</h3>
 		<p>
@@ -400,8 +412,8 @@
 			ratios for individual bus and rail lines and for each light rail division in FY 2024–26. Bus
 			and rail division ratios are unavailable as they cannot be derived from individual line ratios
 			without knowing each line's total fare revenue or operating cost. Future OPRA requests may be
-			able to fill in this gap. Some reported values exceed 100%. Changes are shown in percentage
-			points (pp).
+			able to fill in this gap. Some reported values exceed 100%. The line chart shows changes in
+			percentage points (pp). The indexed chart shows percentage change since the base year.
 		</p>
 		<h3>Downloads</h3>
 		<p>

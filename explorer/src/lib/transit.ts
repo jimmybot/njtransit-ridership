@@ -140,10 +140,10 @@ export const format = (n: number, metric: Metric) => (metric === 'trips' ? numbe
 export function change(
 	current: number | null,
 	previous: number | null | undefined,
-	metric: Metric
+	metric: Metric | 'index'
 ) {
-	if (current === null || previous == null || (metric === 'trips' && !previous)) return null;
-	const delta = metric === 'trips' ? (current - previous) / previous : current - previous;
+	if (current === null || previous == null || (metric !== 'ratio' && !previous)) return null;
+	const delta = metric === 'ratio' ? current - previous : (current - previous) / previous;
 	const unit = metric === 'ratio' ? ' pp' : '%';
 	return {
 		delta,
@@ -151,8 +151,8 @@ export function change(
 	};
 }
 
-// Keep the full selection in the chart and table. Count only the broadest
-// selected group in each branch of the mode → division → line hierarchy.
+// Count each trip once in the headline and stack, even when modes,
+// divisions, and lines overlap.
 export function distinctTrips(lines: Line[]) {
 	const totals = new Set(lines.filter((l) => l.kind === 'mode').map((l) => l.mode));
 	const divisions = new Set(

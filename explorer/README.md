@@ -6,7 +6,13 @@ The homepage opens with no lines selected. Copy the address bar link to share yo
 
 Use Back and Forward to revisit previous selections. If removing a line restores the previous URL, the explorer goes back one step so you can use Forward to restore that line.
 
-Switch between ridership and fare recovery, or between lines and grouped bars. Hover, focus, or tap a year to compare the values for that year. Select a partial entry in the table to see its estimated subtotal and covered months.
+Choose ridership or fare recovery, then choose a chart view. Hover, focus, or tap a year to compare the values for that year. Select a partial entry in the table to see its estimated subtotal and covered months.
+
+- **Line** plots each selection’s annual values.
+- **Stacked** shows how each selection contributes to total ridership. Each band’s thickness represents its trips. The top edge shows the sum of available trips. Stacking is unavailable for fare recovery because the percentages cannot be added together.
+- **Indexed** sets each selection’s first positive annual value to 100. An index of 85 means a 15% decrease since that year. If base years differ, each label shows its own year. Missing values leave gaps, and a later zero means a 100% decrease. A series with no positive value has no index.
+
+The table and CSV keep the original annual values in every view.
 
 Hover over a shortened label in the picker, chart legend, or table header for half a second to see the full line name. Keyboard focus also shows the name on picker and legend buttons. Press Escape to dismiss it. Labels that already show the full name or have no longer description skip the tooltip.
 
@@ -32,7 +38,7 @@ Bus and commuter rail divisions add the available full-year trips for their [fix
 
 Light rail has three [division totals](../data/derived/divisions.md#light-rail-divisions). Use `HBLR` for Hudson-Bergen, `NLR` for Newark, and `RL` for Southern Light Rail (River LINE) in searches and shared links. Each total covers a whole system. The reports give no separate count for services such as 8th Street–Hoboken.
 
-The headline counts overlapping selections once. For example, `?lines=bus-NORTHERN,bus-006` shows Northern and Route 006 side by side, with Northern’s total in the headline. The chart, table, and CSV keep both series. Whole modes and light rail divisions show reported fare recovery when available. Bus and commuter rail divisions have no reported ratio.
+The headline and stacked chart count overlapping selections once. For example, `?lines=bus-NORTHERN,bus-006` includes Route 006 in Northern’s total. The stacked chart marks Route 006 with a hollow dot and draws only Northern’s band. The other chart views, table, and CSV keep both series. Whole modes and light rail divisions show reported fare recovery when available. Bus and commuter rail divisions have no reported ratio.
 
 ## Commuter rail links
 
@@ -62,7 +68,9 @@ Names describe the route across the dataset. Service patterns and endpoints can 
 
 ## How to read the series
 
-Ridership shows the sum of full-year trips for the selected lines. The percentage change compares that sum with the previous fiscal year. When comparing lines, each label also shows the change in that line’s trips from the previous fiscal year. A dash means the comparison lacks a full-year figure or the previous value was zero. If some lines lack data, the summary shows how many contributed and omits the combined change when the two years cover different lines. Fare recovery ratios stay separate for each line.
+In Line and Stacked, the ridership headline shows the sum of full-year trips for the selected lines. The percentage change compares that sum with the previous fiscal year. When comparing lines, each label also shows the change in that line’s trips from the previous fiscal year. A dash means the comparison lacks a full-year figure or the previous value was zero. If some lines lack data, the summary shows how many contributed and omits the combined change when the two years cover different lines. Fare recovery ratios stay separate for each line.
+
+Indexed compares each value with its base year. For example, if fare recovery rises from 20% in the base year to 25%, the index is 125 and the change is +25%.
 
 The chart uses the same solid line for all full fiscal years. For FY2019–22, the bus and light rail figures are estimates. Each weekday, Saturday, and Sunday average is multiplied by the number of those days in its month or quarter. The resulting counts are summed from July through June. For example, FY2019 covers July 2018 through June 2019. Rounding and holiday service can affect the estimates.
 

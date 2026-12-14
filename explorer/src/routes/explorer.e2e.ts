@@ -51,16 +51,16 @@ test('the logo and title clear selections with history', async ({ page }) => {
 
 	await page.getByRole('button', { name: /002 Jersey City/ }).click();
 	await expect(selected).toHaveText(['Bus 001', 'Bus 002']);
-	const barChart = page.getByRole('button', { name: 'Bar chart' });
+	const indexed = page.getByRole('button', { name: 'Indexed chart' });
 	const fareRecovery = page.getByRole('button', { name: 'Fare recovery', exact: true });
-	await barChart.click();
+	await indexed.click();
 	await fareRecovery.click();
 	await home.click();
 	await expect(page).toHaveURL('/');
 	await expect(empty).toBeVisible();
 	await page.goBack();
 	await expect(selected).toHaveText(['Bus 001', 'Bus 002']);
-	await expect(barChart).toHaveAttribute('aria-pressed', 'true');
+	await expect(indexed).toHaveAttribute('aria-pressed', 'true');
 	await expect(fareRecovery).toHaveAttribute('aria-pressed', 'true');
 	await page.goForward();
 	await expect(empty).toBeVisible();
@@ -366,6 +366,17 @@ test('counts overlapping bus selections once and exports each series', async ({ 
 	await page.getByRole('button', { name: 'All bus routes', exact: true }).click();
 	await expect(trips).toHaveText('130,225,270');
 	await expect(page.locator('g[data-line]')).toHaveCount(4);
+	await page.getByRole('button', { name: 'Stacked chart' }).click();
+	await expect(page.locator('g[data-line]')).toHaveCount(1);
+	await expect(page.locator('g[data-line="bus-ALL"] path').first()).toBeVisible();
+	await expect(trips).toHaveText('130,225,270');
+	await expect(page.locator('.chip')).toHaveCount(4);
+	await expect(page.getByRole('row', { name: /FY 2026/ }).getByRole('cell')).toHaveText([
+		'330,618',
+		'64,703,882',
+		'4,043,155',
+		'130,225,270'
+	]);
 	await page.getByRole('button', { name: /FY 2019 / }).focus();
 	await expect(trips).toHaveText('155,060,500');
 	const pending = page.waitForEvent('download');
@@ -658,18 +669,69 @@ test('places the line tooltip below the label unless it would run off screen', a
 test('starts both vertical scales at zero for one or more lines', async ({ page }) => {
 	await page.goto('/?lines=bus-001');
 	const baseline = page.getByRole('img').locator('text[text-anchor="end"]').first();
+	const types = page.getByRole('group', { name: 'Chart type' });
+	await expect(types.getByRole('button')).toHaveCount(3);
+	const line = types.getByRole('button', { name: 'Line chart' });
+	const stacked = types.getByRole('button', { name: 'Stacked chart' });
 	async function checkScales() {
-		for (const name of ['Line chart', 'Bar chart']) {
-			await page.getByRole('button', { name }).click();
-			await page.getByRole('button', { name: 'Ridership', exact: true }).click();
-			await expect(baseline).toHaveText('0');
-			await page.getByRole('button', { name: 'Fare recovery', exact: true }).click();
-			await expect(baseline).toHaveText('0%');
-		}
+		await expect(line).toHaveAttribute('aria-pressed', 'true');
+		await expect(baseline).toHaveText('0');
+		await stacked.click();
+		await expect(stacked).toHaveAttribute('aria-pressed', 'true');
+		await expect(baseline).toHaveText('0');
+		await page.getByRole('button', { name: 'Fare recovery', exact: true }).click();
+		await expect(stacked).toBeDisabled();
+		await expect(line).toHaveAttribute('aria-pressed', 'true');
+		await expect(baseline).toHaveText('0%');
+		await page.getByRole('button', { name: 'Ridership', exact: true }).click();
+		await expect(stacked).toHaveAttribute('aria-pressed', 'true');
+		await line.click();
 	}
 	await checkScales();
 	await page.getByRole('button', { name: /002 Jersey City/ }).click();
 	await checkScales();
+});
+
+test('indexes each line from its own first positive year for each metric', async ({ page }) => {
+	await page.goto('/?lines=bus-001,rail-MNE');
+	await page.getByRole('button', { name: 'Indexed chart' }).click();
+	const chart = page.getByRole('img');
+	const base = chart.getByText('100', { exact: true });
+	const changes = page.locator('.chip .delta');
+	const latest = page.getByRole('row', { name: /FY 2026/ }).getByRole('cell');
+	await expect(base).toBeVisible();
+	// Bus 001 starts in FY 2019. Morristown first reports trips in FY 2023 and a ratio in FY 2024.
+	for (const id of ['bus-001', 'rail-MNE']) {
+		const first = chart.locator(`[data-line="${id}"] circle[r="5"]`).first();
+		await expect(first).toHaveAttribute('cy', (await base.getAttribute('y'))!);
+	}
+	await expect(page.locator('.chip')).toContainText(['FY 2019 = 100', 'FY 2023 = 100']);
+	await expect(page.locator('.chip b')).toHaveText(['93.2', '115.0']);
+	await expect(changes).toHaveText(['−6.8%', '+15.0%']);
+	await expect(latest).toHaveText(['4,043,155', '10,234,097']);
+	await page.getByRole('button', { name: /FY 2023 / }).focus();
+	await expect(changes).toHaveText(['−6.4%', '0.0%']);
+	await page.getByRole('button', { name: 'Fare recovery', exact: true }).click();
+	await expect(page.locator('.summary .base')).toHaveText('FY 2024 = 100');
+	await expect(changes).toHaveText(['−17.7%', '−13.6%']);
+	await expect(latest).toHaveText(['20.4%', '32.9%']);
+});
+
+test('distinguishes zero after the base year from a series without a base', async ({ page }) => {
+	await page.setViewportSize({ width: 320, height: 760 });
+	await page.goto('/?lines=bus-308,bus-353');
+	await page.getByRole('button', { name: 'Fare recovery', exact: true }).click();
+	await page.getByRole('button', { name: 'Indexed chart' }).click();
+	await page.getByRole('button', { name: /^FY 2025 / }).focus();
+	await expect(page.locator('.chip .delta')).toHaveText('−100.0%');
+	await expect(page.locator('.chip b')).toHaveText('0.0');
+	await expect(page.locator('[data-line="bus-353"] circle')).toHaveCount(0);
+	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+	await page.getByRole('button', { name: 'Remove Bus 308' }).click();
+	await expect(page.getByText('No positive base year')).toBeVisible();
+	await expect(page.getByRole('img')).toHaveCount(0);
+	await page.getByRole('button', { name: 'Line chart' }).click();
+	await expect(page.getByRole('img')).toHaveAccessibleName(/FY 2024 0.0%/);
 });
 
 test('uses a solid line for every full year and preserves gaps', async ({ page }) => {
@@ -700,8 +762,14 @@ test('searches and downloads a route, preserving recovery ratios above 100%', as
 	await page.getByRole('searchbox').fill('American Dream');
 	await page.getByRole('button', { name: /355 American/ }).click();
 	await page.getByRole('button', { name: 'Fare recovery', exact: true }).click();
-	await page.getByRole('button', { name: 'Bar chart' }).click();
 	await expect(page.getByRole('img')).toHaveAccessibleName(/FY 2026 169.7%/);
+	await page.getByRole('button', { name: 'Indexed chart' }).click();
+	await expect(page.locator('.chip b')).toHaveText('169.7%');
+	await expect(page.locator('.summary .delta')).toHaveText('+130.3%');
+	await page.getByRole('button', { name: 'Ridership', exact: true }).click();
+	await expect(page.locator('.summary .base')).toHaveText('FY 2023 = 100');
+	await expect(page.locator('.summary strong')).toHaveText('229.8');
+	await expect(page.locator('.summary .delta')).toHaveText('+129.8%');
 	const pending = page.waitForEvent('download');
 	await page.getByText('Download CSV').click();
 	const download = await pending;
@@ -821,7 +889,7 @@ test('compares routes, preserves missing years, and clears the whole selection',
 	await expect(chart).toHaveAccessibleName(/FY 2026 4,043,155/);
 });
 
-test('compares all modes on either chart and exports every selected line', async ({ page }) => {
+test('stacks trips across modes and exports every selected line', async ({ page }) => {
 	await page.goto('/?lines=bus-001');
 	await page.getByRole('button', { name: 'Rail', exact: true }).click();
 	await page.getByRole('button', { name: 'Northeast Corridor' }).click();
@@ -836,16 +904,22 @@ test('compares all modes on either chart and exports every selected line', async
 	for (const [i, color] of colors.entries()) {
 		await expect(series.nth(i).locator('line').first()).toHaveAttribute('stroke', color);
 	}
-	await page.getByRole('button', { name: 'Bar chart' }).click();
-	await expect(chart.locator('g[data-line] rect')).toHaveCount(20);
+	await page.getByRole('button', { name: 'Stacked chart' }).click();
 	await expect(page.locator('.summary strong')).toHaveText('43,130,200');
 	await expect(page.locator('.summary .delta')).toHaveText('+1.7%');
 	await expect(page.locator('.chip .delta')).toHaveText(['−9.2%', '+4.2%', '+1.2%']);
+	const zero = Number(await chart.getByText('0', { exact: true }).getAttribute('y'));
+	const heights = [];
 	for (const [i, color] of colors.entries()) {
-		await expect(series.nth(i).locator(`rect:not([fill="${color}"])`)).toHaveCount(0);
+		await expect(series.nth(i).locator('path').first()).toHaveAttribute('fill', color);
+		const point = series.nth(i).locator('circle[r="5"]').last();
+		heights.push(zero - Number(await point.getAttribute('cy')));
 	}
+	// The three FY 2026 boundaries must represent cumulative trips on the same scale.
+	expect(heights[0] / heights[2]).toBeCloseTo(4043155 / 43130200);
+	expect(heights[1] / heights[2]).toBeCloseTo((4043155 + 23094226) / 43130200);
 	await page.getByRole('button', { name: 'Fare recovery', exact: true }).click();
-	await expect(chart.locator('g[data-line] rect')).toHaveCount(9);
+	await expect(chart.locator('g[data-line] path')).toHaveCount(0);
 	await expect(page.locator('.summary strong')).toHaveCount(0);
 	await expect(page.locator('.chip .delta')).toHaveCount(0);
 	await expect(page.getByRole('button', { name: 'Remove Bus 001' })).toContainText('20.4%');
@@ -884,6 +958,8 @@ test('compares multiple selected lines on a narrow screen', async ({ page }) => 
 	await expect(page.getByRole('img')).toHaveAccessibleName(
 		/FY 2026 Northeast Corridor 23,094,226, Atlantic City 500,686, Southern Light Rail \(River LINE\) 1,670,998/
 	);
+	const chartTypes = page.getByRole('group', { name: 'Chart type' });
+	await expect(chartTypes.locator('button svg:visible')).toHaveCount(3);
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 	await page.getByRole('button', { name: 'About the data' }).click();
 	await expect(page.getByRole('dialog')).toBeVisible();
