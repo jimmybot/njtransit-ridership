@@ -112,9 +112,22 @@ h1 {
 	color: #ffffffcf;
 	text-wrap: balance;
 }
+.github {
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 44px;
+	height: 44px;
+	margin-left: auto;
+	margin-right: 10px;
+	border-radius: 8px;
+	color: inherit;
+}
+.github:hover {
+	background: #ffffff1a;
+}
 .about {
 	gap: 8px;
-	margin-left: auto;
 	font-size: 14px;
 	font-weight: 480;
 	padding: 10px 0;
@@ -585,6 +598,9 @@ article p + p {
 	.mast-inner {
 		width: calc(100% - 16px);
 	}
+	.github {
+		margin-right: 0;
+	}
 	.about {
 		padding-inline: 8px;
 		min-height: 44px;
@@ -720,6 +736,7 @@ article p + p {
 		margin-right: 4px;
 	}
 	.menu-toggle,
+	.github,
 	.about {
 		flex: none;
 		width: 40px;
@@ -822,5 +839,18 @@ article p + p {
 	}
 	.clear-all {
 		font-size: 12px;
+	}
+}
+@media (max-width: 350px) {
+	.menu-toggle,
+	.github,
+	.about {
+		width: 36px;
+	}
+	h1 {
+		font-size: 14px;
+	}
+	.tagline {
+		font-size: 11px;
 	}
 }

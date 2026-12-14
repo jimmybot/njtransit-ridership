@@ -6,6 +6,7 @@
 	import ChecksIcon from 'phosphor-svelte/lib/ChecksIcon';
 	import CircleIcon from 'phosphor-svelte/lib/CircleIcon';
 	import DownloadSimpleIcon from 'phosphor-svelte/lib/DownloadSimpleIcon';
+	import GithubLogoIcon from 'phosphor-svelte/lib/GithubLogoIcon';
 	import InfoIcon from 'phosphor-svelte/lib/InfoIcon';
 	import ListIcon from 'phosphor-svelte/lib/ListIcon';
 	import MagnifyingGlassIcon from 'phosphor-svelte/lib/MagnifyingGlassIcon';
@@ -23,6 +24,7 @@
 		light_rail: TramIcon,
 		path: SubwayIcon,
 		mode: CircleIcon,
+		github: GithubLogoIcon,
 		info: InfoIcon,
 		menu: ListIcon,
 		search: MagnifyingGlassIcon,

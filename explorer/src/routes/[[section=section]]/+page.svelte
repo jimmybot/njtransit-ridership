@@ -289,6 +289,13 @@
 					<p class="tagline">Tracking transit ridership in the Garden State</p>
 				</div>
 			</a>
+			<a
+				class="github"
+				href="https://github.com/jimmybot/njtransit-ridership"
+				aria-label="GitHub repository"
+			>
+				<Icon name="github" size={22} />
+			</a>
 			<button class="about" onclick={() => updateView({ nextSection: 'about' })}>
 				<Icon name="info" /><span>About</span>
 			</button>

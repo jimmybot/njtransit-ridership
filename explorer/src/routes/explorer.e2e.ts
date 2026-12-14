@@ -12,6 +12,24 @@ test('uses the app name for the browser title and main heading', async ({ page }
 	);
 });
 
+test('links to the public GitHub repository beside About in both headers', async ({ page }) => {
+	await page.goto('/');
+	const header = page.getByRole('banner');
+	const github = header.getByRole('link', { name: 'GitHub repository' });
+	const about = header.getByRole('button', { name: 'About', exact: true });
+	for (const width of [1280, 320]) {
+		await page.setViewportSize({ width, height: 760 });
+		if (width === 320) {
+			await header.getByRole('button', { name: 'Select lines', exact: true }).click();
+			await expect(page.getByRole('dialog', { name: 'Select lines' })).toBeVisible();
+		}
+		await expect(github).toHaveAttribute('href', 'https://github.com/jimmybot/njtransit-ridership');
+		await expect(github.locator('svg')).toBeInViewport();
+		const link = (await github.boundingBox())!;
+		expect(link.x + link.width).toBeLessThanOrEqual((await about.boundingBox())!.x);
+	}
+});
+
 test('opens About from the header and returns to the previous chart', async ({ page }) => {
 	const query = '?source=newsletter&lines=bus-001&metric=fare-recovery&chart=indexed#chart';
 	await page.goto('/' + query);
