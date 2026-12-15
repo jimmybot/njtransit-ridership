@@ -18,11 +18,21 @@ import { callouts } from '@mdsvex/plugin-callouts';
 import { mdsvex } from 'mdsvex';
 import { defineConfig } from 'vitest/config';
 import { playwright } from '@vitest/browser-playwright';
-import adapter from '@sveltejs/adapter-static';
+import adapter from '@sveltejs/adapter-cloudflare';
+import { readLines } from './src/lib/server/readLines.ts';
 import { sveltekit } from '@sveltejs/kit/vite';
 
 export default defineConfig({
 	plugins: [
+		{
+			// Bundle the public line series at build time. The Worker never needs SQLite.
+			name: 'ridership-data',
+			load(id) {
+				if (id.endsWith('/njtransit.sqlite')) {
+					return `export default ${JSON.stringify(readLines(id))};`;
+				}
+			}
+		},
 		mdsvex({
 			heading_ids: true,
 			unwrap_images: true,
@@ -54,8 +64,7 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 
-			// Ship the prerendered explorer. The Playwright demo is only used in local tests.
-			adapter: adapter({ strict: false })
+			adapter: adapter()
 		})
 	],
 	test: {

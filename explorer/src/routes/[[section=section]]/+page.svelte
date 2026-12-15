@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { MediaQuery, SvelteURLSearchParams } from 'svelte/reactivity';
-	import { browser } from '$app/env';
 	import { goto } from '$app/navigation';
 	import { asset, resolve } from '$app/paths';
 	import { page } from '$app/state';
@@ -45,20 +44,25 @@
 	let currentUrl = $derived(page.shallow?.url ?? page.url);
 	let section = $derived<Section | ''>((page.shallow ?? page).params?.section ?? '');
 	let isPath = $derived(section === 'path');
-	// The prerendered homepage has no search parameters. Read shared links in the browser.
-	let params = $derived(browser ? currentUrl.searchParams : null);
-	let metric = $derived<Metric>(params?.get('metric') === 'fare-recovery' ? 'ratio' : 'trips');
+	let params = $derived(currentUrl.searchParams);
+	let metric = $derived<Metric>(params.get('metric') === 'fare-recovery' ? 'ratio' : 'trips');
 	let chart = $derived.by((): ChartType => {
-		const type = params?.get('chart');
+		const type = params.get('chart');
 		if (type === 'indexed' || type === 'stacked') return type;
 		// Fare recovery shows Line, but switching back to Ridership restores Stacked.
 		if (!type && metric === 'ratio' && page.state.stackedRidership) return 'stacked';
 		return 'line';
 	});
 	let picks = $derived.by(() => {
-		const raw = params?.get('lines');
+		const raw = params.get('lines');
 		if (!raw) return [];
-		const ids = new Set(raw.split(',').map((id) => id.trim()));
+		// Some shared Markdown links retain the escape before &chart or &metric.
+		const ids = new Set(
+			raw
+				.replace(/\\$/, '')
+				.split(',')
+				.map((id) => id.trim())
+		);
 		return [...ids]
 			.filter((id) => byId.has(id))
 			.map((id, i) => ({ id, color: page.state.lineColors?.[i] ?? seriesColor(i) }));
@@ -67,9 +71,11 @@
 	let sectionMode = $derived(modeKeys.find((key) => modeSections[key] === section));
 	let mode = $derived(sectionMode ?? page.state.selectorMode ?? selected.at(-1)?.mode ?? 'bus');
 	let query = $derived(searches[mode]);
-	// PATH lives in the mobile selector, even when the URL preserves a previous chart.
+	// A fresh load or reload should open a shared chart, even if the picker was open.
+	// Only in-app navigation can request the picker over an existing selection.
 	let selectorVisible = $derived(
-		mobile.current && (isPath || page.state.selecting || (!!sectionMode && !selected.length))
+		mobile.current &&
+			(isPath || (!!page.shallow && page.state.selecting) || (!!sectionMode && !selected.length))
 	);
 	let lines = $derived(data.lines.filter((l) => l.mode === mode));
 	let modeTotal = $derived(
@@ -95,11 +101,7 @@
 	);
 	onMount(() => {
 		// Normalize shared settings without adding a history entry.
-		if (
-			params?.has('metric') ||
-			params?.has('chart') ||
-			(!selected.length && params?.has('lines'))
-		) {
+		if (params.has('metric') || params.has('chart') || (!selected.length && params.has('lines'))) {
 			updateView({ replace: true });
 		}
 	});

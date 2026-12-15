@@ -1,11 +1,5 @@
 import { DatabaseSync } from 'node:sqlite';
-import { resolve } from 'node:path';
 import type { Line, Mode, Year } from '#lib/transit.js';
-import { sections } from '../../params.js';
-import type { EntryGenerator } from './$types';
-
-export const prerender = true;
-export const entries: EntryGenerator = () => sections.map((section) => ({ section }));
 
 const totals = {
 	bus: 'All bus routes',
@@ -39,8 +33,8 @@ type Row = Year & {
 	name: string | null;
 };
 
-export function load() {
-	const db = new DatabaseSync(resolve('../data/derived/njtransit.sqlite'), { readOnly: true });
+export function readLines(filename: string) {
+	const db = new DatabaseSync(filename, { readOnly: true });
 	try {
 		const fields = `fiscal_year AS year, ridership AS trips,
 			ridership_status AS status, months_covered AS months,
@@ -92,7 +86,7 @@ export function load() {
 		const routes = [...lines.values()].filter(
 			(l) => l.kind === 'line' && l.years.some((y) => y.trips !== null)
 		);
-		return { lines: [...summaries, ...routes] };
+		return [...summaries, ...routes];
 	} finally {
 		db.close();
 	}

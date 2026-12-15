@@ -239,6 +239,46 @@ test('shows one timetable illustration per selected mode', async ({ page }) => {
 	await expectArtwork('rail', 'light-rail');
 });
 
+const indexedBusLink = '/bus?lines=bus-119,bus-010,bus-125,bus-088&chart=indexed';
+const indexedBusLabels = ['Bus 119', 'Bus 010', 'Bus 125', 'Bus 088'];
+
+test.describe('shared links before the app starts', () => {
+	test.use({ javaScriptEnabled: false });
+
+	test('renders the indexed comparison in the initial response', async ({ page }) => {
+		await page.goto(indexedBusLink);
+		await expect(page.locator('.chip-name')).toHaveText(indexedBusLabels);
+		await expect(page.getByRole('img')).toHaveAccessibleName(/^Ridership index by fiscal year/);
+		await expect(page.locator('g[data-line]')).toHaveCount(4);
+		await expect(page.locator('.no-lines')).toHaveCount(0);
+	});
+});
+
+test('a mobile reload opens the shared chart even when the picker was open', async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto(indexedBusLink);
+	const picker = page.locator('#line-selector');
+	await expect(picker).toBeAttached();
+	await expect(picker).toBeHidden();
+	await page.getByRole('button', { name: 'Select lines', exact: true }).click();
+	await expect(picker).toBeVisible();
+	await page.reload();
+	await expect(picker).toBeAttached();
+	await expect(picker).toBeHidden();
+	await expect(page).toHaveURL(indexedBusLink);
+	await expect(page.locator('.chip-name')).toHaveText(indexedBusLabels);
+	await expect(page.getByRole('button', { name: 'Indexed chart', pressed: true })).toBeVisible();
+	await page.getByRole('button', { name: 'Select lines', exact: true }).click();
+	await expect(picker).toBeVisible();
+});
+
+test('keeps the last route when a copied link has a Markdown escape', async ({ page }) => {
+	await page.goto(indexedBusLink.replace('&chart', '%5C&chart'));
+	await expect(page).toHaveURL(indexedBusLink);
+	await expect(page.locator('.chip-name')).toHaveText(indexedBusLabels);
+	await expect(page.getByRole('img')).toHaveAccessibleName(/^Ridership index by fiscal year/);
+});
+
 test('shares an ordered selection across modes in a fresh tab', async ({ page }) => {
 	await page.goto('/?source=newsletter#chart');
 	await page.getByRole('button', { name: '001 Newark – Jersey City', exact: true }).click();

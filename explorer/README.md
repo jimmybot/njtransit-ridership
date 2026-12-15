@@ -2,7 +2,7 @@
 
 On a phone, tap **Select a line to start** or use the menu button in the upper left to open the full-screen selector. Tap **Done** in the upper right to return to the chart.
 
-Open `/bus`, `/train`, or `/light-rail` to start on the Bus, Rail, or Light rail tab with no lines selected. On phones, these links open the selector. Links with selected lines, such as `/train?lines=rail-NEC`, open the chart first. Use `/about` to open About directly.
+Open `/bus`, `/train`, or `/light-rail` to start on the Bus, Rail, or Light rail tab with no lines selected. On phones, these links open the selector. Links with selected lines open the chart first, even if you reload while the selector is open. For example, `/bus?lines=bus-119,bus-010,bus-125,bus-088&chart=indexed` opens an indexed comparison of four bus routes. Use `/about` to open About directly.
 
 The PATH tab at `/path` shows “Coming soon...” and has no lines to select yet. Switch back to Bus, Rail, or Light rail to see your previous selections.
 
@@ -115,7 +115,9 @@ On mobile, the welcome screen picks a random NJ Transit illustration when the pa
 
 ## Data source
 
-The explorer reads `line_series`, `rail_group_members`, `line_divisions`, and `ridership_summaries` from [the SQLite database](../data/derived/njtransit.sqlite) in the SvelteKit server load function. The build prerenders the homepage, all four selector paths, and About. The browser filters data locally. Download CSV includes both metrics for all selections and a `level` column with `mode`, `division`, or `line`. The [totals CSV](../data/derived/ridership_summaries.csv) contains all 12 series. Rebuild after refreshing SQLite to update a production preview.
+At build time, [the data loader](src/lib/server/readLines.ts) reads `line_series`, `rail_group_members`, `line_divisions`, and `ridership_summaries` from [the SQLite database](../data/derived/njtransit.sqlite). Vite bundles the same public series for the Worker and the browser. The Worker reads the URL and renders the selected lines, metric, and chart in the first HTML response. After the page loads, the browser handles changes locally.
+
+Download CSV includes both metrics for all selections and a `level` column with `mode`, `division`, or `line`. The [totals CSV](../data/derived/ridership_summaries.csv) contains all 12 series. Rebuild after refreshing SQLite to update a production preview.
 
 ## Run locally
 
@@ -147,6 +149,6 @@ bun run preview:worker
 
 Stop the local preview with Ctrl+C. Run `bun run deploy` to rebuild and publish the `njtransit-ridership` Worker using [wrangler.jsonc](wrangler.jsonc).
 
-The build reads SQLite and prerenders the explorer. [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/) serves only the contents of `build/`, including the public ridership data needed for filtering and CSV downloads. The raw reports, review archives, and database stay outside the deployment. Rebuild and redeploy after updating the data.
+The [SvelteKit Cloudflare adapter](https://svelte.dev/docs/kit/adapter-cloudflare) builds the Worker and its static assets in `.svelte-kit/cloudflare/`. The raw reports, review archives, and database stay outside the deployment. Rebuild and redeploy after updating the data.
 
 See [coverage, source selection, and database rebuild instructions](../data/derived/README.md) for the fiscal year definitions, historical estimation method, and known gaps.

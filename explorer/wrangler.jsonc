@@ -3,7 +3,9 @@
 	"name": "njtransit-ridership",
 	"compatibility_date": "2026-12-01",
 	"workers_dev": true,
+	"main": "./.svelte-kit/cloudflare/_worker.js",
 	"assets": {
-		"directory": "./build"
+		"binding": "ASSETS",
+		"directory": "./.svelte-kit/cloudflare"
 	}
 }
