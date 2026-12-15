@@ -526,10 +526,15 @@
 		</p>
 		<h3>Partial years and gaps</h3>
 		<p>
-			Annual records begin in FY 2018. The explorer lists lines with at least one full year of
-			ridership. The chart shows full years only. Select a partial entry in the table to see the
-			covered months and a subtotal estimated from daily averages. A gap does not establish that a
-			line was out of service.
+			Annual records begin in FY 2018. Some bus reports list zero trips before a route began or when
+			other records show riders. The explorer treats these zeros as missing and checks other reports
+			for a count. A gap alone cannot tell us whether a route was in service.
+		</p>
+		<p>
+			The chart shows only routes with at least one annual figure. For Route 463 in FY 2021 and FY
+			2022, we estimated trips from all 12 months of daily averages. Those estimates also contribute
+			to the Southern Division and all-bus totals. Select a partial entry in the table to see the
+			months covered and their estimated subtotal.
 		</p>
 		<h3>Fare recovery</h3>
 		<p>

@@ -27,13 +27,15 @@ Each share is the division’s passenger trips divided by all trips on the same 
 
 ## Bus divisions
 
-| Division | Routes with full-year data | Historical records only | All codes |
+| Division | Routes with annual figures | No annual figure | All codes |
 | --- | ---: | ---: | ---: |
 | [Northern](#northern) | 96 | 8 | 104 |
-| [Central](#central) | 102 | 15 | 117 |
-| [Southern](#southern) | 73 | 35 | 108 |
+| [Central](#central) | 100 | 17 | 117 |
+| [Southern](#southern) | 70 | 38 | 108 |
 | [Unidentified](#unidentified-codes) | 0 | 4 | 4 |
-| **Total** | **271** | **62** | **333** |
+| **Total** | **266** | **67** | **333** |
+
+Routes 307, 318, 460, 655, and 879 have only [zeros or gaps in the annual reports](README.md#zero-bus-trip-counts). Their assignments remain in the lookup. None contributes to an annual total.
 
 The [December 2026 garage report, p. 15](https://content.njtransit.com/sites/default/files/board/edreport/edreport-December-20261.pdf#page=15) sets the division for each listed garage. The [public garage roster](https://en.wikipedia.org/wiki/NJ_Transit_Bus_Operations#Divisions_and_facilities) supplies route numbers. Where the two disagree on Greenville, this lookup uses NJ Transit’s classification. The tables list a representative garage or service area for each route. The CSV uses [the explorer’s route names](../../explorer/src/lib/bus-names.json) where available. The [All Schedules update](README.md#bus-route-names) changed 19 bus names without affecting division assignments or ridership shares.
 

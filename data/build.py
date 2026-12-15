@@ -89,6 +89,11 @@ def summarize(mode, code, fy, reports, periods):
             months.add(key)
         subtotal += row["ridership"]
         sources.add(row["source"])
+    # A run of accounting dashes can also produce a zero subtotal. Keep the
+    # individual months for review, including zero months in a positive year.
+    if mode == "bus" and code != "TOTAL" and subtotal == 0:
+        result["missing_months"] = ",".join(month_keys(fy))
+        return result
     result.update(months_covered=len(months), ridership_source=" | ".join(sorted(sources)) or None)
     if len(months) == 12:
         result.update(ridership=subtotal, ridership_status="estimated")
@@ -115,7 +120,7 @@ def build_line_divisions(db, annual):
         mode, code = row["mode"], row["code"]
         division = mapping[mode, code]
         if division is None:
-            # Four unidentified historical IDs have only blanks or partial zeros.
+            # Four unidentified historical IDs have no usable trip counts.
             if row["ridership"] is not None or row["partial_ridership"]:
                 raise ValueError(f"Unassigned line with ridership: {mode} {code}")
             continue
@@ -154,7 +159,14 @@ def select_annual_reports(reports):
     }
     candidates = []
     for row in reports:
-        if (row["mode"] == "rail" and row["metric"] == "ridership"
+        # The bus tables print zeros before service began and even in years
+        # with trips in another report. Exclude them before ranking sources
+        # so a positive annual count or the monthly fallback can still win.
+        if (row["mode"] == "bus" and row["code"] != "TOTAL"
+                and row["metric"] == "ridership" and row["value"] == 0):
+            row["selected"] = 0
+            row["note"] = "Zero bus trips excluded from annual counts. Service or coverage uncertain."
+        elif (row["mode"] == "rail" and row["metric"] == "ridership"
                 and row["fiscal_year"] in detailed_rail
                 and row["source"].startswith("NJT_response_")):
             row["selected"] = 0

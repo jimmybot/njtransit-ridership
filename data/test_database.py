@@ -39,22 +39,25 @@ class DatabaseTests(unittest.TestCase):
         self.assertEqual(self.db.execute("PRAGMA integrity_check").fetchone(), ("ok",))
         self.assertEqual(self.db.execute("""
             SELECT sum(reported), sum(estimated), sum(partial), sum(ratios) FROM coverage
-        """).fetchone(), (2430, 0, 103, 2024))
+        """).fetchone(), (2330, 2, 32, 2024))
 
     def test_annual_values(self):
         # Include a dash resolved by an annual count, a missing year, and recovery over 100%.
         for mode, code, year, trips, ratio in [
-            ("bus", "008", 2023, 0, 0),
+            ("bus", "008", 2023, None, 0),
             ("bus", "082", 2020, 43918, 0.147),
             ("bus", "356", 2020, 4595, 0.009),
             ("bus", "463", 2019, 48433, 0.080),
             ("bus", "463", 2020, 38522, 0.056),
+            ("bus", "463", 2021, 18253, None),
+            ("bus", "463", 2022, 24998, None),
             ("bus", "810", 2025, 127901, None),
             ("bus", "810", 2026, None, None),
             ("bus", "611", 2022, 10167, 0.671),
-            ("bus", "878", 2022, 0, 0.051),
+            ("bus", "878", 2022, None, 0.051),
             ("bus", "353", 2023, 75, 0.005),
-            ("bus", "353", 2024, 0, 0),
+            ("bus", "353", 2024, None, 0),
+            ("bus", "353", 2025, 1, 0),
             ("bus", "355", 2026, 164842, 1.697),
             ("rail", "11000", 2018, 31581675, 0.835),
             ("rail", "11000", 2019, 32706544, 0.848),
@@ -101,15 +104,16 @@ class DatabaseTests(unittest.TestCase):
               AND metric='ridership' AND selected
             GROUP BY fiscal_year ORDER BY fiscal_year
         """).fetchall(), [
-            (2018, 258, 151444700), (2019, 258, 150893698), (2020, 258, 120227679),
-            (2021, 264, 71532819),
-            (2022, 263, 101651075), (2023, 264, 123147168), (2024, 264, 138694273),
-            (2025, 263, 141025948),
+            (2018, 244, 151444700), (2019, 244, 150893698), (2020, 246, 120227679),
+            (2021, 243, 71532819),
+            (2022, 248, 101651075), (2023, 250, 123147168), (2024, 260, 138694273),
+            (2025, 258, 141025948),
         ])
         self.assertIsNone(self.db.execute("""
             SELECT r.code, r.fiscal_year FROM annual_reports r
             LEFT JOIN annual a USING (mode, code, fiscal_year)
-            WHERE r.mode='bus' AND r.source GLOB 'NJT_response_*.pdf' AND r.metric='ridership' AND
+            WHERE r.mode='bus' AND r.source GLOB 'NJT_response_*.pdf'
+              AND r.metric='ridership' AND r.value > 0 AND
               (a.ridership IS NOT r.value
                OR a.ridership_status IS NOT 'reported' OR (r.selected AND a.ridership_source <> r.source))
         """).fetchone())
@@ -130,6 +134,35 @@ class DatabaseTests(unittest.TestCase):
             WHERE mode='bus' AND code='463' AND fiscal_year IN (2019, 2020) ORDER BY fiscal_year
         """).fetchall(), [(fy, "NJT_response_2022.pdf", "NJT_response_2022.pdf")
                           for fy in (2019, 2020)])
+
+    def test_bus_zero_counts(self):
+        # Retain every source zero for auditing, even when a second report wins.
+        self.assertEqual(self.db.execute("""
+            SELECT count(*), sum(selected), count(note) FROM annual_reports
+            WHERE mode='bus' AND code <> 'TOTAL' AND metric='ridership' AND value=0
+        """).fetchone(), (174, 0, 174))
+        self.assertIsNone(self.db.execute("""
+            SELECT * FROM annual WHERE mode='bus' AND (ridership=0 OR partial_ridership=0)
+        """).fetchone())
+        self.assertEqual(self.db.execute("""
+            SELECT code, min(fiscal_year), count(*) FROM annual
+            WHERE mode='bus' AND code IN ('008','009','012','086') AND ridership IS NOT NULL
+            GROUP BY code ORDER BY code
+        """).fetchall(), [('008', 2024, 3), ('009', 2024, 3), ('012', 2026, 1), ('086', 2018, 9)])
+        self.assertEqual(self.db.execute("""
+            SELECT source FROM annual_reports WHERE mode='bus' AND code='353' AND fiscal_year=2025
+            AND metric='ridership' AND selected
+        """).fetchone(), ("FY26  FY25 RIDERSHIP - BUS.pdf",))
+        self.assertEqual(self.db.execute("""
+            SELECT code, months_covered, partial_ridership FROM annual WHERE mode='bus'
+            AND ((code='084' AND fiscal_year=2023) OR (code='878' AND fiscal_year=2022))
+            ORDER BY code
+        """).fetchall(), [('084', 4, 417486), ('878', 11, 1197)])
+        self.assertEqual(self.db.execute("""
+            SELECT division, fiscal_year, ridership FROM ridership_summaries
+            WHERE mode='bus' AND ridership_status='estimated' ORDER BY division, fiscal_year
+        """).fetchall(), [(None, 2021, 71551072), (None, 2022, 101676073),
+                          ('Southern', 2021, 10102472), ('Southern', 2022, 11388433)])
 
     def test_rail_appendices(self):
         self.assertIsNone(self.db.execute("""
@@ -258,9 +291,12 @@ class DatabaseTests(unittest.TestCase):
         self.assertIsNone(self.db.execute("""
             SELECT mode, code, fiscal_year, metric FROM annual_reports
             GROUP BY mode, code, fiscal_year, metric
-            HAVING sum(selected) <> CASE WHEN mode='rail' AND code IN ('MNE-ALL','MOBO-ALL')
-                                          AND fiscal_year >= 2023 AND metric='ridership'
-                                          THEN 0 ELSE 1 END OR
+            HAVING sum(selected) <> CASE
+                WHEN mode='rail' AND code IN ('MNE-ALL','MOBO-ALL') AND fiscal_year >= 2023
+                     AND metric='ridership' THEN 0
+                WHEN mode='bus' AND code <> 'TOTAL' AND metric='ridership'
+                     AND count(*) FILTER (WHERE value IS NOT 0) = 0 THEN 0
+                ELSE 1 END OR
                    count(DISTINCT value) FILTER (
                        WHERE mode='light_rail' OR source NOT GLOB 'NJT_response_*.pdf'
                    ) > 1
@@ -308,7 +344,8 @@ class DatabaseTests(unittest.TestCase):
         """):
             key = mode, code, fy
             expected = {(fy - (m > 6), m) for m in range(1, 13)}
-            missing = sorted(expected - months[key])
+            covered_months = set() if mode == "bus" and sums[key] == 0 else months[key]
+            missing = sorted(expected - covered_months)
             self.assertEqual(covered, 12 - len(missing), key)
             self.assertEqual(gaps, ",".join(f"{y}-{m:02}" for y, m in missing) or None, key)
             expected_status = {0: "missing", 12: "estimated"}.get(covered, "partial")

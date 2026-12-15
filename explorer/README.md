@@ -44,7 +44,7 @@ Select the first option in each mode to compare all three totals, or open `?line
 
 Bus and commuter rail divisions add available annual trips for their [fixed lists of lines](../data/derived/divisions.md). Greenville stays in Northern. Atlantic City appears separately from Newark for ridership reporting. Divisions add up to the total for each mode from FY2018 onward.
 
-**Compare FY2025 and FY2026 with care.** The bus total covers 264 routes in FY2025 and 226 in FY2026. The June FY2026 report omits several contract services. A gap does not mean service stopped.
+**Compare FY2025 and FY2026 with care.** The bus total covers 259 routes in FY2025 and 225 in FY2026, with 223 routes in common. The June FY2026 report omits several contract services. A gap alone cannot establish whether service stopped.
 
 Light rail has three [division totals](../data/derived/divisions.md#light-rail-divisions). Use `HBLR` for Hudson-Bergen, `NLR` for Newark, and `RL` for Southern Light Rail (River LINE) in searches and shared links. Each total covers a whole system. The reports give no separate count for services such as 8th Street–Hoboken.
 
@@ -96,9 +96,9 @@ In Line and Stacked, the ridership headline shows the sum of full-year trips for
 
 Indexed compares each value with its base year. For example, if fare recovery rises from 20% in the base year to 25%, the index is 125% and the change is +25%.
 
-The ridership chart uses solid lines for all fiscal years. [NJ Transit’s budget responses](../data/derived/README.md#annual-counts-from-budget-responses) supply bus ridership for FY2018–25, including contracted routes, and rail and light rail ridership for FY2018–22. The detailed comparison and June reports supply rail and light rail ridership from FY2023 onward. The explorer skips projections. For example, Route 082 in FY2020 shows the published 43,918 trips even though the monthly averages omit April.
+[NJ Transit’s budget responses](../data/derived/README.md#annual-counts-from-budget-responses) supply bus ridership for FY2018–25, including contracted routes, and rail and light rail ridership for FY2018–22. The detailed comparison and June reports supply rail and light rail ridership from FY2023 onward. The explorer skips projections. For example, Route 082 in FY2020 shows the published 43,918 trips even though the monthly averages omit April.
 
-All full-year trip counts come from NJ Transit or sums of its published counts. For Route 463, the FY2022 budget response reports 48,433 trips in FY2019 and 38,522 in FY2020. Partial-year bus estimates remain separate in the table and CSV.
+The database treats [zero bus trip counts](../data/derived/README.md#zero-bus-trip-counts) as unavailable and checks for positive counts in other reports. The chart leaves gaps when no annual figure is available. Dotted lines lead into the FY2021 and FY2022 estimates for Route 463, the Southern Division, and all bus routes. Both years have 12 months of daily averages. Partial-year estimates stay separate in the table and CSV. A reported 0% fare recovery ratio remains valid.
 
 [Reported fare recovery](../data/derived/README.md#fare-recovery) for lines and light rail divisions runs from FY2018 through FY2026 where available. The comparison and June reports take priority over budget figures. Contract service with no percentage remains blank. NJ Transit published combined ratios for `MNE-ALL` and `MOBO-ALL` through FY2025. The explorer excludes the FY2026 projections. The [comparison CSV](../data/derived/fare_recovery_comparison.csv) lists each budget ratio, its source page, and the figure used.
 

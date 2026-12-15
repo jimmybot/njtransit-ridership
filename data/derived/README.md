@@ -4,7 +4,7 @@ Open `njtransit.sqlite` with SQLite. The data cover FY2018 through FY2026, inclu
 
 The `annual` table holds individual bus routes and commuter rail lines. Each [light rail system](divisions.md#light-rail-divisions) appears in `division_totals` because the reports cover the whole system. For example, Hudson-Bergen Light Rail has no separate ridership figure for 8th Street–Hoboken.
 
-Use `annual_observations` to query all three modes together. It has one row per mode, code, and fiscal year. The `level` column is `line` for bus and commuter rail and `division` for light rail. The view contains 2,430 reported annual trip counts and 2,024 published recovery ratios. Another 103 rows have only partial trip estimates. The database keeps the partial amounts in `partial_ridership` and leaves `ridership` null.
+Use `annual_observations` to query all three modes together. It has one row per mode, code, and fiscal year. The `level` column is `line` for bus and commuter rail and `division` for light rail. The view contains 2,330 reported annual trip counts, two annual estimates, and 2,024 published recovery ratios. Another 32 rows have only partial trip estimates. The database keeps the partial amounts in `partial_ridership` and leaves `ridership` null.
 
 For the full series shown in the explorer, use `line_series` for bus and commuter rail and `division_totals` for light rail. The [two combined rail series](#combined-rail-series) overlap their individual lines. **Use `annual` for additive line counts** or read the mode and division totals directly.
 
@@ -20,15 +20,15 @@ The [summary CSV](ridership_summaries.csv) and SQLite view `ridership_summaries`
 
 The [FY2026 ridership shares](divisions.md#fy2026-ridership-shares) show each division’s percentage of trips on its mode. Atlantic City counts as its own rail division.
 
-**Bus and commuter rail** use the [fixed line assignments](divisions.md) for every year. The build loads [divisions.csv](divisions.csv) into `line_divisions`, keyed by `mode` and `code` as text. Greenville belongs to Northern throughout. Shared routes contribute once. Four unassigned bus codes have only blanks or partial zeros.
+**Bus and commuter rail** use the [fixed line assignments](divisions.md) for every year. The build loads [divisions.csv](divisions.csv) into `line_divisions`, keyed by `mode` and `code` as text. Greenville belongs to Northern throughout. Shared routes contribute once. Four unassigned bus codes have no usable trip counts.
 
-Bus and commuter rail division totals sum available full-year line counts. `lines_with_ridership` counts those lines, including explicitly reported zeros. Every division now has a full year of published counts in FY2018–26. The commuter rail [source and line breakdown](#rail-and-light-rail) change in FY2023.
+Bus and commuter rail division totals sum available annual line counts and estimates. `lines_with_ridership` counts contributing lines. The Southern Division and all-bus totals for FY2021 and FY2022 carry the `estimated` label because they include [Route 463 estimates](#zero-bus-trip-counts). The commuter rail [source and line breakdown](#rail-and-light-rail) change in FY2023.
 
 **Light rail** uses the system figures directly. The `division_code` field identifies `HBLR`, `NLR`, and `RIVER`. Each system retains reported trips and fare recovery ratios for all nine years. The `division_totals` table records the sources in `ridership_source` and `recovery_source`. The `lines_with_ridership` field is blank for light rail divisions and whole modes.
 
 For all three modes, the divisions sum to the mode total in every year. Avoid adding a whole mode to its divisions or a division to its member lines. Bus and commuter rail division recovery ratios cannot be calculated from line percentages alone.
 
-**FY2026 has narrower bus coverage.** The FY2025 total includes 264 routes. The June FY2026 report covers 226. The 38 routes absent in FY2026 accounted for 3,120,960 trips in FY2025. Changes in the totals therefore reflect both ridership and coverage. The FY2026 projection in the FY2027 budget response is excluded.
+**FY2026 has narrower bus coverage.** The FY2025 total includes 259 routes and FY2026 includes 225. Only 223 have counts in both years. The 36 routes missing from FY2026 accounted for 3,120,961 trips in FY2025. Routes 012 and 016 first contribute in FY2026. Changes in the totals therefore reflect both ridership and coverage. The FY2026 projection in the FY2027 budget response is excluded.
 
 ## Coverage and gaps
 
@@ -36,22 +36,22 @@ The table counts bus routes, commuter rail lines, and light rail divisions with 
 
 | Fiscal year | Bus routes with trips | Rail lines or groups with trips | Light rail divisions with trips | Bus ratios | Rail ratios | Light rail ratios |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 2018 | 258 | 8 | 3 | 200 | 8 | 3 |
-| 2019 | 258 | 8 | 3 | 199 | 8 | 3 |
-| 2020 | 258 | 8 | 3 | 201 | 8 | 3 |
-| 2021 | 264 | 8 | 3 | 210 | 8 | 3 |
-| 2022 | 263 | 8 | 3 | 210 | 8 | 3 |
-| 2023 | 264 | 11 | 3 | 213 | 8 | 3 |
-| 2024 | 264 | 11 | 3 | 226 | 13 | 3 |
-| 2025 | 264 | 11 | 3 | 227 | 13 | 3 |
-| 2026 | 226 | 11 | 3 | 226 | 11 | 3 |
+| 2018 | 244 | 8 | 3 | 200 | 8 | 3 |
+| 2019 | 244 | 8 | 3 | 199 | 8 | 3 |
+| 2020 | 246 | 8 | 3 | 201 | 8 | 3 |
+| 2021 | 244 | 8 | 3 | 210 | 8 | 3 |
+| 2022 | 249 | 8 | 3 | 210 | 8 | 3 |
+| 2023 | 250 | 11 | 3 | 213 | 8 | 3 |
+| 2024 | 260 | 11 | 3 | 226 | 13 | 3 |
+| 2025 | 259 | 11 | 3 | 227 | 13 | 3 |
+| 2026 | 225 | 11 | 3 | 226 | 11 | 3 |
 
 - **FY2018** has 260,567,430 trips across the three modes, matching [the FY2022 response, p. 23](../raw/NJT_response_2022.pdf#page=23). The older monthly and quarterly records cover January–June only. They remain in `periods`.
-- **Route 463** has [48,433 trips for FY2019 and 38,522 for FY2020](../raw/NJT_response_2022.pdf#page=22). Those counts replace estimates of 48,387 and 37,930. No annual estimates remain.
+- **Route 463** has [48,433 trips for FY2019 and 38,522 for FY2020](../raw/NJT_response_2022.pdf#page=22). Those counts replace estimates of 48,387 and 37,930. FY2021 and FY2022 use estimates.
 - **FY2023 onward** uses eleven commuter rail lines. Port Jervis first appears separately in FY2023.
-- **FY2023** includes published counts for 17 buses with dashes in the FY2023–24 comparison, including six positive Monmouth County figures.
+- **FY2023** has 17 buses with dashes in the FY2023–24 comparison. The budget responses supply six positive Monmouth County counts. The other eleven remain gaps.
 - **FY2024–25** has 13 rail ratios covering eleven detailed lines and two combined groups. The combined ratios come directly from NJ Transit. Their FY2026 projections are excluded.
-- **Historical-only bus IDs** include 55 with partial estimates and seven with no usable day averages (216, 348, 660, 666, 667, 689, and 970). SQLite retains all 333 bus codes. The explorer shows 271 routes with at least one annual figure, including explicitly reported zeros.
+- **Bus routes** include 266 with an annual figure, 12 with only partial estimates, and 55 with no usable trip counts. SQLite retains all 333 bus codes for source and division lookups. The explorer lists the 266 routes with annual figures.
 
 ## Annual counts from budget responses
 
@@ -110,7 +110,7 @@ A sum requires both counts for the same year. A missing count leaves a gap, and 
 
 ### Annual bus counts
 
-The five appendices agree wherever they overlap. Their 3,894 bus observations supply 2,092 distinct route-year counts. The build prefers the latest appendix with an actual value because these tables cover both direct and contracted service. All versions remain in `annual_reports`. The original comparison and June reports give different numeric counts for 17 entries.
+The five appendices agree wherever they overlap. Their 3,894 bus observations cover 2,092 distinct route-years, including 1,993 with positive counts. The build prefers the latest appendix with a positive actual because these tables cover both direct and contracted service. All versions remain in `annual_reports`. The original comparison and June reports give different numeric counts for 17 entries.
 
 | Fiscal year | Bus codes with conflicting counts |
 | --- | --- |
@@ -118,15 +118,27 @@ The five appendices agree wherever they overlap. Their 3,894 bus observations su
 | 2024 | 002, 022, 088, 830, 831, 832, 834, 836, 837, 838, 986 |
 | 2025 | 002, 088, 353, 986 |
 
-For example, the FY2027 response reports 582,200 trips on 002 for FY2025, while the June comparison lists 505,471. Only the first value enters the totals. Reported zeros can disagree with monthly estimates, including 878 in FY2022. Check `periods` for the underlying averages.
+For example, the FY2027 response reports 582,200 trips on 002 for FY2025, while the June comparison lists 505,471. Only the first value enters the totals.
 
-**Route 082 in FY2020** had 43,135 estimated trips across 11 months. April 2020 has blank daily averages. [The FY2023 response, p. 15](../raw/NJT_response_2023.pdf#page=15) reports 43,918 trips for the year. The difference cannot be assigned to April because the other months were estimates. The appendices resolve 15 of the 16 bus records with 11 usable months. Code 007 in FY2022 still lacks July 2021 and has no published annual count. Its 19,028 trips remain a partial estimate.
+**Route 082 in FY2020** had 43,135 estimated trips across 11 months. April 2020 has blank daily averages. [The FY2023 response, p. 15](../raw/NJT_response_2023.pdf#page=15) reports 43,918 trips for the year. The difference cannot be assigned to April because the other months were estimates. The appendices resolve 14 of the 16 bus records with 11 usable months. Routes 007 and 878 in FY2022 both lack July 2021. Their 19,028 and 1,197 trips remain partial estimates.
+
+### Zero bus trip counts
+
+An annual zero alone cannot establish whether a bus ran or how many passengers it carried. For example, [Appendix A, p. 32](../raw/NJT_response_2025.pdf#page=32) prints zeros for 008 and 009 in FY2021–23. The [A&C stabilization plan](../raw/bus-zero-references-2026-12-14/ac-and-one-2023-09-29.html.gz) identifies them as new NJ Transit routes replacing A&C 33 and 31 on October 28, 2023. Likewise, the [June comparison, p. 1](../raw/FY26%20%20FY25%20RIDERSHIP%20-%20BUS.pdf#page=1) gives 012 zero trips in FY2025. The [Bayonne announcement](../raw/bus-zero-references-2026-12-14/bayonne-2025-11-17.html.gz) dates the start of Route 12 to December 1, 2025. We leave earlier years blank and do not assign predecessor trips to these codes.
+
+The [build](../build.py) excludes zero bus route counts before ranking annual sources. It preserves each zero in `annual_reports` with `selected=0` and a note. If no positive count remains, the build checks the selected monthly records. It keeps individual zero months within a positive subtotal, but treats an entirely zero subtotal as missing. Original periods remain available in `periods`. This rule applies only to bus route ridership. Fare recovery is selected independently.
+
+The previous selection included 101 annual zeros across 33 bus routes. The budget responses supplied 99 and the June FY2026 report supplied two. Three now have annual replacements. The other 98 remain gaps in the annual series, including five with positive partial estimates. Separately, 76 zero-only partial subtotals are now missing.
+
+- **353, FY2025.** The [FY2027 appendix, p. 34](../raw/NJT_response_2027.pdf#page=34) prints zero. Both June reports show one trip ([FY2025, p. 4](../raw/FY25%20%26%20FY24%20RIDERSHIP%20-%20BUS.pdf#page=4), [FY2026, p. 5](../raw/FY26%20%20FY25%20RIDERSHIP%20-%20BUS.pdf#page=5)). The build uses the later report once.
+- **463, FY2021 and FY2022.** [Appendix A, p. 33](../raw/NJT_response_2025.pdf#page=33) prints two zeros. All 24 months have positive daily-average estimates in the [2020](../raw/Average%20by%20Month%202020.pdf#page=13), [2021](../raw/Average%20by%20Month%202021.pdf#page=5), and [2022](../raw/Average%20by%20Month%202022.pdf#page=5) monthly reports. The fiscal-year sums are 18,253 and 24,998 estimated trips. See `periods.location` for each month's pages.
+- **084, FY2023–24.** NJ Transit [lists 084 under O.N.E. Bus](../raw/route-references-2026-12-14/private-carriers.html.gz) in the Hudson County table. The [084 route history](../raw/route-references-2026-12-14/routes-1-99.html.gz) places both years under contract. [July–October 2022, pp. 9 and 16](../raw/Average%20by%20Month%202022.pdf#page=9) support a partial FY2023 estimate of 417,486 trips. Neither year has a usable annual count.
 
 ## How figures were combined
 
 All 24 PDFs and the workbook at the top level of [the source archive](../raw/README.md) feed the database. The [source inventory](../raw/sources.csv) records their origins and checksums. The subdirectories hold source files for separate lookups and reviews. Source filenames, page numbers or workbook ranges, and original service labels where available are in `annual_reports` and `periods`. Both tables preserve overlapping sources. The `selected` flag identifies which records feed the derived series. The combined rail groups have no selected ridership record in years with detailed reports. Their published recovery ratios remain eligible.
 
-1. Use the [budget response rules](#annual-counts-from-budget-responses) for published trips. Prefer budget responses for buses and detailed reports for rail and light rail when both are available. Prefer the latest source within each set. Keep explicit zeros. Treat blanks and annual comparison dashes as unavailable. For [fare recovery](#fare-recovery), use detailed reports first for every mode.
+1. Use the [budget response rules](#annual-counts-from-budget-responses) for published trips. Prefer budget responses for buses and detailed reports for rail and light rail when both are available. Prefer the latest source within each set. Treat blanks, annual comparison dashes, and [zero bus trip counts](#zero-bus-trip-counts) as unavailable. For [fare recovery](#fare-recovery), use detailed reports first for every mode.
 2. For earlier periods multiply the average weekday, Saturday, and Sunday trips by their respective calendar day counts, including leap days. Round the combined month or quarter to a whole trip, then sum the periods. Rounded inputs, holidays, changing schedules, and service suspensions can affect these estimates. Only 12 covered months qualify as an annual estimate. There is no extrapolation or interpolation.
 3. In monthly bus PDFs a dash is treated as accounting-format zero. A blank daily average makes the month incomplete. The parser reunites columns split across PDF pages and counts identical repeated rows once. For routes 002, 010, 022, 023, 088, and 119, prefer the private carrier workbook when both sources supply a complete month. It generally has more precise averages. The records can differ, so the two counts are never added.
 4. Use three-digit bus codes across reports. Descriptions are often cut short in the source and the explorer expands selected names for readability. Rail services use the detailed report codes where the service matches and two separate codes for earlier combined groups. River LINE and Southern Light Rail share the code RIVER.

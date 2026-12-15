@@ -88,7 +88,7 @@ export function load() {
 		// The SQL order already sorts individual lines. Show totals first, then divisions.
 		const summaries = [...lines.values()].filter((l) => l.kind !== 'line');
 		summaries.sort((a, b) => summaryOrder.indexOf(a.code) - summaryOrder.indexOf(b.code));
-		// Require one full year, including an explicit zero. Keep all years for eligible lines.
+		// Require one annual count or estimate. Keep gaps for eligible lines.
 		const routes = [...lines.values()].filter(
 			(l) => l.kind === 'line' && l.years.some((y) => y.trips !== null)
 		);
