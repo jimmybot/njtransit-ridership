@@ -109,7 +109,7 @@ def render(original):
         elif (full.get(code) != row["after"]["tooltip_entry"]
               or buses[code]["name"] != row["after"]["division_lookup_name"]):
             raise ValueError(f"Full name changed outside the picker review for bus {code}")
-        # Without a picker override, the explorer derives a label from the report.
+        # The original picker labels now serve as search aliases and fallbacks.
         picker.setdefault(code, row["before"]["picker"])
         update(picker, code, row, "picker")
 
@@ -137,7 +137,7 @@ def main():
         print("Would update" if args.check else "Updated", path.relative_to(DATA.parent))
     if args.check and pending:
         return 1
-    print("Verified All Schedules and 29 picker labels, including 19 full names.")
+    print("Verified All Schedules, 29 short labels, and 19 full names.")
     return 0
 
 

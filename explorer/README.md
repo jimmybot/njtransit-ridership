@@ -22,7 +22,7 @@ Choose ridership or fare recovery, then choose a chart view. Hover, focus, or ta
 
 The table and CSV keep the original annual values in every view.
 
-Hover over a shortened label in the picker, chart legend, or table header for half a second to see the full line name. Keyboard focus also shows the name on picker and legend buttons. Press Escape to dismiss it. Labels that already show the full name or have no longer description skip the tooltip.
+The route picker shows full bus names and lets them wrap. The chart legend and table headers use compact labels such as **Bus 009**. Hover over a number for half a second or focus a legend button with the keyboard to see the full name. Press Escape to dismiss the tooltip.
 
 ## Ridership totals
 
@@ -84,7 +84,7 @@ For example, `?lines=rail-MOBO-ALL,rail-MOBO-HOB,rail-MOBO-NYP` shows the combin
 
 ## Line names
 
-The December 13, 2026 [All Schedules update](../data/derived/README.md#bus-route-names) corrected 29 labels in the route picker and 19 full names used for search and tooltips. For example, search for “West Side Avenue” to find 009 Montgomery St – West Side Ave. From the repository root, run `python3 data/apply_bus_names.py --check` to verify the saved sources and labels offline.
+The picker and tooltips use the same full name. Search also matches the original report descriptions and the short names from the [All Schedules review](../data/derived/README.md#bus-route-names). For example, searching for “Montgomery St – West Side Ave” finds **009 Montgomery Street – West Side Avenue**, and “Freehold” still finds **131 Sayreville – New York**. From the repository root, run `python3 data/apply_bus_names.py --check` to verify the saved sources and labels offline.
 
 Many bus descriptions in the ridership reports end after 16 characters. The [tooltip names](src/lib/bus-names.json) expand these descriptions using NJ Transit's [FY 2019–22](https://pub.njleg.gov/publications/budget/governors-budget/2023/NJT_response_2023.pdf#page=15) and [FY 2021–24](https://pub.njleg.gov/publications/budget/governors-budget/2025/NJT_response_2025.pdf#page=32) ridership tables, [bus schedules](https://www.njtransit.com/all-schedules-to), and [New York route list](https://www.njtransit.com/getting-new-york-bus). Historical names also draw on the [route 95 notice](https://www.njtransit.com/press-releases/nj-transit-proposes-discontinuation-bus-route-95) and [July 2022 service schedule](https://www.njtransit.com/independence-day-7422).
 

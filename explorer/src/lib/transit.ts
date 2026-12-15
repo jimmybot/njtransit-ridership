@@ -69,6 +69,7 @@ export function seriesColor(index: number) {
 	return palette[index] ?? `hsl(${(index * 137.508) % 360} 64% 39%)`;
 }
 
+// The All Schedules replay maintains these short names for search and as fallbacks.
 const names: Record<string, string> = {
 	'002': 'Jersey City – Journal Sq',
 	'006': 'Ocean Ave – Journal Sq',
@@ -112,31 +113,22 @@ const names: Record<string, string> = {
 	'880': 'Morristown – Dover – Rockaway'
 };
 
-export function displayName(line: Line) {
-	if (line.kind !== 'line' || line.mode !== 'bus' || line.name.startsWith('Route '))
-		return line.name;
+export function shortBusName(line: Line) {
 	if (names[line.code]) return names[line.code];
-	// The budget appendices use mixed-case route names without the June report's length limit.
-	if (line.name !== line.name.toUpperCase()) return fullBusNames[line.code] ?? line.name;
-	// The released route descriptions are often clipped to 16 characters.
-	const label = line.name
+	if (line.name !== line.name.toUpperCase()) return line.name;
+	return line.name
 		.toLowerCase()
 		.replace(/\b\w/g, (c) => c.toUpperCase())
 		.replace(/\b(nj|ny|jsq|ikea|patco|go\d+)\b/gi, (w) => w.toUpperCase())
 		.replace(/\s*-+\s*/g, ' – ')
 		.replace(/ – $/, '');
-	const clipped =
-		line.name.length >= 16 &&
-		!/(YORK|AVENUE|STREET|NEWARK|MALL|CROSSTOWN|MALLORY|CLIFFS|PASSAIC|RINGWOOD|GLASSBORO|SEASONAL|PATERSON)$/.test(
-			line.name
-		);
-	return label + (clipped ? '…' : '');
 }
 
 // The reports truncate bus names. Keep the published labels and CSV data unchanged.
 const fullBusNames: Record<string, string> = busNames;
 export function fullName(line: Line) {
-	return line.mode === 'bus' ? (fullBusNames[line.code] ?? displayName(line)) : line.name;
+	if (line.mode !== 'bus' || line.kind !== 'line') return line.name;
+	return fullBusNames[line.code] ?? shortBusName(line);
 }
 
 export const number = (n: number) => n.toLocaleString('en-US');

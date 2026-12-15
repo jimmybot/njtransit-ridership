@@ -109,7 +109,9 @@ test('Back and Forward keep searches with their selector tabs', async ({ page })
 	await page.goBack();
 	await expect(page).toHaveURL('/bus');
 	await expect(search).toHaveValue('001');
-	await expect(page.getByRole('button', { name: '001 Newark', exact: true })).toBeVisible();
+	await expect(
+		page.getByRole('button', { name: '001 Newark – Jersey City', exact: true })
+	).toBeVisible();
 	await page.goForward();
 	await expect(page).toHaveURL('/train');
 	await expect(search).toHaveValue('Northeast');
@@ -237,7 +239,7 @@ test('shows one timetable illustration per selected mode', async ({ page }) => {
 
 test('shares an ordered selection across modes in a fresh tab', async ({ page }) => {
 	await page.goto('/?source=newsletter#chart');
-	await page.getByRole('button', { name: '001 Newark', exact: true }).click();
+	await page.getByRole('button', { name: '001 Newark – Jersey City', exact: true }).click();
 	await page.getByRole('button', { name: 'Rail', exact: true }).click();
 	await page.getByRole('button', { name: 'Montclair-Boonton to Hoboken' }).click();
 	await page.getByRole('button', { name: 'Light rail', exact: true }).click();
@@ -322,7 +324,7 @@ test('falls back to a ridership line chart for unknown settings', async ({ page 
 
 test('undoing consecutive selections preserves Forward history', async ({ page }) => {
 	await page.goto('/');
-	const first = page.getByRole('button', { name: '001 Newark', exact: true });
+	const first = page.getByRole('button', { name: '001 Newark – Jersey City', exact: true });
 	const second = page.getByRole('button', { name: /002 Jersey City/ });
 	const selected = page.locator('.chip-name');
 	await first.click();
@@ -363,7 +365,7 @@ test('restores selections with Back and Forward through removal and clearing', a
 	const selected = page.locator('.chip-name');
 	const empty = page.getByRole('heading', { name: 'Select a line to start' });
 	await expect(empty).toBeVisible();
-	await page.getByRole('button', { name: '001 Newark', exact: true }).click();
+	await page.getByRole('button', { name: '001 Newark – Jersey City', exact: true }).click();
 	await expect(page).toHaveURL('/?lines=bus-001');
 	await expect(selected).toHaveText(['Bus 001']);
 	await page.getByRole('button', { name: /002 Jersey City/ }).click();
@@ -944,12 +946,26 @@ test('counts light rail divisions once and retains their reported fare recovery'
 	expect(rows[9]).toMatch(/^"light_rail","HBLR",.*"2026","15992819","0.105".*"division",$/);
 });
 
-test('finds bus destinations beyond the shortened route labels', async ({ page }) => {
+test('finds full bus names by destination, abbreviation, and report number', async ({ page }) => {
 	await page.goto('/');
-	await page.getByRole('searchbox').fill('Jersey City');
+	const search = page.getByRole('searchbox');
+	await search.fill('Jersey City');
 	await expect(page.getByRole('button', { name: /083 Hackensack/ })).toBeVisible();
-	await expect(page.getByRole('button', { name: /084 N\. Bergen/ })).toBeVisible();
+	await expect(page.getByRole('button', { name: /084 North Bergen/ })).toBeVisible();
 	await expect(page.getByRole('button', { name: /153 Fairview/ })).toHaveCount(0);
+
+	for (const [query, label] of [
+		['Montgomery St – West Side Ave', '009 Montgomery Street – West Side Avenue'],
+		['Freehold', '131 Sayreville – New York'],
+		['372', '034 Market Street'],
+		['364', '163 Ridgewood – New York'],
+		['365', '704 Paterson – Willowbrook Mall'],
+		['397', '704 Paterson – Willowbrook Mall'],
+		['366', '712 Hackensack – Paterson – Willowbrook Mall']
+	]) {
+		await search.fill(query);
+		await expect(page.getByRole('button', { name: label, exact: true })).toBeVisible();
+	}
 });
 
 test('uses reviewed bus names while preserving route IDs and published CSV labels', async ({
@@ -968,14 +984,9 @@ test('uses reviewed bus names while preserving route IDs and published CSV label
 
 	const fullName = 'Montgomery Street – West Side Avenue';
 	await search.fill(fullName);
-	const route = page.getByRole('button', {
-		name: '009 Montgomery St – West Side Ave',
-		exact: true
-	});
-	await route.hover();
-	await expect(page.getByRole('tooltip')).toHaveText(fullName);
-	await route.click();
+	await page.getByRole('button', { name: '009 ' + fullName, exact: true }).click();
 	await expect(page).toHaveURL('/?lines=bus-009');
+	await expect(page.locator('.chip-name')).toHaveText('Bus 009');
 	const pending = page.waitForEvent('download');
 	await page.getByText('Download CSV').click();
 	const download = await pending;
@@ -983,52 +994,69 @@ test('uses reviewed bus names while preserving route IDs and published CSV label
 	expect(csv).toContain('"bus","009","MONTGOMERY ST -","2026","177453"');
 });
 
-test('shows tooltips only for shortened line names', async ({ page }) => {
+test('wraps long bus names without clipping them on a narrow phone', async ({ page }) => {
+	await page.setViewportSize({ width: 320, height: 760 });
+	await page.goto('/bus');
+	await page.getByRole('searchbox').fill('353');
+	const name = page.getByText(
+		'Meadowlands Sports Complex – Secaucus Junction (Special Event Service)',
+		{ exact: true }
+	);
+	await expect(name).toBeInViewport({ ratio: 1 });
+	expect(
+		await name.evaluate((el) => el.clientHeight > parseFloat(getComputedStyle(el).lineHeight))
+	).toBe(true);
+	expect(await page.locator('.lists').evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
+		true
+	);
+});
+
+test('shows full names on number-only chart and table labels without duplicating picker text', async ({
+	page
+}) => {
 	await page.clock.install({ time: '2026-01-01T12:00:00Z' });
-	// The annual table shows line names when comparing two or more routes.
-	await page.goto('/?lines=bus-001');
+	await page.goto('/?lines=bus-001,bus-153');
 	const tooltip = page.getByRole('tooltip');
 	const heading = page.getByRole('heading', { level: 1 });
 	const search = page.getByRole('searchbox');
 	await search.fill('153');
-	const route = page.getByRole('button', { name: /153 Fairview/ });
 	const fullName = 'Fairview – Fort Lee – New York';
+	const route = page.getByRole('button', { name: '153 ' + fullName, exact: true });
+	const chip = page.getByRole('button', { name: 'Remove Bus 153' });
 	await page.clock.pauseAt('2026-01-01T12:01:00Z');
 	await route.hover();
+	await page.clock.runFor(500);
+	await expect(tooltip).toBeHidden();
+	await page.getByRole('button', { name: 'Clear search' }).press('Tab');
+	await expect(route).toBeFocused();
+	await page.clock.runFor(500);
+	await expect(tooltip).toBeHidden();
+
+	await chip.hover();
 	await page.clock.runFor(250);
 	await heading.hover();
 	await page.clock.runFor(500);
 	await expect(tooltip).toBeHidden();
 
-	await page.getByRole('button', { name: 'Clear search' }).press('Tab');
-	await expect(route).toBeFocused();
+	await page.getByRole('button', { name: 'Remove Bus 001' }).press('Tab');
+	await expect(chip).toBeFocused();
 	await page.clock.runFor(500);
 	await expect(tooltip).toHaveText(fullName);
 	await page.keyboard.press('Escape');
 	await expect(tooltip).toBeHidden();
 
-	await route.hover();
+	await chip.hover();
 	await page.clock.runFor(499);
 	await expect(tooltip).toBeHidden();
 	await page.clock.runFor(1);
 	await expect(tooltip).toHaveText(fullName);
 	await expect(tooltip).toHaveCSS('color', 'rgb(255, 255, 255)');
 	await expect(tooltip).toHaveCSS('background-color', 'rgb(38, 38, 38)');
-	await route.click();
-	for (const label of [
-		page.getByRole('button', { name: 'Remove Bus 153' }),
-		page.getByRole('table').getByText('Bus 153', { exact: true })
-	]) {
-		await heading.hover();
-		await expect(tooltip).toBeHidden();
-		await label.hover();
-		await page.clock.runFor(500);
-		await expect(tooltip).toHaveText(fullName);
-	}
-	await search.fill('010');
-	await page.getByRole('button', { name: /010 Bayonne – Jersey City/ }).hover();
-	await page.clock.runFor(500);
+	await heading.hover();
 	await expect(tooltip).toBeHidden();
+	await page.getByRole('table').getByText('Bus 153', { exact: true }).hover();
+	await page.clock.runFor(500);
+	await expect(tooltip).toHaveText(fullName);
 	await page.getByRole('button', { name: 'Rail', exact: true }).click();
 	await search.press('Tab');
 	await expect(page.getByRole('button', { name: 'All rail lines' })).toBeFocused();
@@ -1037,14 +1065,12 @@ test('shows tooltips only for shortened line names', async ({ page }) => {
 });
 
 test('places the line tooltip below the label unless it would run off screen', async ({ page }) => {
-	await page.goto('/');
-	// Keep the route visible when resizing, independent of the number of totals.
-	await page.getByRole('searchbox').fill('001');
-	const route = page.getByRole('button', { name: '001 Newark', exact: true });
+	await page.goto('/?lines=bus-001');
+	const chip = page.getByRole('button', { name: 'Remove Bus 001' });
 	const tooltip = page.getByRole('tooltip');
-	await route.hover();
+	await chip.hover();
 	await expect(tooltip).toBeVisible();
-	const { y: top, height } = (await route.boundingBox())!;
+	const { y: top, height } = (await chip.boundingBox())!;
 	const bottom = top + height;
 	expect(await tooltip.evaluate((el) => el.getBoundingClientRect().top)).toBeGreaterThan(bottom);
 
@@ -1286,8 +1312,8 @@ test('compares only matching sets of reporting lines when changing years on a ph
 	await page.setViewportSize({ width: 320, height: 800 });
 	await page.goto('/');
 	await page.getByRole('button', { name: 'Select lines', exact: true }).click();
-	await page.getByRole('button', { name: '001 Newark', exact: true }).click();
-	await page.getByRole('button', { name: /012 Broadway/ }).click();
+	await page.getByRole('button', { name: '001 Newark – Jersey City', exact: true }).click();
+	await page.getByRole('button', { name: /012 Bayonne – Broadway/ }).click();
 	await page.getByRole('button', { name: 'Done' }).click();
 	const summary = page.locator('.summary');
 	const second = page.getByRole('button', { name: 'Remove Bus 012' });
@@ -1484,7 +1510,7 @@ test('edits a shared chart using the header toggle and Escape', async ({ page })
 	const header = page.getByRole('banner');
 	const toggle = header.getByRole('button', { name: 'Select lines', exact: true });
 	const chart = page.getByRole('img');
-	const first = page.getByRole('button', { name: '001 Newark', exact: true });
+	const first = page.getByRole('button', { name: '001 Newark – Jersey City', exact: true });
 	await expect(chart).toBeVisible();
 	await expect(page.getByRole('searchbox')).toBeHidden();
 	await toggle.click();

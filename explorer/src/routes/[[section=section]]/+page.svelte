@@ -9,12 +9,12 @@
 	import type { PageProps } from './$types';
 	import {
 		modes,
-		displayName,
 		fullName,
 		lineCode,
 		lineId,
 		percent,
 		seriesColor,
+		shortBusName,
 		type Mode,
 		type Line,
 		type Metric
@@ -24,7 +24,6 @@
 	import DivisionIcon from '#lib/DivisionIcon.svelte';
 	import DivisionLines from '#lib/DivisionLines.svelte';
 	import Icon from '#lib/Icon.svelte';
-	import { lineTooltip } from '#lib/lineTooltip.js';
 	import Trend from '#lib/Trend.svelte';
 	import './explorer.css';
 
@@ -109,10 +108,7 @@
 	let filtered = $derived.by(() => {
 		const q = query.toLowerCase().trim();
 		const matches = lines.filter((l) =>
-			[lineCode(l), l.name, displayName(l), fullName(l), aliases(l)]
-				.join(' ')
-				.toLowerCase()
-				.includes(q)
+			[lineCode(l), l.name, fullName(l), aliases(l)].join(' ').toLowerCase().includes(q)
 		);
 		return [
 			{ label: 'Totals', items: matches.filter((l) => l.kind !== 'line') },
@@ -135,6 +131,7 @@
 	}
 
 	function aliases(line: Line) {
+		if (line.mode === 'bus' && line.kind === 'line') return shortBusName(line);
 		const other: Record<string, string> = {
 			'11000': 'N.E.C.',
 			'13000': 'N.J.C.L.',
@@ -367,11 +364,9 @@
 						</div>
 						{#each group.items as line (line.code)}
 							{@const color = colors.get(lineId(line))}
-							{@const name = displayName(line)}
 							{@const share = divisionShare(line)}
 							<button
 								class={['route', { aggregate: line.kind !== 'line' }]}
-								{@attach lineTooltip(line, name)}
 								aria-pressed={!!color}
 								aria-describedby={share ? `share-${line.code}` : undefined}
 								style:--series={color}
@@ -387,7 +382,7 @@
 										<span>{lineCode(line)}</span>
 									</span>
 								{/if}
-								<span>{name}</span>
+								<span>{fullName(line)}</span>
 								<span class="checkmark">
 									{#if color}<Icon name="check" size={14} />{/if}
 								</span>

@@ -146,7 +146,9 @@ All 24 PDFs and the workbook at the top level of [the source archive](../raw/REA
 
 ## Bus route names
 
-On December 13, 2026, we applied the [reviewed All Schedules changes](../review/bus-names-2026-12-13/README.md) across all fiscal years. **29 routes got new picker labels.** For 19 of them, we also updated the explorer’s full name and the `name` column in [divisions.csv](divisions.csv). The other 10 already had the correct full name. For example, 009 now shows **Montgomery St – West Side Ave** in the picker and **Montgomery Street – West Side Avenue** in search and tooltips. SQLite and the explorer’s CSV export retain `MONTGOMERY ST -`.
+The picker displays the full name used in tooltips and wraps it to fit. For example, 009 appears as **Montgomery Street – West Side Avenue**. Search also accepts the short label **Montgomery St – West Side Ave** and the original report description `MONTGOMERY ST -`. SQLite and the explorer’s CSV export retain the report description.
+
+The [December 13, 2026 All Schedules review](../review/bus-names-2026-12-13/README.md) updated 29 short labels across all fiscal years. For 19 of them, it also updated the explorer’s full name and the `name` column in [divisions.csv](divisions.csv). The other 10 already had the correct full name. The reviewed short labels remain available for search and as fallbacks for routes without a separate full name.
 
 ### Reproduce the update
 
