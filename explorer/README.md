@@ -149,6 +149,8 @@ bun run preview:worker
 
 Stop the local preview with Ctrl+C. Run `bun run deploy` to rebuild and publish the `njtransit-ridership` Worker using [wrangler.jsonc](wrangler.jsonc).
 
+Open [`/version`](https://njridership.jimmybot.com/version) to see the deployed build’s full Git commit hash as plain text. The build reads `git rev-parse HEAD` from the checkout. Commit changes before deploying so the hash identifies the code you publish.
+
 The [SvelteKit Cloudflare adapter](https://svelte.dev/docs/kit/adapter-cloudflare) builds the Worker and its static assets in `.svelte-kit/cloudflare/`. The raw reports, review archives, and database stay outside the deployment. Rebuild and redeploy after updating the data.
 
 See [coverage, source selection, and database rebuild instructions](../data/derived/README.md) for the fiscal year definitions, historical estimation method, and known gaps.

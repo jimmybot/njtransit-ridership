@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { link_check } from '@mdsvex/plugin-link-check';
 import { page_data } from '@mdsvex/plugin-page-data';
 import { numbering } from '@mdsvex/plugin-numbering';
@@ -58,6 +59,9 @@ export default defineConfig({
 		}),
 
 		sveltekit({
+			version: {
+				name: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()
+			},
 			compilerOptions: {
 				// Force runes mode for the project, except for libraries. Can be removed in svelte 6.
 				runes: ({ filename }) =>
