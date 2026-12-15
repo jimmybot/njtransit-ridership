@@ -8,6 +8,8 @@ import openpyxl
 import pdfplumber
 from openpyxl.utils import get_column_letter
 
+PRIVATE_CARRIER_WORKBOOK = "Bus-by-month-private-carrier-2018-2022.xlsx"
+
 
 @cache
 def _day_counts(year, month, months):
@@ -92,7 +94,7 @@ def periods(raw: Path):
     with pdfplumber.open(lrt) as document:
         yield from _quarters(document.pages[0].extract_table(), lrt.name)
 
-    private = raw / "Bus-by-month-private-carrier-2018-2022.xlsx"
+    private = raw / PRIVATE_CARRIER_WORKBOOK
     book = openpyxl.load_workbook(private, read_only=True, data_only=True)
     try:
         for sheet in book:

@@ -508,9 +508,10 @@
 		</p>
 		<h3>Reported ridership</h3>
 		<p>
-			NJ Transit's budget responses supply annual bus counts where available and rail and light rail
-			counts for FY 2018–22. The explorer excludes projections. Other annual counts come from the FY
-			2023–24 comparison and June reports through FY 2026.
+			NJ Transit's budget responses supply most annual bus counts and the rail and light rail counts
+			for FY 2018–22. The explorer excludes projections. Other annual counts come from the FY
+			2023–24 comparison and June reports through FY 2026. For Routes 22 and 23 in FY 2023, we use
+			the comparison because its counts better match the available monthly records.
 		</p>
 		<p>
 			For FY 2018–22, NJ Transit reported Morristown and Gladstone together (MNE-ALL) and both
@@ -519,17 +520,21 @@
 			The two sources give different rail totals for the same years, so use care when comparing FY
 			2022 with FY 2023.
 		</p>
-		<h3>Partial years and gaps</h3>
+		<h3>Estimates, partial years, and gaps</h3>
+		<p>
+			In FY 2021 and FY 2022, the budget counts for Routes 2, 10, 22, 23, 88, and 119 conflict with
+			NJ Transit's monthly records. Route 463 shows zero trips despite riders in every month. For
+			all seven routes, we estimated trips from 12 months of weekday, Saturday, and Sunday averages.
+			Dotted lines mark these estimates and the division and all-bus totals that include them.
+		</p>
 		<p>
 			Annual records begin in FY 2018. Some bus reports list zero trips before a route began or when
 			other records show riders. The explorer treats these zeros as missing and checks other reports
 			for a count. A gap alone cannot tell us whether a route was in service.
 		</p>
 		<p>
-			The chart shows only routes with at least one annual figure. For Route 463 in FY 2021 and FY
-			2022, we estimated trips from all 12 months of daily averages. Those estimates also contribute
-			to the Southern Division and all-bus totals. Select a partial entry in the table to see the
-			months covered and their estimated subtotal.
+			The chart shows only routes with at least one annual figure. Select a partial entry in the
+			table to see the months covered and their estimated subtotal.
 		</p>
 		<h3>Fare recovery</h3>
 		<p>

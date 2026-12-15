@@ -39,13 +39,13 @@
 	let multi = $derived(lines.length > 1);
 	let plotted = $derived(series.filter((item) => item.included));
 	const estimateNoteId = $props.id();
-	let hasModeEstimate = $derived(
-		metric === 'ratio' &&
-			plotted.some(
-				({ line, points }) =>
-					line.kind === 'mode' &&
+	let showEstimateNote = $derived(
+		plotted.some(({ line, points }) =>
+			metric === 'trips'
+				? line.mode === 'bus' && points.some((p) => p.estimate && p.top !== null)
+				: line.kind === 'mode' &&
 					points.some((p) => p.year === 2026 && p.estimate && p.top !== null)
-			)
+		)
 	);
 	let countLabel = $derived(counted.some((line) => line.kind !== 'line') ? 'series' : 'lines');
 	let hasOverlap = $derived(!indexed && metric === 'trips' && counted.length < lines.length);
@@ -301,7 +301,7 @@
 			<svg
 				viewBox={`0 -14 ${width} ${plotHeight + 48}`}
 				role="img"
-				aria-describedby={hasModeEstimate ? estimateNoteId : undefined}
+				aria-describedby={showEstimateNote ? estimateNoteId : undefined}
 				aria-label={(stacked ? 'Stacked ridership' : metrics[metric] + (indexed ? ' index' : '')) +
 					' by fiscal year. ' +
 					columns.map((col) => columnLabel(col.index)).join(', ')}
@@ -418,10 +418,15 @@
 				</div>
 			{/if}
 		</div>
-		{#if hasModeEstimate}
+		{#if showEstimateNote}
 			<p class="footnote" id={estimateNoteId}>
-				* Dotted lines show FY 2026 estimates using the FY 2025 percentage-point gap between board
-				and OPRA figures.
+				{#if metric === 'trips'}
+					* Dotted lines mark FY 2021 and FY 2022 bus ridership estimates based on 12 months of
+					daily averages.
+				{:else}
+					* Dotted lines show FY 2026 estimates using the FY 2025 percentage-point gap between board
+					and OPRA figures.
+				{/if}
 			</p>
 		{/if}
 	{:else if indexed && series.some((s) => s.points.some((p) => p.value !== null))}

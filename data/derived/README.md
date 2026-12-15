@@ -4,7 +4,7 @@ Open `njtransit.sqlite` with SQLite. The data cover FY2018 through FY2026, inclu
 
 The `annual` table holds individual bus routes and commuter rail lines. Each [light rail system](divisions.md#light-rail-divisions) appears in `division_totals` because the reports cover the whole system. For example, Hudson-Bergen Light Rail has no separate ridership figure for 8th Street–Hoboken.
 
-Use `annual_observations` to query all three modes together. It has one row per mode, code, and fiscal year. The `level` column is `line` for bus and commuter rail and `division` for light rail. The view contains 2,330 reported annual trip counts, two annual estimates, and 2,024 published recovery ratios. Another 32 rows have only partial trip estimates. The database keeps the partial amounts in `partial_ridership` and leaves `ridership` null.
+Use `annual_observations` to query all three modes together. It has one row per mode, code, and fiscal year. The `level` column is `line` for bus and commuter rail and `division` for light rail. The view contains 2,318 reported annual trip counts, 14 annual estimates, and 2,024 published recovery ratios. Another 32 rows have only partial trip estimates. The database keeps the partial amounts in `partial_ridership` and leaves `ridership` null.
 
 For the full series shown in the explorer, use `line_series` for bus and commuter rail and `division_totals` for light rail. The [two combined rail series](#combined-rail-series) overlap their individual lines. **Use `annual` for additive line counts** or read the mode and division totals directly.
 
@@ -22,7 +22,7 @@ The [FY2026 ridership shares](divisions.md#fy2026-ridership-shares) show each di
 
 **Bus and commuter rail** use the [fixed line assignments](divisions.md) for every year. The build loads [divisions.csv](divisions.csv) into `line_divisions`, keyed by `mode` and `code` as text. Greenville belongs to Northern throughout. Shared routes contribute once. Four unassigned bus codes have no usable trip counts.
 
-Bus and commuter rail division totals sum available annual line counts and estimates. `lines_with_ridership` counts contributing lines. The Southern Division and all-bus totals for FY2021 and FY2022 carry the `estimated` label because they include [Route 463 estimates](#zero-bus-trip-counts). The commuter rail [source and line breakdown](#rail-and-light-rail) change in FY2023.
+Bus and commuter rail division totals sum available annual line counts and estimates. `lines_with_ridership` counts contributing lines. All three bus divisions and the all-bus totals carry the `estimated` label for FY2021 and FY2022. The [six-route review](#hudson-county-bus-counts) affects Central and Northern, and [Route 463](#zero-bus-trip-counts) affects Southern. The commuter rail [source and line breakdown](#rail-and-light-rail) change in FY2023.
 
 **Light rail** uses the system figures directly. The `division_code` field identifies `HBLR`, `NLR`, and `RIVER`. Each system retains reported trips and fare recovery ratios for all nine years. The `division_totals` table records the sources in `ridership_source` and `recovery_source`. The `lines_with_ridership` field is blank for light rail divisions and whole modes.
 
@@ -110,7 +110,7 @@ A sum requires both counts for the same year. A missing count leaves a gap, and 
 
 ### Annual bus counts
 
-The five appendices agree wherever they overlap. Their 3,894 bus observations cover 2,092 distinct route-years, including 1,993 with positive counts. The build prefers the latest appendix with a positive actual because these tables cover both direct and contracted service. All versions remain in `annual_reports`. The original comparison and June reports give different numeric counts for 17 entries.
+The five appendices agree wherever they overlap. Their 3,894 bus observations cover 2,092 distinct route-years, including 1,993 with positive counts. The build uses 1,979 of these positive counts, preferring the latest appendix because the tables cover both direct and contracted service. The [Hudson County review](#hudson-county-bus-counts) explains the 14 exceptions. All versions remain in `annual_reports`. The original comparison and June reports give different numeric counts for 17 entries.
 
 | Fiscal year | Bus codes with conflicting counts |
 | --- | --- |
@@ -121,6 +121,12 @@ The five appendices agree wherever they overlap. Their 3,894 bus observations co
 For example, the FY2027 response reports 582,200 trips on 002 for FY2025, while the June comparison lists 505,471. Only the first value enters the totals.
 
 **Route 082 in FY2020** had 43,135 estimated trips across 11 months. April 2020 has blank daily averages. [The FY2023 response, p. 15](../raw/NJT_response_2023.pdf#page=15) reports 43,918 trips for the year. The difference cannot be assigned to April because the other months were estimates. The appendices resolve 14 of the 16 bus records with 11 usable months. Routes 007 and 878 in FY2022 both lack July 2021. Their 19,028 and 1,197 trips remain partial estimates.
+
+### Hudson County bus counts
+
+For FY2021 and FY2022 the [six-route review](../review/hudson-bus-ridership-2026-12-14/README.md) found substantial discrepancies between the budget figures and [monthly records](../review/hudson-bus-ridership-2026-12-14/months.csv) for 002, 010, 022, 023, 088, and 119. The build excludes those budget counts and requires 12 positive monthly estimates from the [private-carrier workbook](../raw/Bus-by-month-private-carrier-2018-2022.xlsx) for each replacement. The resulting annual sums have status `estimated`. Original figures, sources, and exclusion reasons remain in `annual_reports`.
+
+For FY2023 the [annual comparison, p. 1](../raw/rail-lightrail-bus-ridership-fare-recovery-ratio-FY23-FY24.pdf#page=1) supplies 537,424 trips for 022 and 16,369 for 023. Both have status `reported`. The [five available months](../review/hudson-bus-ridership-2026-12-14/README.md#fy2023-reported-counts) serve as a cross-check only.
 
 ### Zero bus trip counts
 
@@ -138,7 +144,7 @@ The previous selection included 101 annual zeros across 33 bus routes. The budge
 
 All 24 PDFs and the workbook at the top level of [the source archive](../raw/README.md) feed the database. The [source inventory](../raw/sources.csv) records their origins and checksums. The subdirectories hold source files for separate lookups and reviews. Source filenames, page numbers or workbook ranges, and original service labels where available are in `annual_reports` and `periods`. Both tables preserve overlapping sources. The `selected` flag identifies which records feed the derived series. The combined rail groups have no selected ridership record in years with detailed reports. Their published recovery ratios remain eligible.
 
-1. Use the [budget response rules](#annual-counts-from-budget-responses) for published trips. Prefer budget responses for buses and detailed reports for rail and light rail when both are available. Prefer the latest source within each set. Treat blanks, annual comparison dashes, and [zero bus trip counts](#zero-bus-trip-counts) as unavailable. For [fare recovery](#fare-recovery), use detailed reports first for every mode.
+1. Use the [budget response rules](#annual-counts-from-budget-responses) for published trips. Apply the [Hudson County exclusions](#hudson-county-bus-counts), then prefer budget responses for buses and detailed reports for rail and light rail. Prefer the latest source within each set. Treat blanks, annual comparison dashes, and [zero bus trip counts](#zero-bus-trip-counts) as unavailable. For [fare recovery](#fare-recovery), use detailed reports first for every mode.
 2. For earlier periods multiply the average weekday, Saturday, and Sunday trips by their respective calendar day counts, including leap days. Round the combined month or quarter to a whole trip, then sum the periods. Rounded inputs, holidays, changing schedules, and service suspensions can affect these estimates. Only 12 covered months qualify as an annual estimate. There is no extrapolation or interpolation.
 3. In monthly bus PDFs a dash is treated as accounting-format zero. A blank daily average makes the month incomplete. The parser reunites columns split across PDF pages and counts identical repeated rows once. For routes 002, 010, 022, 023, 088, and 119, prefer the private carrier workbook when both sources supply a complete month. It generally has more precise averages. The records can differ, so the two counts are never added.
 4. Use three-digit bus codes across reports. Descriptions are often cut short in the source and the explorer expands selected names for readability. Rail services use the detailed report codes where the service matches and two separate codes for earlier combined groups. River LINE and Southern Light Rail share the code RIVER.
@@ -217,7 +223,7 @@ ORDER BY year, month;
 
 ## Rebuild and check
 
-From the repository root, use Python 3.10 or newer with SQLite 3.31 or newer. The build reads the raw files, the fixed `data/derived/divisions.csv` lookup, and the [board transcription](../review/mode-fare-recovery/board_actuals.csv). It replaces `njtransit.sqlite`, `ridership_summaries.csv`, `fare_recovery_comparison.csv`, and `data/review/mode-fare-recovery/comparison.csv` after validation.
+From the repository root, use Python 3.10 or newer with SQLite 3.31 or newer. The build reads the raw files, the fixed `data/derived/divisions.csv` lookup, and the [board transcription](../review/mode-fare-recovery/board_actuals.csv). After validation it replaces `njtransit.sqlite`, `ridership_summaries.csv`, `fare_recovery_comparison.csv`, the [mode comparison](../review/mode-fare-recovery/comparison.csv), and the [six-route monthly review](../review/hudson-bus-ridership-2026-12-14/months.csv).
 
 ```sh
 python3 -m venv /tmp/njtransit-venv

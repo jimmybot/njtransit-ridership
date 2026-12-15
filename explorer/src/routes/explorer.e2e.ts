@@ -2,6 +2,8 @@ import { expect, test } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 
 const selectionCount = /^\d+ (?:lines?|totals?|series) selected$/i;
+const busEstimateNote =
+	'* Dotted lines mark FY 2021 and FY 2022 bus ridership estimates based on 12 months of daily averages.';
 
 test('uses the app name for the browser title and main heading', async ({ page }) => {
 	await page.goto('/');
@@ -509,11 +511,12 @@ test('lists totals first and compares the three mode totals', async ({ page }) =
 		.getByRole('region', { name: 'Annual trend' })
 		.getByText(/^\* Dotted lines show FY 2026 estimates/);
 	await expect(estimateNote).toHaveCount(0);
-	// The bus total includes Route 463's full-year estimates for FY 2021 and FY 2022.
+	// Both years include estimates for the six Hudson routes and Route 463.
+	await expect(page.getByText(busEstimateNote)).toBeVisible();
 	await expect(dotted).toHaveCount(2);
 	await expect(page.locator('g[data-line="bus-ALL"] line[stroke-dasharray]')).toHaveCount(2);
 	await expect(page.getByRole('img')).toHaveAccessibleName(
-		/FY 2021 All bus routes estimated 71,551,072.*FY 2022 All bus routes estimated 101,676,073/
+		/FY 2021 All bus routes estimated 74,716,177.*FY 2022 All bus routes estimated 102,655,175/
 	);
 	await page.getByRole('button', { name: 'Fare recovery', exact: true }).click();
 	const cells = (year: number) => page.getByRole('row', { name: 'FY ' + year }).getByRole('cell');
@@ -525,6 +528,7 @@ test('lists totals first and compares the three mode totals', async ({ page }) =
 	await expect(cells(2026)).toHaveText(estimates);
 	await expect(page.locator('.chip b')).toHaveText(estimates);
 	await expect(estimateNote).toBeVisible();
+	await expect(page.getByText(busEstimateNote)).toHaveCount(0);
 	await expect(page.getByRole('img')).toHaveAccessibleDescription(
 		/FY 2025 percentage-point gap between board and OPRA figures/
 	);
@@ -1150,8 +1154,62 @@ test('keeps reported zero fare recovery distinct from a missing ratio when index
 	await expect(page.getByRole('img')).toHaveCount(0);
 });
 
+test('labels and exports the six Hudson bus estimates for FY 2021 and FY 2022', async ({
+	page
+}) => {
+	const estimates = [
+		{ code: '002', 2021: 507865, 2022: 514496 },
+		{ code: '010', 2021: 882950, 2022: 1040515 },
+		{ code: '022', 2021: 412042, 2022: 374174 },
+		{ code: '023', 2021: 15629, 2022: 9067 },
+		{ code: '088', 2021: 724615, 2022: 677969 },
+		{ code: '119', 2021: 886046, 2022: 1325934 }
+	];
+	await page.goto('/?lines=' + estimates.map(({ code }) => 'bus-' + code).join(','));
+	await expect(page.getByRole('img')).toHaveAccessibleDescription(busEstimateNote);
+	await expect(page.getByText(busEstimateNote)).toBeVisible();
+	const pending = page.waitForEvent('download');
+	await page.getByText('Download CSV').click();
+	const download = await pending;
+	const csv = await readFile(await download.path(), 'utf8');
+	for (const { code } of estimates) {
+		await expect(page.locator(`[data-line="bus-${code}"] line[stroke-dasharray]`)).toHaveCount(2);
+	}
+	// The FY 2023 comparison supplies actual annual counts for both routes.
+	expect(csv).toMatch(/^"bus","022",.*"2023","537424",,"reported","12",,,"line"$/m);
+	expect(csv).toMatch(/^"bus","023",.*"2023","16369",,"reported","12",,,"line"$/m);
+	for (const year of [2021, 2022] as const) {
+		const labels = estimates.map(
+			(route) => `Bus ${route.code} estimated ${route[year].toLocaleString('en-US')}`
+		);
+		await page
+			.getByRole('button', { name: `FY ${year} ${labels.join(', ')}`, exact: true })
+			.focus();
+		await expect(page.locator('.summary strong')).toHaveText(
+			year === 2021 ? '3,429,147' : '3,942,155'
+		);
+		for (const route of estimates) {
+			expect(csv).toMatch(
+				new RegExp(
+					`^"bus","${route.code}",.*"${year}","${route[year]}",,"estimated","12",,,"line"$`,
+					'm'
+				)
+			);
+		}
+	}
+});
+
+test('includes the Hudson estimates in the Northern and Central bus totals', async ({ page }) => {
+	await page.goto('/?lines=bus-NORTHERN,bus-CENTRAL');
+	await expect(page.getByText(busEstimateNote)).toBeVisible();
+	await expect(page.getByRole('img')).toHaveAccessibleName(
+		/FY 2021 Northern Division estimated 32,863,626, Central Division estimated 31,750,079, FY 2022 Northern Division estimated 50,098,461, Central Division estimated 41,168,281/
+	);
+});
+
 test('uses published counts and marks full-year estimates for bus 463', async ({ page }) => {
 	await page.goto('/?lines=bus-001');
+	await expect(page.getByText(busEstimateNote)).toHaveCount(0);
 	await expect(page.getByRole('img')).toHaveAccessibleName(/FY 2018 4,247,493, FY 2019 4,283,907/);
 	await expect(page.getByRole('heading', { name: 'Newark', exact: true })).toHaveCount(0);
 	const newark = page.locator('[data-line="bus-001"]');
@@ -1167,6 +1225,7 @@ test('uses published counts and marks full-year estimates for bus 463', async ({
 		/FY 2018 47,805, FY 2019 48,433, FY 2020 38,522, FY 2021 estimated 18,253, FY 2022 estimated 24,998/
 	);
 	await expect(page.locator('[data-line="bus-463"] line[stroke-dasharray]')).toHaveCount(2);
+	await expect(page.getByText(busEstimateNote)).toBeVisible();
 	await expect(
 		page
 			.getByRole('row', { name: /FY 2021/ })

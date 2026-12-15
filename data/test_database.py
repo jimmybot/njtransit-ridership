@@ -39,7 +39,7 @@ class DatabaseTests(unittest.TestCase):
         self.assertEqual(self.db.execute("PRAGMA integrity_check").fetchone(), ("ok",))
         self.assertEqual(self.db.execute("""
             SELECT sum(reported), sum(estimated), sum(partial), sum(ratios) FROM coverage
-        """).fetchone(), (2330, 2, 32, 2024))
+        """).fetchone(), (2318, 14, 32, 2024))
 
     def test_annual_values(self):
         # Include a dash resolved by an annual count, a missing year, and recovery over 100%.
@@ -105,15 +105,17 @@ class DatabaseTests(unittest.TestCase):
             GROUP BY fiscal_year ORDER BY fiscal_year
         """).fetchall(), [
             (2018, 244, 151444700), (2019, 244, 150893698), (2020, 246, 120227679),
-            (2021, 243, 71532819),
-            (2022, 248, 101651075), (2023, 250, 123147168), (2024, 260, 138694273),
+            (2021, 237, 71268777),
+            (2022, 242, 98688022), (2023, 248, 123120061), (2024, 260, 138694273),
             (2025, 258, 141025948),
         ])
         self.assertIsNone(self.db.execute("""
             SELECT r.code, r.fiscal_year FROM annual_reports r
             LEFT JOIN annual a USING (mode, code, fiscal_year)
             WHERE r.mode='bus' AND r.source GLOB 'NJT_response_*.pdf'
-              AND r.metric='ridership' AND r.value > 0 AND
+              AND r.metric='ridership' AND r.value > 0
+              AND NOT (r.fiscal_year IN (2021, 2022) AND r.code IN ('002','010','022','023','088','119'))
+              AND NOT (r.fiscal_year=2023 AND r.code IN ('022','023')) AND
               (a.ridership IS NOT r.value
                OR a.ridership_status IS NOT 'reported' OR (r.selected AND a.ridership_source <> r.source))
         """).fetchone())
@@ -158,10 +160,59 @@ class DatabaseTests(unittest.TestCase):
             AND ((code='084' AND fiscal_year=2023) OR (code='878' AND fiscal_year=2022))
             ORDER BY code
         """).fetchall(), [('084', 4, 417486), ('878', 11, 1197)])
+
+    def test_hudson_bus_estimates(self):
+        # Both copies of each conflicting figure stay in the audit table.
+        workbook = "Bus-by-month-private-carrier-2018-2022.xlsx"
+        expected = [
+            ("002", 2021, 43347, 507865), ("002", 2022, 1290570, 514496),
+            ("010", 2021, 70966, 882950), ("010", 2022, 26282, 1040515),
+            ("022", 2021, 31920, 412042), ("022", 2022, 7620, 374174),
+            ("023", 2021, 797, 15629), ("023", 2022, 23729, 9067),
+            ("088", 2021, 53117, 724615), ("088", 2022, 1581452, 677969),
+            ("119", 2021, 63895, 886046), ("119", 2022, 33400, 1325934),
+        ]
+        self.assertEqual(self.db.execute("""
+            SELECT code, fiscal_year, r.value, a.ridership, count(*), sum(r.selected)
+            FROM annual_reports r JOIN annual a USING (mode, code, fiscal_year)
+            WHERE mode='bus' AND metric='ridership' AND r.note LIKE '%private-carrier%'
+              AND a.ridership_status='estimated' AND a.ridership_source=? AND a.months_covered=12
+            GROUP BY code, fiscal_year, r.value ORDER BY code, fiscal_year
+        """, (workbook,)).fetchall(), [(*row, 2, 0) for row in expected])
+        review = "review/hudson-bus-ridership-2026-12-14"
+        query = (Path(__file__).parent / review / "months.sql").read_text()
+        rows = self.check_export("months.csv", query, review)
+        self.assertEqual(len(rows), 144)
+        self.assertEqual(len({(r[1], r[2]) for r in rows}), 144)
+
+    def test_hudson_bus_comparison(self):
+        comparison = "rail-lightrail-bus-ridership-fare-recovery-ratio-FY23-FY24.pdf"
+        for code, budget, reported in [("022", 6589, 537424), ("023", 20518, 16369)]:
+            with self.subTest(code=code):
+                self.assertEqual(self.db.execute("""
+                    SELECT a.ridership, a.ridership_source, a.ridership_status, r.location
+                    FROM annual a JOIN annual_reports r USING (mode, code, fiscal_year)
+                    WHERE mode='bus' AND code=? AND fiscal_year=2023 AND metric='ridership'
+                      AND selected AND r.source=a.ridership_source AND r.value=a.ridership
+                """, (code,)).fetchone(), (reported, comparison, "reported", "p. 1"))
+                self.assertEqual(self.db.execute("""
+                    SELECT count(*), sum(selected), count(note) FROM annual_reports
+                    WHERE mode='bus' AND code=? AND fiscal_year=2023 AND metric='ridership'
+                      AND source GLOB 'NJT_response_*.pdf' AND value=?
+                """, (code, budget)).fetchone(), (3, 0, 3))
+        self.assertEqual(self.db.execute("""
+            SELECT division, ridership, ridership_status FROM ridership_summaries
+            WHERE mode='bus' AND fiscal_year=2023 AND (division IS NULL OR division='Northern')
+            ORDER BY division
+        """).fetchall(), [(None, 123673854, "sum"), ("Northern", 62373252, "sum")])
+
+    def test_bus_estimated_totals(self):
         self.assertEqual(self.db.execute("""
             SELECT division, fiscal_year, ridership FROM ridership_summaries
             WHERE mode='bus' AND ridership_status='estimated' ORDER BY division, fiscal_year
-        """).fetchall(), [(None, 2021, 71551072), (None, 2022, 101676073),
+        """).fetchall(), [(None, 2021, 74716177), (None, 2022, 102655175),
+                          ('Central', 2021, 31750079), ('Central', 2022, 41168281),
+                          ('Northern', 2021, 32863626), ('Northern', 2022, 50098461),
                           ('Southern', 2021, 10102472), ('Southern', 2022, 11388433)])
 
     def test_rail_appendices(self):
@@ -296,6 +347,8 @@ class DatabaseTests(unittest.TestCase):
                      AND metric='ridership' THEN 0
                 WHEN mode='bus' AND code <> 'TOTAL' AND metric='ridership'
                      AND count(*) FILTER (WHERE value IS NOT 0) = 0 THEN 0
+                WHEN mode='bus' AND metric='ridership' AND fiscal_year IN (2021, 2022)
+                     AND code IN ('002','010','022','023','088','119') THEN 0
                 ELSE 1 END OR
                    count(DISTINCT value) FILTER (
                        WHERE mode='light_rail' OR source NOT GLOB 'NJT_response_*.pdf'

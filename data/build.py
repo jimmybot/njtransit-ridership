@@ -16,7 +16,14 @@ DIVISIONS = OUTPUT.with_name("divisions.csv")
 SUMMARIES = OUTPUT.with_name("ridership_summaries.csv")
 RECOVERY = OUTPUT.with_name("fare_recovery_comparison.csv")
 MODE_RECOVERY = BASE / "review" / "mode-fare-recovery" / "comparison.csv"
+HUDSON_REVIEW = BASE / "review" / "hudson-bus-ridership-2026-12-14"
 YEARS = range(2018, 2027)
+
+# See review/hudson-bus-ridership-2026-12-14. Limit the exception to the
+# reviewed budget editions so a future corrected annual count can supersede it.
+HUDSON_MONTHLY = {
+    (code, fy) for code in ("002", "010", "022", "023", "088", "119") for fy in (2021, 2022)
+}
 
 # Stable display names across reports. The original labels are in annual_reports.
 NAMES = {
@@ -74,6 +81,13 @@ def summarize(mode, code, fy, reports, periods):
         result.update(ridership=trips["value"], ridership_status="reported",
                       months_covered=12, ridership_source=trips["source"])
         return result
+
+    if mode == "bus" and (code, fy) in HUDSON_MONTHLY:
+        if len(periods) != 12 or any(
+            r["source"] != other_history.PRIVATE_CARRIER_WORKBOOK or r["months"] != 1
+            or not r["ridership"] for r in periods
+        ):
+            raise ValueError(f"Expected 12 private-carrier months for bus {code} FY{fy}")
 
     # No extrapolation. Keep any observed subtotal outside the annual field.
     months = set()
@@ -150,6 +164,24 @@ def build_line_divisions(db, annual):
     insert(db, "division_totals", totals)
 
 
+def bus_count_exclusion(row):
+    """Explain why a bus count is ineligible before ranking annual sources."""
+    if row["mode"] != "bus" or row["metric"] != "ridership" or row["code"] == "TOTAL":
+        return None
+    # A zero can precede service or conflict with a positive count elsewhere.
+    if row["value"] == 0:
+        return "Zero bus trips excluded from annual counts. Service or coverage uncertain."
+    if ((row["code"], row["fiscal_year"]) in HUDSON_MONTHLY
+            and row["source"] in {"NJT_response_2023.pdf", "NJT_response_2025.pdf",
+                                  "NJT_response_2026.pdf"}):
+        return "Budget count conflicts with 12 months of private-carrier averages."
+    if (row["fiscal_year"] == 2023 and row["code"] in ("022", "023")
+            and row["source"] in {"NJT_response_2025.pdf", "NJT_response_2026.pdf",
+                                  "NJT_response_2027.pdf"}):
+        return "FY2023–24 comparison used after reviewing the FY2023 budget discrepancy."
+    return None
+
+
 def select_annual_reports(reports):
     """Keep the two rail ridership breakdowns separate. Select ratios independently."""
     detailed_rail = {
@@ -159,13 +191,9 @@ def select_annual_reports(reports):
     }
     candidates = []
     for row in reports:
-        # The bus tables print zeros before service began and even in years
-        # with trips in another report. Exclude them before ranking sources
-        # so a positive annual count or the monthly fallback can still win.
-        if (row["mode"] == "bus" and row["code"] != "TOTAL"
-                and row["metric"] == "ridership" and row["value"] == 0):
+        if reason := bus_count_exclusion(row):
             row["selected"] = 0
-            row["note"] = "Zero bus trips excluded from annual counts. Service or coverage uncertain."
+            row["note"] = reason
         elif (row["mode"] == "rail" and row["metric"] == "ridership"
                 and row["fiscal_year"] in detailed_rail
                 and row["source"].startswith("NJT_response_")):
@@ -270,6 +298,7 @@ def main():
                 SUMMARIES: "SELECT * FROM ridership_summaries ORDER BY mode, division, fiscal_year",
                 RECOVERY: "SELECT * FROM fare_recovery_comparison ORDER BY comparison, fiscal_year, mode, code",
                 MODE_RECOVERY: "SELECT * FROM mode_fare_recovery ORDER BY fiscal_year, mode",
+                HUDSON_REVIEW / "months.csv": (HUDSON_REVIEW / "months.sql").read_text(),
             }
             for path, query in exports.items():
                 with (Path(folder) / path.name).open("w", encoding="utf-8", newline="") as dest:
@@ -284,6 +313,7 @@ def main():
         print(SUMMARIES)
         print(RECOVERY)
         print(MODE_RECOVERY)
+        print(HUDSON_REVIEW / "months.csv")
         print("mode, fiscal year, full years, reported, estimated, partial, missing, ratios")
         for row in db.execute("SELECT * FROM coverage ORDER BY mode, fiscal_year"):
             print(*row)
