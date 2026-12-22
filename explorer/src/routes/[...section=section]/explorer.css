@@ -58,6 +58,7 @@ summary {
 	touch-action: manipulation;
 }
 button:focus-visible,
+select:focus-visible,
 a:focus-visible,
 summary:focus-visible {
 	outline: 3px solid #659feb;
@@ -90,7 +91,6 @@ svg {
 	display: flex;
 	align-items: center;
 }
-.pick-title,
 .history .section-title {
 	align-items: last baseline;
 }
@@ -159,13 +159,44 @@ aside {
 	display: flex;
 	flex-direction: column;
 }
+aside:not(.line-picker) {
+	overflow-y: auto;
+}
 .pick-title {
 	display: flex;
+	align-items: center;
 	justify-content: space-between;
 	gap: 10px;
-	margin: 14px 20px 10px;
+	margin: 10px 18px 14px;
+}
+.view-tabs {
+	display: flex;
+	align-items: stretch;
+	gap: 22px;
+	white-space: nowrap;
+}
+.view-tabs :is(a, h2) {
+	display: flex;
+	align-items: center;
+	min-height: 44px;
+	font-size: 17px;
+	letter-spacing: -0.55px;
+	font-weight: 600;
+	color: var(--blue);
+	border-bottom: 3px solid currentColor;
+	text-decoration: none;
+}
+.view-tabs a:not([aria-current]) {
+	color: var(--muted);
+	border-color: transparent;
+}
+.view-tabs a:not([aria-current]):hover {
+	color: var(--blue);
+	border-color: #c7dfff;
 }
 .clear-all {
+	/* Keep the search field immediately before its results in the tab order. */
+	order: 1;
 	display: inline-flex;
 	align-items: center;
 	gap: 5px;
@@ -175,14 +206,10 @@ aside {
 	padding: 9px 0;
 	white-space: nowrap;
 }
-.clear-all:enabled:hover {
+.clear-all:hover {
 	text-decoration: underline;
 	text-underline-offset: 3px;
 }
-.clear-all:disabled {
-	visibility: hidden;
-}
-aside h2,
 .section-title h2 {
 	font-size: 19px;
 	letter-spacing: -0.55px;
@@ -219,18 +246,19 @@ aside h2,
 	background: var(--blue);
 	box-shadow: 0 2px 3px #10497b26;
 }
-.menu-toggle,
-.done {
-	display: none;
+.search-row {
+	display: flex;
+	gap: 10px;
+	margin: 16px 16px 6px;
 }
 .search {
-	margin: 16px 16px 6px;
+	flex: 1;
+	min-width: 0;
 	padding: 0 11px;
 	gap: 8px;
 	border: 1px solid #d6d6d6;
 	border-radius: 8px;
 	color: #687b94;
-	flex-shrink: 0;
 }
 .search:focus-within {
 	border-color: var(--blue);
@@ -365,6 +393,7 @@ input::-webkit-search-cancel-button {
 	min-width: 0;
 }
 .no-lines {
+	container-type: inline-size;
 	padding: clamp(36px, 7vw, 96px) 18px;
 	text-align: center;
 }
@@ -383,11 +412,51 @@ input::-webkit-search-cancel-button {
 	font-size: 14px;
 	line-height: 1.6;
 	text-wrap: balance;
-	max-width: 48ch;
 	margin: auto;
+}
+.no-lines h2 + p {
+	max-width: 48ch;
+}
+.no-lines p span {
+	display: inline-block;
 }
 .no-lines p svg {
 	vertical-align: -0.25em;
+}
+.start-options {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 16px;
+	margin-bottom: 18px;
+	font-size: 14px;
+	color: var(--muted);
+}
+.start-options :is(a, button) {
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	gap: 8px;
+	min-height: 48px;
+	padding: 0 16px;
+	color: var(--blue);
+	border: 1px solid currentColor;
+	border-radius: 8px;
+	font-size: 16px;
+	font-weight: 600;
+	text-decoration: none;
+}
+.start-options :is(a, button):hover {
+	background: #f0f6ff;
+}
+@container (max-width: 480px) {
+	.start-options {
+		flex-direction: column;
+		gap: 10px;
+	}
+	.start-options :is(a, button) {
+		width: min(100%, 252px);
+	}
 }
 .no-match {
 	padding: 25px 12px;
@@ -572,14 +641,24 @@ article p + p {
 @media (max-width: 860px) {
 	:root {
 		--mast-height: 64px;
-		scroll-padding-top: var(--mast-height);
+		--tab-height: 62px;
+		--navigation-height: calc(var(--mast-height) + var(--tab-height));
+		--gutter: max(3%, (100% - 680px) / 2);
+		scroll-padding-top: var(--navigation-height);
 	}
 	:root:has(dialog[open]) {
 		overflow: hidden;
 	}
 	main {
 		grid-template-columns: minmax(0, 1fr);
-		padding-top: 16px;
+		padding-top: 0;
+		gap: 0;
+	}
+	main > .pick-title {
+		position: sticky;
+		top: var(--mast-height);
+		z-index: 2;
+		background: var(--surface);
 	}
 	main > aside,
 	.mast:has(+ #line-selector[open]),
@@ -587,7 +666,7 @@ article p + p {
 		display: none;
 	}
 	.wrap {
-		width: min(680px, 94%);
+		width: calc(100% - 2 * var(--gutter));
 	}
 	.mast {
 		position: sticky;
@@ -596,7 +675,7 @@ article p + p {
 		height: var(--mast-height);
 	}
 	.mast-inner {
-		width: calc(100% - 16px);
+		width: calc(100% - 28px);
 	}
 	.github {
 		margin-right: 0;
@@ -612,7 +691,10 @@ article p + p {
 		width: 44px;
 		height: 44px;
 		border-radius: 8px;
-		margin-right: 8px;
+		margin-left: -10px;
+	}
+	.menu-toggle:hover {
+		background: var(--hover-bg);
 	}
 	dialog {
 		margin: 0;
@@ -636,10 +718,11 @@ article p + p {
 	}
 	aside {
 		position: static;
+		max-height: none;
 		height: calc(100% - var(--mast-height));
 		min-height: 260px;
-		max-height: none;
-		padding: 10px 12px env(safe-area-inset-bottom);
+		padding-inline: var(--gutter);
+		padding-bottom: env(safe-area-inset-bottom);
 	}
 	aside.panel {
 		border: none;
@@ -647,15 +730,19 @@ article p + p {
 		box-shadow: none;
 	}
 	.pick-title {
-		align-items: center;
-		margin: 0 0 8px 4px;
+		flex: none;
+		justify-content: start;
+		height: var(--tab-height);
+		margin: 0;
+		gap: 8px;
+	}
+	.done {
+		margin-left: auto;
 	}
 	.clear-all {
-		margin-left: auto;
 		min-height: 40px;
 	}
-	.done,
-	.start {
+	.done {
 		display: inline-flex;
 		align-items: center;
 		padding: 0 14px;
@@ -665,12 +752,6 @@ article p + p {
 		color: var(--blue);
 		font-size: 14px;
 		font-weight: 600;
-	}
-	.start {
-		margin-bottom: 16px;
-		padding: 0 18px;
-		min-height: 48px;
-		font-size: 16px;
 	}
 	.modes {
 		margin: 0;
@@ -684,7 +765,7 @@ article p + p {
 	aside .no-lines .timetable {
 		min-height: 56px;
 	}
-	.search {
+	.search-row {
 		margin: 10px 0 2px;
 	}
 	.lists {
@@ -725,15 +806,11 @@ article p + p {
 @media (max-width: 560px) {
 	:root {
 		--mast-height: 68px;
-	}
-	.wrap {
-		width: calc(100% - 28px);
+		--gutter: 14px;
 	}
 	.mast-inner {
-		width: calc(100% - 8px);
-	}
-	.menu-toggle {
-		margin-right: 4px;
+		width: auto;
+		margin: 0 4px 0 14px;
 	}
 	.menu-toggle,
 	.github,
@@ -759,8 +836,11 @@ article p + p {
 	.tagline {
 		margin-top: 2px;
 	}
-	.pick-title h2 {
-		font-size: 17px;
+	.view-tabs {
+		gap: 16px;
+	}
+	.view-tabs :is(a, h2) {
+		font-size: 16px;
 	}
 	.above-trend {
 		margin-bottom: 12px;
@@ -826,10 +906,16 @@ article p + p {
 		width: 20px;
 	}
 	.pick-title {
-		gap: 8px;
+		gap: 4px;
 	}
-	.pick-title h2 {
-		font-size: 16px;
+	.done {
+		padding-inline: 10px;
+	}
+	.view-tabs {
+		gap: 12px;
+	}
+	.view-tabs :is(a, h2) {
+		font-size: 15px;
 	}
 	.clear-all svg {
 		display: none;

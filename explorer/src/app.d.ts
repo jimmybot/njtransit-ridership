@@ -8,6 +8,8 @@ declare global {
 		interface PageState {
 			lineColors?: string[];
 			previousUrl?: string;
+			otherView?: string;
+			aboutFromOverview?: boolean;
 			stackedRidership?: boolean;
 			selectorMode?: import('#lib/transit.js').Mode;
 			selecting?: boolean;

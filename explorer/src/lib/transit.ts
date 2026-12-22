@@ -51,6 +51,7 @@ export function lineCode(line: Line) {
 }
 
 export const lineId = (line: Line) => line.mode + '-' + lineCode(line);
+export const lineChartUrl = (line: Line) => 'chart?lines=' + encodeURIComponent(lineId(line));
 export const shortLabel = (line: Line) =>
 	line.mode === 'bus' && line.kind === 'line' ? 'Bus ' + line.code : line.name;
 

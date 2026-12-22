@@ -59,6 +59,8 @@ export default defineConfig({
 		}),
 
 		sveltekit({
+			// Shallow navigation can change the URL depth without replacing the artwork.
+			paths: { relative: false },
 			version: {
 				name: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()
 			},

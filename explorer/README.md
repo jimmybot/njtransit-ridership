@@ -1,18 +1,32 @@
 # NJ Ridership Explorer
 
-On a phone, tap **Select a line to start** or use the menu button in the upper left to open the full-screen selector. Tap **Done** in the upper right to return to the chart.
+The homepage starts with neither view selected. On desktop, choose **Overview** or **Go to Overview** to see all lines. Choosing a mode, fiscal year, or division also opens **Overview**, even if you choose the displayed year or **All divisions**. Dismissing either dropdown without choosing an option leaves you on the homepage. Choose **Select a line** to open the chart selector.
 
-Open `/bus`, `/train`, or `/light-rail` to start on the Bus, Rail, or Light rail tab with no lines selected. On phones, these links open the selector. Links with selected lines open the chart first, even if you reload while the selector is open. For example, `/bus?lines=bus-119,bus-010,bus-125,bus-088&chart=indexed` opens an indexed comparison of four bus routes. Use `/about` to open About directly.
+On phones and tablets, tap **Overview** or **Select lines** to open the full-screen selector. **Overview** starts with Bus, Rail, and Light rail selected. PATH stays off by default. Tap a selected mode to exclude it, then tap **Done** to see the table. Use the menu button beside the tabs to change your choices. Shared table and chart links open directly to the results.
 
-The PATH tab at `/path` shows “Coming soon...” and has no lines to select yet. Switch back to Bus, Rail, or Light rail to see your previous selections.
+## Overview
+
+Choose **Overview** or open `/overview` to compare lines for one fiscal year. The table starts with the latest year and the busiest lines first. Toggle Bus, Rail, and Light rail independently to compare modes. For example, `/overview/bus` shows only buses, `/overview/bus,rail` combines bus and rail, and `/overview/rail,light-rail` shows both rail modes. Turn off the last active mode to see all modes. Changing modes clears the division filter. PATH opens its own preview.
+
+Choose a fiscal year and division below the mode bar. **Division** lists all divisions by default and narrows to the modes you select. When the list includes multiple modes, each name starts with its mode so you can distinguish **Rail · Newark Division** from **Light rail · Newark**.
+
+The year, division, and sort order stay in the query string. For example, `/overview/rail?year=2025&division=NEWARK` shows the Newark Division in FY 2025. Select any column heading to sort. Select it again to reverse the order. Follow a line's code or name to open its chart in **Select lines**. Return to **Overview** to see the same filters and sort order, or copy the URL to share the table.
+
+Overview lists each bus route, rail line, and light rail system with at least one annual figure for that year. Combined rail groups can overlap with individual lines. Ridership changes are percentages, and fare recovery changes are percentage points (pp). Both compare with the immediately preceding fiscal year. A dash means the figure or comparison is unavailable. Missing values sort last in either direction.
+
+## Select lines
+
+Open `/chart` to select lines or use `/chart/bus`, `/chart/train`, or `/chart/light-rail` to start on the Bus, Rail, or Light rail tab with no lines selected. On phones and tablets, these links open the selector. Links with selected lines open the chart first, even if you reload while the selector is open. For example, `/chart/bus?lines=bus-119,bus-010,bus-125,bus-088&chart=indexed` opens an indexed comparison of four bus routes. Use `/about` to open About directly.
+
+The PATH tab at `/chart/path` shows “Coming soon...” and has no lines to select yet. Switch back to Bus, Rail, or Light rail to see your previous selections.
 
 Select Bus, Rail, or Light rail. Each list starts with Totals. Bus and Rail also list individual routes and lines. Search by route number, line name, or division. Select an item again to remove it, use the × beside its chart label, or choose Clear all.
 
-The homepage opens with no lines selected. Copy the address bar link to share your selection in order. For example, `?lines=bus-001,rail-NEC,light_rail-HBLR` opens Bus 001, the Northeast Corridor, and Hudson-Bergen Light Rail. Clearing all lines or removing the last one removes the `lines` parameter.
+Copy the address bar link to share your selection in order. For example, `/chart?lines=bus-001,rail-NEC,light_rail-HBLR` opens Bus 001, the Northeast Corridor, and Hudson-Bergen Light Rail. Clearing all lines or removing the last one removes the `lines` parameter.
 
-Links also preserve the metric and chart type. Ridership and Line are the defaults, so their parameters are optional. Use `metric=fare-recovery` for Fare recovery and `chart=stacked` or `chart=indexed` for the other chart types. For example, `?lines=bus-001,rail-NEC&metric=fare-recovery&chart=indexed` compares fare recovery for Bus 001 and the Northeast Corridor relative to their base years.
+Links also preserve the metric and chart type. Ridership and Line are the defaults, so their parameters are optional. Use `metric=fare-recovery` for Fare recovery and `chart=stacked` or `chart=indexed` for the other chart types. For example, `/chart?lines=bus-001,rail-NEC&metric=fare-recovery&chart=indexed` compares fare recovery for Bus 001 and the Northeast Corridor relative to their base years.
 
-Use Back and Forward to revisit tabs, selections, and chart settings. If removing a line restores the previous URL, the explorer goes back one step so you can use Forward to restore that line.
+Older chart links and Overview links with a `mode` query parameter redirect to the new paths. Use Back and Forward to revisit tabs, selections, and chart settings. If removing a line restores the previous URL, the explorer goes back one step so you can use Forward to restore that line.
 
 Choose ridership or fare recovery, then choose a chart view. Hover, focus, or tap a year to compare the values for that year. Select a partial entry in the table to see its estimated subtotal and covered months.
 
@@ -34,7 +48,7 @@ The picker and division lists include only routes and lines with at least one fu
 
 Each division’s pie icon shows its share of passenger trips for that mode in the latest full fiscal year. Hover over the icon for the percentage and year. The [division table](../data/derived/divisions.md#fy2026-ridership-shares) lists the FY2026 figures.
 
-Select the first option in each mode to compare all three totals, or open `?lines=bus-ALL,rail-ALL,light_rail-ALL`. The following IDs also work alongside individual lines in shared links.
+Select the first option in each mode to compare all three totals, or open `/chart?lines=bus-ALL,rail-ALL,light_rail-ALL`. The following IDs also work alongside individual lines in shared links.
 
 | Mode       | Total            | Divisions and reporting groups                       |
 | ---------- | ---------------- | ---------------------------------------------------- |
@@ -48,7 +62,7 @@ Bus and commuter rail divisions add available annual trips for their [fixed list
 
 Light rail has three [division totals](../data/derived/divisions.md#light-rail-divisions). Use `HBLR` for Hudson-Bergen, `NLR` for Newark, and `RL` for Southern Light Rail (River LINE) in searches and shared links. Each total covers a whole system. The reports give no separate count for services such as 8th Street–Hoboken.
 
-The headline and stacked chart count overlapping selections once. For example, `?lines=bus-NORTHERN,bus-006` includes Route 006 in Northern’s total. The stacked chart marks Route 006 with a hollow dot and draws only Northern’s band. The other chart views, table, and CSV keep both series. Whole modes and light rail divisions show reported fare recovery when available. Bus and commuter rail divisions have no reported ratio.
+The headline and stacked chart count overlapping selections once. For example, `/chart?lines=bus-NORTHERN,bus-006` includes Route 006 in Northern’s total. The stacked chart marks Route 006 with a hollow dot and draws only Northern’s band. The other chart views, table, and CSV keep both series. Whole modes and light rail divisions show reported fare recovery when available. Bus and commuter rail divisions have no reported ratio.
 
 ## Fare recovery by mode
 
@@ -64,7 +78,7 @@ Use these abbreviations in the rail search box or after `rail-` in a link. They 
 
 Select `MNE-ALL` for Morristown and Gladstone together or `MOBO-ALL` for both Montclair-Boonton terminals. Both graphs cover FY2018–26. NJ Transit reported the combined counts in FY2018–22. From FY2023, the explorer [adds the two individual line counts](../data/derived/README.md#combined-rail-series) in each pair. A change in sources affects comparisons between FY2022 and FY2023. Port Jervis and the four individual services first appear separately in FY2023.
 
-For example, `?lines=rail-MOBO-ALL,rail-MOBO-HOB,rail-MOBO-NYP` shows the combined series alongside both terminals. The headline counts each trip once. The CSV labels combined ridership as `reported` through FY2022 and `sum` from FY2023 onward.
+For example, `/chart?lines=rail-MOBO-ALL,rail-MOBO-HOB,rail-MOBO-NYP` shows the combined series alongside both terminals. The headline counts each trip once. The CSV labels combined ridership as `reported` through FY2022 and `sum` from FY2023 onward.
 
 | Abbreviation | Commuter rail line                 |
 | ------------ | ---------------------------------- |
@@ -106,7 +120,7 @@ Dotted lines lead into FY2021 and FY2022 estimates for [Routes 2, 10, 22, 23, 88
 
 ## Timetable artwork
 
-On mobile, the welcome screen picks a random NJ Transit illustration when the page loads and keeps it as you switch tabs. On desktop, the illustration follows the active tab. Once you make a selection, the chart shows one illustration for each selected mode, in bus, rail, and light rail order. The [local SVGs](static/timetables) share the explorer’s blue palette.
+The homepage starts with a random NJ Transit illustration. The empty chart screen follows the active mode. Once you make a selection, the chart shows one illustration for each selected mode, in bus, rail, and light rail order. The [local SVGs](static/timetables) share the explorer’s blue palette.
 
 - **Bus** — The [April 15, 2000 Route 40 timetable](https://web.archive.org/web/20000829090041id_/http://www.njtransit.state.nj.us/docs/Pdffiles/T0040.pdf) contains the same illustration as the [October 16, 1999 cover](https://i.ebayimg.com/images/g/HzkAAOSwUllk64Qq/s-l1600.jpg). The SVG uses the PDF’s original bus, NJ emblems, and side lettering, with slightly heavier linework for small screens. The destination sign and front “TRANSIT” use regular Helvetica converted to outlines with the PDF’s spacing and angles.
 - **Commuter rail** — Passenger cab car from the [April 27, 2003 Northeast Corridor timetable](https://web.archive.org/web/20030806194501id_/http://www.njtransit.com/pdf/rail/r0070.pdf). The SVG retains the train and a short section of track, with thicker outlines for small screens.

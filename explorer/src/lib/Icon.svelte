@@ -1,6 +1,9 @@
 <script lang="ts">
+	import ArrowDownIcon from 'phosphor-svelte/lib/ArrowDownIcon';
+	import ArrowUpIcon from 'phosphor-svelte/lib/ArrowUpIcon';
 	import BusIcon from 'phosphor-svelte/lib/BusIcon';
 	import CaretDownIcon from 'phosphor-svelte/lib/CaretDownIcon';
+	import CaretUpDownIcon from 'phosphor-svelte/lib/CaretUpDownIcon';
 	import ChartLineIcon from 'phosphor-svelte/lib/ChartLineIcon';
 	import CheckIcon from 'phosphor-svelte/lib/CheckIcon';
 	import ChecksIcon from 'phosphor-svelte/lib/ChecksIcon';
@@ -13,6 +16,7 @@
 	import PercentIcon from 'phosphor-svelte/lib/PercentIcon';
 	import StackIcon from 'phosphor-svelte/lib/StackIcon';
 	import SubwayIcon from 'phosphor-svelte/lib/SubwayIcon';
+	import TableIcon from 'phosphor-svelte/lib/TableIcon';
 	import TrainIcon from 'phosphor-svelte/lib/TrainIcon';
 	import TramIcon from 'phosphor-svelte/lib/TramIcon';
 	import XCircleIcon from 'phosphor-svelte/lib/XCircleIcon';
@@ -29,6 +33,7 @@
 		menu: ListIcon,
 		search: MagnifyingGlassIcon,
 		download: DownloadSimpleIcon,
+		table: TableIcon,
 		line: ChartLineIcon,
 		stacked: StackIcon,
 		indexed: PercentIcon,
@@ -36,6 +41,9 @@
 		checks: ChecksIcon,
 		clear: XCircleIcon,
 		close: XIcon,
+		sort: CaretUpDownIcon,
+		ascending: ArrowUpIcon,
+		descending: ArrowDownIcon,
 		down: CaretDownIcon
 	};
 	let {
