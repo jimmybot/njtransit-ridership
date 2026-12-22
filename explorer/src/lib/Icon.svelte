@@ -1,7 +1,7 @@
 <script lang="ts">
 	import ArrowDownIcon from 'phosphor-svelte/lib/ArrowDownIcon';
 	import ArrowUpIcon from 'phosphor-svelte/lib/ArrowUpIcon';
-	import BusIcon from 'phosphor-svelte/lib/BusIcon';
+	import BusIcon from './BusIcon.svelte';
 	import CaretDownIcon from 'phosphor-svelte/lib/CaretDownIcon';
 	import CaretUpDownIcon from 'phosphor-svelte/lib/CaretUpDownIcon';
 	import ChartLineIcon from 'phosphor-svelte/lib/ChartLineIcon';
